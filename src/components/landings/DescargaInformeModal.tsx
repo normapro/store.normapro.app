@@ -66,6 +66,16 @@ const DescargaInformeModal = ({
         setSubmitMessage(null);
     }, [isOpen, initialEmail]);
 
+    // La ventana se cierra con Escape
+    useEffect(() => {
+        if (!isOpen) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen, onClose]);
+
     const validate = (data: FormValues): FormErrors => {
         const nextErrors: FormErrors = {};
 
@@ -77,6 +87,7 @@ const DescargaInformeModal = ({
         if (!data.empleados.trim()) nextErrors.empleados = 'Este campo es obligatorio';
         if (!data.telefono.trim()) nextErrors.telefono = 'Este campo es obligatorio';
         if (!data.email.trim()) nextErrors.email = 'Este campo es obligatorio';
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) nextErrors.email = 'Escribe un email válido';
         if (!data.politica) nextErrors.politica = 'Debes aceptar la política de privacidad';
 
         return nextErrors;
@@ -169,6 +180,9 @@ const DescargaInformeModal = ({
         >
             <div
                 className="relative my-auto w-full max-w-[980px] overflow-hidden rounded-2xl sm:rounded-[28px] bg-[#f3f3f7] shadow-2xl"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Descarga del informe"
                 onClick={(event) => event.stopPropagation()}
             >
                 <button
@@ -328,7 +342,7 @@ const DescargaInformeModal = ({
                                     onChange={handleFieldChange}
                                     className="mt-1 h-4 w-4 shrink-0 rounded border-[#ccd1df]"
                                 />
-                                Acepto la política de privacidad, términos y condiciones, y el tratamiento de mis datos personales.
+                                <span>Acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>, términos y condiciones, y el tratamiento de mis datos personales.</span>
                             </label>
                             {errors.politica && <p className="text-left text-sm text-[#b42318]">{errors.politica}</p>}
 
