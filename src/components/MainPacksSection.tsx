@@ -73,7 +73,7 @@ const MainPacksSection = () => {
                     <Link
                         key={pack.id_pack}
                         href={`/soluciones/${pack.slug_ambito}/packs/${pack.slug}`}
-                        className="group bg-[#EAF8FE] p-6 rounded-xl text-[#010D3D] shadow-sm flex items-center justify-between gap-4 transition"
+                        className="group bg-[#EAF8FE] p-6 rounded-xl text-[#010D3D] shadow-sm flex items-center justify-between gap-4 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aae0]"
                     >
                         {/* Texto izquierda */}
                         <div className="flex flex-col gap-3">
@@ -87,7 +87,7 @@ const MainPacksSection = () => {
                         <div className="shrink-0">
                             <Image
                                 src={pack.uriIcon ? `/main/${pack.uriIcon}` : "/main/default-icon.png"}
-                                alt={pack.description}
+                                alt=""
                                 width={120}
                                 height={100}
                                 className="object-contain"

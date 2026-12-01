@@ -72,7 +72,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
           >
             <Image
               src={consultoria.uriIcon ? `/main/${consultoria.uriIcon}` : "/main/default-icon.png"} 
-              alt={consultoria.description}
+              alt=""
               width={280}
               height={199}
               className="mx-auto object-contain mb-4 mt-4 h-[200px]"

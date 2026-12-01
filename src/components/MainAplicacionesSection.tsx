@@ -46,12 +46,12 @@ const MainAplicacionesSection = () => {
                 : `/${app.uriIcon || "default-icon.png"}`;
 
               return (
-                <Link href={`/aplicaciones/${app.slug}`} key={app.id_app} className="block h-full">
+                <Link href={`/aplicaciones/${app.slug}`} key={app.id_app} className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#010D3D]">
                   <div className="flex h-full items-start gap-3 rounded-lg p-2 text-left transition-colors hover:bg-white/60 sm:items-center sm:gap-4">
                     <div className="shrink-0 rounded-xl bg-[#EAF8FE] p-2">
                       <Image
                         src={iconSrc}
-                        alt={app.description}
+                        alt=""
                         width={36}
                         height={36}
                         className="h-9 w-9 sm:h-10 sm:w-10"

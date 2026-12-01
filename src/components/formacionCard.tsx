@@ -15,7 +15,7 @@ const FormacionCard = ({ formacion }: Props) => {
       {/* Imagen de fondo */}
       <Image
         src={formacion.public_url || "/main/default-icon.png"}
-        alt={formacion.description}
+        alt={formacion.title}
         fill
         className="object-cover"
       />
