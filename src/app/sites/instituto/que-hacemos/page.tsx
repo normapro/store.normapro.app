@@ -24,7 +24,7 @@ const soluciones = [
         title: "Tecnología NormaPro",
         description: "Nuestra Plataforma Digital NormaPro, que facilita la gestión y el control del sistema mediante la digitalización y la automatización.",
         links: [
-            { text: "Ver más sobre la Plataforma NormaPro", href: "https://store.normapro.es/" },
+            { text: "Ver más sobre la Plataforma NormaPro", href: "https://store.normapro.es/?ref=instituto" },
         ]
     }
 ]
@@ -62,7 +62,7 @@ export default function QueHacemosPage() {
             <HeaderSection text="¿Qué hacemos?" variant="dark" />
 
             <section className="w-full" style={{ background: "linear-gradient(to bottom, #010D3D 60%, white 50%)" }}>
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row gap-50 items-center">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row gap-8 md:gap-50 items-center">
                     <div className="md:w-1/3 flex items-start">
                         <h2 className="text-white text-5xl md:text-6xl font-black leading-tight">
                             Consultoría especializada
@@ -88,7 +88,7 @@ export default function QueHacemosPage() {
 
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row text-[#010D3D] gap-4">
                 <p>
-                    La misión de Instituto de INNOVACIÓN, CIENCIA y ESMPRESA es acompañar a las organizaciones que quieren <strong>mejorar sus resultados,</strong> ya sea implementando completos sistemas de gestión basados en normas internacionales ISO, o bien ajustando y automatizando procesos concretos de su negocio con tecnología propia.
+                    La misión de Instituto de Innovación, Ciencia y Empresa es acompañar a las organizaciones que quieren <strong>mejorar sus resultados,</strong> ya sea implementando completos sistemas de gestión basados en normas internacionales ISO, o bien ajustando y automatizando procesos concretos de su negocio con tecnología propia.
                 </p>
                 <p>
                     Con nuestra innovadora metodología, ayudamos a nuestros clientes a optimizar sus procesos, reducir costes, aumentar la calidad de sus productos o servicios, satisfacer a sus clientes y cumplir con las normas vigentes. Nuestro equipo cuenta con <strong>más de 30 años de experiencia</strong> en la presentación de servicios de consultoría.

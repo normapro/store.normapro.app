@@ -27,7 +27,7 @@ export default function EquipoPage() {
                     <div className="w-full h-[400px] relative">
                         <Image
                             src="/historiasclientes/Todos-sin-casco.jpg"
-                            alt="Consultoría especializada"
+                            alt="Equipo de Instituto de Innovación, Ciencia y Empresa"
                             fill
                             className="object-cover"
                         />
@@ -66,7 +66,7 @@ export default function EquipoPage() {
                     </p>
                     <div>
                         <p className="text-[#010D3D] font-black text-base tracking-wide">XESCO ESPAR</p>
-                        <p className="text-[#010D3D] text-base">Xesco Espar (ex-entrenador del F.C. Barcelona de balonmano)</p>
+                        <p className="text-[#010D3D] text-base">Exentrenador del F.C. Barcelona de balonmano</p>
                     </div>
                 </div>
             </section>
