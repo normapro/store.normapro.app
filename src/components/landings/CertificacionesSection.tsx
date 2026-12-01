@@ -7,9 +7,10 @@ type Props = {
   subtitle?: string;
   pragma?: string;
   images: string[];
+  miembros?: string[]; // logos de asociaciones: si llegan, se separan con los rótulos «Certificación» y «Miembros de»
 };
 
-const CertificacionesSection: FC<Props> = ({ title, subtitle, pragma, images }) => {
+const CertificacionesSection: FC<Props> = ({ title, subtitle, pragma, images, miembros }) => {
   return (
     <section className="max-w-5xl mx-auto w-full flex flex-col items-center justify-center py-20 px-6 md:px-12">
       <div className="text-center mb-16">
@@ -20,6 +21,9 @@ const CertificacionesSection: FC<Props> = ({ title, subtitle, pragma, images }) 
         {pragma && <p className="text-[18px] text-[#010d3d]">{pragma}</p>}
       </div>
 
+      {miembros && miembros.length > 0 && (
+        <p className="mb-6 text-sm font-semibold uppercase tracking-wide text-[#7F859D]">Certificación</p>
+      )}
       <div className="flex flex-wrap justify-center items-center gap-20">
         {images.map((src, i) => (
           <img
@@ -31,6 +35,22 @@ const CertificacionesSection: FC<Props> = ({ title, subtitle, pragma, images }) 
           />
         ))}
       </div>
+
+      {miembros && miembros.length > 0 && (
+        <>
+          <p className="mt-16 mb-6 text-sm font-semibold uppercase tracking-wide text-[#7F859D]">Miembros de</p>
+          <div className="flex flex-wrap justify-center items-center gap-20">
+            {miembros.map((src, i) => (
+              <img
+                key={i}
+                src={`/certificaciones/${src}`}
+                alt={`Asociación ${i + 1}`}
+                className="h-auto max-h-[120px] w-auto object-contain"
+              />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 };
