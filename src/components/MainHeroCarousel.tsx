@@ -21,7 +21,7 @@ const MainHeroCarousel = () => {
 	const [openModal, setOpenModal] = useState(false);
 
 	return (
-		<section className="relative w-full md:h-[780px] flex flex-col items-center text-center text-[#010D3D] overflow-hidden bg-[#FFFFFF] pt-12 pb-8 md:pt-8 md:pb-0">
+		<section className="relative w-full md:h-[800px] lg:h-[880px] flex flex-col items-center text-center text-[#010D3D] overflow-hidden bg-[#FFFFFF] pt-12 pb-8 md:pt-8 md:pb-0">
 
 			{/* Fondo decorativo izquierdo — Desktop */}
 			<div
@@ -46,9 +46,9 @@ const MainHeroCarousel = () => {
 			/>
 
 			{/* Texto y CTA */}
-			<div className="relative z-30 px-4 max-w-4xl">
-				<h1 className="text-3xl md:text-5xl font-black leading-tight">Controla el cumplimiento normativo. Automatiza tus procesos. Mejora los resultados de tu empresa.</h1>
-				<p className="text-base md:text-lg mt-2">
+			<div className="relative z-30 px-4 max-w-6xl">
+				<h1 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight">Controla el cumplimiento normativo. <br className="hidden md:inline" />Automatiza tus procesos. <br className="hidden md:inline" />Mejora los resultados de tu empresa.</h1>
+				<p className="text-base md:text-lg mt-2 max-w-3xl mx-auto">
 					NormaPro combina tecnología propia y consultoría especializada para ayudarte a reducir riesgos, simplificar la gestión y mejorar la eficiencia de tu organización.
 				</p>
 				<div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
