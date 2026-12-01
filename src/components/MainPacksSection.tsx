@@ -68,7 +68,7 @@ const MainPacksSection = () => {
             </div>
 
             {/* Grid de packs filtrados */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {packsFiltrados.map((pack) => (
                     <Link
                         key={pack.id_pack}
