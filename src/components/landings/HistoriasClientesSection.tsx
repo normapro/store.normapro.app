@@ -10,6 +10,7 @@ const FALLBACK_IMAGE = '/main/sistema.png';
 
 type HistoriasClientesSectionProps = {
   soloUnaHistoria?: boolean;
+  tituloPrincipal?: boolean; // true solo en /historias: el titular es el h1 de la página
 };
 
 const resolveHistoriaImage = (image: string | null): string => {
@@ -29,7 +30,8 @@ const resolveHistoriaImage = (image: string | null): string => {
   return `/historiasclientes/${image}`;
 };
 
-const HistoriasClientesSection = ({ soloUnaHistoria = false }: HistoriasClientesSectionProps) => {
+const HistoriasClientesSection = ({ soloUnaHistoria = false, tituloPrincipal = false }: HistoriasClientesSectionProps) => {
+  const Titulo = tituloPrincipal ? "h1" : "h2";
   const [historias, setHistorias] = useState<HistoriaCliente[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -78,9 +80,9 @@ const HistoriasClientesSection = ({ soloUnaHistoria = false }: HistoriasClientes
     <section className={`mx-auto px-4 sm:px-6 lg:px-10 ${soloUnaHistoria ? 'max-w-[1280px] py-6' : 'max-w-[1600px] py-12'}`}>
       {!soloUnaHistoria && (
         <div className={`${theme.general} gap-2`}>
-          <h2 className="text-[34px] md:text-[48px] leading-tight font-black">
+          <Titulo className="text-[34px] md:text-[48px] leading-tight font-black">
             Éxitos que inspiran
-          </h2>
+          </Titulo>
           <p className={`${theme.texto} leading-tight font-black ${isInstituto ? "max-w-[420px]" : "mt-4"}`}>
             Descubre cómo {isInstituto ? "Instituto de Innovación, Ciencia y Empresa" : "NormaPro"} contribuye
             {!isInstituto && <br />}
