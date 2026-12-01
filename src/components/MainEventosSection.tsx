@@ -60,7 +60,7 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
                 </p>
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                    {eventos.map((evento) => {
+                    {eventos.slice(0, 2).map((evento) => {
                         const { day, month, time } = formatEventDate(evento.fecha);
 
                         return (
@@ -97,7 +97,7 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
         </section>
 
         {eventoSeleccionado && (
-            <Formulario onClose={() => setEventoSeleccionado(null)} interes={{ tipo: "evento", texto: eventoSeleccionado.title }} />
+            <Formulario onClose={() => setEventoSeleccionado(null)} interes={{ tipo: "evento", texto: `${eventoSeleccionado.title} (${eventoSeleccionado.fecha.slice(0, 10)})` }} />
         )}
     </div>
     );
