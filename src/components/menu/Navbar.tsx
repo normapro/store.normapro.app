@@ -32,6 +32,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
     setIsSolutionsOpen(false);
     setIsAplicacionesOpen(false);
     setIsConsultoriaOpen(false);
+    setIsSearchOpen(false);
   };
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -53,8 +54,15 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
   // Al cambiar de página se cierran los desplegables y el buscador
   useEffect(() => {
     setAllDropdownsToFalse();
-    setIsSearchOpen(false);
+    setIsMobileMenuOpen(false);
   }, [pathname]);
+
+  // Escape cierra los desplegables y el buscador
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") setAllDropdownsToFalse(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
   const tabOrder = ["Resultados", "Aplicaciones", "Soluciones"];
 
   const fetchResults = useCallback(async (query: string) => {
@@ -184,7 +192,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                   <FontAwesomeIcon icon={faMessageSmile} />
                 </button>
               )}
-              <button onClick={() => setIsSearchOpen(!isSearchOpen)} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`}>
+              <button onClick={() => { const abrir = !isSearchOpen; setAllDropdownsToFalse(); setIsSearchOpen(abrir); }} aria-label="Abrir buscador" aria-expanded={isSearchOpen} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`}>
                 <FontAwesomeIcon icon={faMagnifyingGlass} />
               </button>
               <NormaProAccessButton />
@@ -194,7 +202,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
               <button onClick={() => { setIsSearchOpen((prev) => !prev); setIsMobileMenuOpen(false); }} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`} aria-label="Abrir buscador">
                 <FontAwesomeIcon icon={faMagnifyingGlass} className="text-[#010d3d]" />
               </button>
-              <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menu movil">
+              <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menú" aria-expanded={isMobileMenuOpen}>
                 <FontAwesomeIcon icon={isMobileMenuOpen ? faXmark : faBars} className="text-[#010d3d]" />
               </button>
             </div>
@@ -214,7 +222,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
               <div className="px-4 py-4 flex flex-col gap-1 text-[#010d3d]">
 
                 {/* Soluciones */}
-                <button onClick={() => { setIsMobileSolutionsOpen((prev) => !prev); setIsMobileAppsOpen(false); setIsMobileConsultoriaOpen(false); }} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
+                <button onClick={() => { setIsMobileSolutionsOpen((prev) => !prev); setIsMobileAppsOpen(false); setIsMobileConsultoriaOpen(false); }} aria-expanded={isMobileSolutionsOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
                   Soluciones
                   <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileSolutionsOpen ? "rotate-180" : ""}`} />
                 </button>
@@ -227,7 +235,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 </AnimatePresence>
 
                 {/* Aplicaciones */}
-                <button onClick={() => { setIsMobileAppsOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileConsultoriaOpen(false); }} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
+                <button onClick={() => { setIsMobileAppsOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileConsultoriaOpen(false); }} aria-expanded={isMobileAppsOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
                   Aplicaciones
                   <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileAppsOpen ? "rotate-180" : ""}`} />
                 </button>
@@ -244,7 +252,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 </AnimatePresence>
 
                 {/* Consultoría */}
-                <button onClick={() => { setIsMobileConsultoriaOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileAppsOpen(false); }} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
+                <button onClick={() => { setIsMobileConsultoriaOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileAppsOpen(false); }} aria-expanded={isMobileConsultoriaOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
                   Consultoría
                   <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileConsultoriaOpen ? "rotate-180" : ""}`} />
                 </button>
