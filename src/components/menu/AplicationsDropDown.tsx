@@ -33,7 +33,7 @@ const AplicacionesDropdown = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h3 className="mb-4 pb-2 border-b border-[#CCCED7] text-[14px] text-[#010D3D] opacity-50 font-mulish leading-[20px]">
-          Tecnología
+          Aplicaciones NormaPro
           </h3>
         
 

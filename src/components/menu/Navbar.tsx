@@ -183,7 +183,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 </button>
               </div>
               <Link href="/formacion" className="text-[14px] text-[#010d3d]">Formación</Link>
-              <Link href="/historias" className="text-[14px] text-[#010d3d]">Historias con clientes</Link>
+              <Link href="/historias" className="text-[14px] text-[#010d3d]">Historias de clientes</Link>
             </div>
 
             <div className="hidden md:flex items-center space-x-4">
@@ -269,7 +269,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 </AnimatePresence>
 
                 <Link href="/formacion" onClick={() => setIsMobileMenuOpen(false)} className="py-4 font-medium border-b border-gray-200">Formación</Link>
-                <Link href="/historias" onClick={() => setIsMobileMenuOpen(false)} className="py-4 font-medium border-b border-gray-200">Historias con clientes</Link>
+                <Link href="/historias" onClick={() => setIsMobileMenuOpen(false)} className="py-4 font-medium border-b border-gray-200">Historias de clientes</Link>
                 <div className="mt-4 rounded-lg bg-gradient-to-r from-[#b2e8f7] via-[#ede3f5] to-[#d0f3f0] p-4 text-center text-sm text-gray-700">
                   Encuentra soluciones para tu empresa en 60 segundos.
                   <button type="button" onClick={() => { setIsMobileMenuOpen(false); setIsModalOpen(true); }} className="mt-3 w-full rounded-lg px-4 py-2 text-white font-bold bg-gradient-to-r from-[#00B2E3] to-[#CCA1DD]">
