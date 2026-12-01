@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
       default: NORMAPRO_SITE_NAME,
       template: `%s | ${NORMAPRO_SITE_NAME}`,
     },
-    description: "Encuentra productos específicos para tu empresa en 60 segundos.",
+    description: "Encuentra soluciones para tu empresa en 60 segundos.",
     applicationName: NORMAPRO_SITE_NAME,
     icons: { icon: "/iconopinguino@2x.png" },
     // Fuera de los dominios de producción (previews, .local, IPs) no se indexa.

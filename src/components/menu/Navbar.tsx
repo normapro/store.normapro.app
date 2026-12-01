@@ -136,7 +136,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
       <div className="hidden md:block bg-gradient-to-r from-[#b2e8f7] via-[#ede3f5] to-[#d0f3f0] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center py-2 text-sm text-gray-700">
-            Encuentra productos específicos para tu empresa en 60 segundos.{" "}
+            Encuentra soluciones para tu empresa en 60 segundos.{" "}
             <button type="button" onClick={() => setIsModalOpen(true)} className="hover:underline"><b>Descubrir →</b></button>
           </div>
         </div>
@@ -263,7 +263,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 <Link href="/formacion" onClick={() => setIsMobileMenuOpen(false)} className="py-4 font-medium border-b border-gray-200">Formación</Link>
                 <Link href="/historias" onClick={() => setIsMobileMenuOpen(false)} className="py-4 font-medium border-b border-gray-200">Historias con clientes</Link>
                 <div className="mt-4 rounded-lg bg-gradient-to-r from-[#b2e8f7] via-[#ede3f5] to-[#d0f3f0] p-4 text-center text-sm text-gray-700">
-                  Encuentra productos específicos para tu empresa en 60 segundos.
+                  Encuentra soluciones para tu empresa en 60 segundos.
                   <button type="button" onClick={() => { setIsMobileMenuOpen(false); setIsModalOpen(true); }} className="mt-3 w-full rounded-lg px-4 py-2 text-white font-bold bg-gradient-to-r from-[#00B2E3] to-[#CCA1DD]">
                     Descubrir →
                   </button>

@@ -67,7 +67,7 @@ const ModalDescubrir = ({ isOpen, onClose }: ModalDescubrirProps) => {
             {step === 1 && (
                 <div className="relative bg-[#020a31] w-full max-w-md rounded-[24px] p-6 md:p-10 shadow-2xl text-center border border-white/5 animate-in fade-in zoom-in duration-200">
                     <h2 className="text-white text-lg md:text-xl font-bold leading-tight mb-8 px-2">
-                        Encuentra los productos específicos para tu empresa en 60 segundos
+                        Encuentra soluciones para tu empresa en 60 segundos
                     </h2>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                         <button
@@ -148,14 +148,14 @@ const ModalDescubrir = ({ isOpen, onClose }: ModalDescubrirProps) => {
                                 onClick={onClose} // Cerramos el modal al navegar
                                 className="inline-block bg-[#010d3d] text-white font-bold py-3.5 px-10 rounded-xl hover:bg-[#011640] transition-colors mt-4 text-center"
                             >
-                                Ver productos
+                                Ver soluciones
                             </Link>
                         ) : (
                             <button
                                 disabled
                                 className="bg-slate-300 text-white font-bold py-3.5 px-10 rounded-xl mt-4 cursor-not-allowed"
                             >
-                                Ver productos
+                                Ver soluciones
                             </button>
                         )}
                     </div>
