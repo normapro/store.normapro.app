@@ -78,11 +78,12 @@ const Footer = () => {
 					<div className="flex flex-col md:flex-row justify-between items-center border-b border-white/20 pb-8 gap-6">
 						<div className="w-full md:w-2/3">
 							<div className="flex flex-col md:flex-row">
-								<label className="text-base block mb-1 w-full md:w-[400px] justify-center item-center py-2">
+								<label htmlFor="newsletter-email" className="text-base block mb-1 w-full md:w-[400px] justify-center item-center py-2">
 									Mantente informado
 								</label>
 								<HoneypotField value={website} onChange={setWebsite} />
 								<input
+									id="newsletter-email"
 									type="email"
 									placeholder="Escribe tu email"
 									value={newsletterEmail}
@@ -114,10 +115,10 @@ const Footer = () => {
 						</div>
 						<div className="flex items-center gap-8 text-base">
 							<span>Síguenos en</span>
-							<Link href="https://www.linkedin.com/company/normapro" target="_blank">
+							<Link href="https://www.linkedin.com/company/normapro" target="_blank" aria-label="LinkedIn">
 								<FontAwesomeIcon icon={faLinkedin} className="text-[30px]" />
 							</Link>
-							<Link href="https://www.youtube.com/@normapro" target="_blank">
+							<Link href="https://www.youtube.com/@normapro" target="_blank" aria-label="YouTube">
 								<FontAwesomeIcon icon={faYoutube} className="text-[30px]" />
 							</Link>
 						</div>
@@ -127,13 +128,15 @@ const Footer = () => {
 					<div className="grid grid-cols-12 gap-6 py-10">
 						{/* Logo Pingüino - oculto en móvil, visible en desktop */}
 						<div className="hidden md:flex col-span-12 md:col-span-2 justify-start items-end">
-							<Image
-								src="/iconopinguino@2x.png"
-								alt="Logo NormaPro"
-								width={80}
-								height={80}
-								className="rounded-xl"
-							/>
+							<Link href="/">
+								<Image
+									src="/iconopinguino@2x.png"
+									alt="NormaPro, ir a la portada"
+									width={80}
+									height={80}
+									className="rounded-xl"
+								/>
+							</Link>
 						</div>
 
 						{/* Menú navegación */}
@@ -158,13 +161,15 @@ const Footer = () => {
 
 						{/* Fila inferior móvil: pingüino + logo Instituto en la misma línea */}
 						<div className="col-span-12 md:col-span-4 flex justify-between md:justify-end items-end order-3 md:order-none">
-							<Image
-								src="/iconopinguino@2x.png"
-								alt="Logo NormaPro"
-								width={64}
-								height={64}
-								className="rounded-xl md:hidden"
-							/>
+							<Link href="/" className="md:hidden">
+								<Image
+									src="/iconopinguino@2x.png"
+									alt="NormaPro, ir a la portada"
+									width={64}
+									height={64}
+									className="rounded-xl"
+								/>
+							</Link>
 							<Image
 								src="/footer/iconoInstituto.svg"
 								alt="Instituto de Innovación Ciencia y Empresa"
