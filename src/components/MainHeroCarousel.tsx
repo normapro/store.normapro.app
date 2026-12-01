@@ -4,17 +4,17 @@ import { useState } from "react";
 import Formulario from "./Formulario";
 
 const heroImages = [
-	{ src: "head_img1@2x.png", size: "w-[300px] md:w-[350px] lg:w-[500px] xl:w-[700px]", z: "z-[10]", offsetY: "translate-y-[20px]", fadeInOrder: 3 },
-	{ src: "head_img2@2x.png", size: "w-[400px] md:w-[450px] lg:w-[600px] xl:w-[720px]", z: "z-[20]", offsetY: "translate-y-[10px]", fadeInOrder: 2 },
-	{ src: "head_img3@2x.png", size: "w-[550px] md:w-[600px] lg:w-[650px] xl:w-[750px]", z: "z-[30]", offsetY: "translate-y-0", fadeInOrder: 1 },
-	{ src: "head_img4@2x.png", size: "w-[400px] md:w-[450px] lg:w-[600px] xl:w-[720px]", z: "z-[20]", offsetY: "translate-y-[10px]", fadeInOrder: 2 },
-	{ src: "head_img5@2x.png", size: "w-[300px] md:w-[350px] lg:w-[500px] xl:w-[700px]", z: "z-[10]", offsetY: "translate-y-[20px]", fadeInOrder: 3 },
+	{ src: "head_img1@2x.png", w: 1274, h: 718, size: "w-[300px] md:w-[350px] lg:w-[500px] xl:w-[700px]", z: "z-[10]", offsetY: "translate-y-[20px]", fadeInOrder: 3 },
+	{ src: "head_img2@2x.png", w: 1382, h: 826, size: "w-[400px] md:w-[450px] lg:w-[600px] xl:w-[720px]", z: "z-[20]", offsetY: "translate-y-[10px]", fadeInOrder: 2 },
+	{ src: "head_img3@2x.png", w: 1382, h: 826, size: "w-[550px] md:w-[600px] lg:w-[650px] xl:w-[750px]", z: "z-[30]", offsetY: "translate-y-0", fadeInOrder: 1 },
+	{ src: "head_img4@2x.png", w: 1274, h: 718, size: "w-[400px] md:w-[450px] lg:w-[600px] xl:w-[720px]", z: "z-[20]", offsetY: "translate-y-[10px]", fadeInOrder: 2 },
+	{ src: "head_img5@2x.png", w: 1274, h: 718, size: "w-[300px] md:w-[350px] lg:w-[500px] xl:w-[700px]", z: "z-[10]", offsetY: "translate-y-[20px]", fadeInOrder: 3 },
 ];
 
 const heroImagesMobile = [
-	{ src: "head_mobile1@2x.png", fadeInOrder: 1 },
-	{ src: "head_mobile2@2x.png", fadeInOrder: 2 },
-	{ src: "head_mobile3@2x.png", fadeInOrder: 3 },
+	{ src: "head_mobile1@2x.png", w: 634, h: 358, fadeInOrder: 1 },
+	{ src: "head_mobile2@2x.png", w: 634, h: 358, fadeInOrder: 2 },
+	{ src: "head_mobile3@2x.png", w: 650, h: 366, fadeInOrder: 3 },
 ];
 
 const MainHeroCarousel = () => {
@@ -66,7 +66,9 @@ const MainHeroCarousel = () => {
 					<img
 						key={img.src}
 						src={`/main/${img.src}`}
-						alt={`Hero ${i + 1}`}
+						width={img.w}
+						height={img.h}
+						alt={`Pantalla ${i + 1} de la plataforma NormaPro`}
 						className={`${img.size} ${img.z} ${img.offsetY} fade-in-up mx-[-280]`}
 						style={{ animationDelay: `${img.fadeInOrder * 0.2}s` }}
 					/>
@@ -85,7 +87,9 @@ const MainHeroCarousel = () => {
 							<img
 								key={img.src}
 								src={`/main/${img.src}`}
-								alt={`Hero móvil ${i + 1}`}
+								width={img.w}
+								height={img.h}
+								alt={`Pantalla ${i + 1} de la plataforma NormaPro`}
 								className="w-full fade-in-up shadow-lg"
 								style={{
 									animationDelay: `${img.fadeInOrder * 0.2}s`,

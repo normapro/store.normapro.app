@@ -292,7 +292,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <form onSubmit={handleSearchSubmit} className="relative flex items-center bg-[#eceef5] rounded-xl px-4 h-12">
                   <FontAwesomeIcon icon={faMagnifyingGlass} className="text-gray-400 mr-3" />
-                  <input autoFocus type="text" placeholder="Busca en NormaPro" className="bg-transparent w-full outline-none text-gray-700 font-medium" value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); if (e.target.value === "") setShowResults(false); }} />
+                  <input autoFocus type="text" aria-label="Busca en NormaPro" placeholder="Busca en NormaPro" className="bg-transparent w-full outline-none text-gray-700 font-medium" value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); if (e.target.value === "") setShowResults(false); }} />
                   {searchQuery && (
                     <div className="flex items-center gap-4">
                       {!isLoading && searchQuery.length >= 3 && <span className="text-xs text-gray-400 whitespace-nowrap">{results.length} resultados</span>}

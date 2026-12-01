@@ -11,7 +11,7 @@ export default function HistoriasListado() {
 	const [openModal, setOpenModal] = useState(false);
 	return (
 		<main className="w-full py-12">
-			<HistoriasClientesSection />
+			<HistoriasClientesSection tituloPrincipal />
 			<HeroUserCount />
 			<ClientCarousel
 				scope="historias"
