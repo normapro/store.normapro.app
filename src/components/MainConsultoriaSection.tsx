@@ -81,7 +81,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
             <p className="text-sm flex-1">{consultoria.shortDescription}</p>
             <div className="flex flex-col gap-3 text-sm font-semibold sm:flex-row sm:items-center sm:justify-between mt-6">
               <Link
-                href={isInstituto ? `https://store.normapro.es/consultorias/${consultoria.slug}?ref=instituto` : `/consultorias/${consultoria.slug}`} className="underline font-bold"
+                href={isInstituto ? `https://www.normapro.es/consultorias/${consultoria.slug}?ref=instituto` : `/consultorias/${consultoria.slug}`} className="underline font-bold"
                 target={isInstituto ? "_blank" : undefined} rel={isInstituto ? "noopener noreferrer" : undefined}
               >
                 Saber más
