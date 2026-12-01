@@ -12,9 +12,9 @@ const HeaderSection: FC<Props> = ({ text, variant = 'dark' }) => {
     return (
         <div className={`w-full ${isDark ? 'bg-[#010D3D]' : 'bg-white'}`}>
         <div className="max-w-7xl mx-auto w-full px-6 py-4">
-            <p className={`font-extrabold text-base md:text-lg mb-3 ${isDark ? 'text-white' : 'text-[#010D3D]'}`}>
+            <h1 className={`font-extrabold text-base md:text-lg mb-3 ${isDark ? 'text-white' : 'text-[#010D3D]'}`}>
                 {text}
-            </p>
+            </h1>
             <hr className={`border-t ${isDark ? 'border-white' : 'border-[#010D3D]'}`} />
         </div>
         </div>

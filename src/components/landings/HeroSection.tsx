@@ -83,7 +83,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
         )}
         {pragmaList.length > 0 && (
-          <p className={`text-lg text-[${colors[0]}] mb-6`}>
+          <p className={`text-lg ${isInstituto ? "text-white" : ""} mb-6`}>
             {pragmaList.map((text, i) => (
               <span key={i} style={{ fontWeight: weights[i % weights.length] }}>
                 {text + " "}
