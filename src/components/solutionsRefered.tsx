@@ -17,10 +17,12 @@ library.add(fas, faChevronLeft, faChevronRight);
 interface Props {
 	sectorSlug?: string | undefined | null;
 	ambitoSlug: string | undefined | null;
+	excluirSoluciones?: string[]; // slugs que no se recomiendan: la propia solución o las que ya incluye el pack
+	excluirPacks?: string[]; // slugs de packs que no se recomiendan: el propio pack
   }
   
 
-const SolutionsRefered = ({ sectorSlug, ambitoSlug }: Props) => {
+const SolutionsRefered = ({ sectorSlug, ambitoSlug, excluirSoluciones = [], excluirPacks = [] }: Props) => {
 	const [ambitos, setAmbitos] = useState<Ambito[]>([]);
 	const [soluciones, setSoluciones] = useState<Solucion[]>([]);
 	const [packs, setPacks] = useState<ItemListPack[]>([]);
@@ -73,7 +75,9 @@ const SolutionsRefered = ({ sectorSlug, ambitoSlug }: Props) => {
         fetchPacks(ambitoSlug, sectorSlug);
     }, [ambitoSlug, sectorSlug]);
 
-	const { carpetas, sueltas } = agruparSoluciones(soluciones);
+	const solucionesVisibles = soluciones.filter((sol) => !excluirSoluciones.includes(sol.slug));
+	const packsVisibles = packs.filter((pack) => !excluirPacks.includes(pack.slug));
+	const { carpetas, sueltas } = agruparSoluciones(solucionesVisibles);
 
 	const filaSolucion = (sol: Solucion) => {
 		const iconParts = sol.uriIcon.split(" ") as [IconPrefix, IconName];
@@ -97,11 +101,11 @@ const SolutionsRefered = ({ sectorSlug, ambitoSlug }: Props) => {
 				<div className="max-w-7xl mx-auto px-6 min-h-[200px]">
 					{isLoading ? (						
 						<p className="text-center text-gray-500">Cargando soluciones...</p>
-					) : soluciones.length > 0 ? (
+					) : solucionesVisibles.length > 0 ? (
 						<div className="grid grid-cols-1 md:grid-cols-2 md:gap-10">
 							<div className="mt-8">
 								<h3 className="mb-4 text-[#7F859D] font-semibold">Packs</h3>
-								{packs.map((pack) => {
+								{packsVisibles.map((pack) => {
 									return (
 										<Link key={pack.id_pack} href={`/soluciones/${pack.slug_ambito}/packs/${pack.slug}`} rel="noopener noreferrer">
 											<div className="py-2 px-3 bg-[#e4f6fc] shadow rounded-lg mb-2 cursor-pointer h-[200px] px-7 ">
@@ -145,7 +149,7 @@ const SolutionsRefered = ({ sectorSlug, ambitoSlug }: Props) => {
 								)}
 							</div>
 							<div className="mt-8">
-								<h3 className="mb-4 text-[#7F859D] font-semibold">Otras soluciones que podrían interesarte <span className="font-normal">({soluciones.length})</span></h3>
+								<h3 className="mb-4 text-[#7F859D] font-semibold">Otras soluciones que podrían interesarte <span className="font-normal">({solucionesVisibles.length})</span></h3>
 								<div className="md:max-h-[616px] md:overflow-y-auto md:pr-2">
 									{carpetas.map((carpeta, index) => (
 										<details key={carpeta.titulo} open={index === 0} className="mb-2 group bg-white shadow rounded-lg">

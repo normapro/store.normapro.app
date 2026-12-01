@@ -15,7 +15,7 @@ const SobreNosotrosDropdownInstituto = () => {
                     El equipo
                 </Link>
                 <Link
-                    href="https://store.normapro.es/politicas?ref=instituto"
+                    href="https://www.normapro.es/politicas?ref=instituto"
                     target="_blank" rel="noopener noreferrer"
                     className="font-extrabold text-[#010D3D] hover:text-[#00b2e3] transition-colors"
                 >

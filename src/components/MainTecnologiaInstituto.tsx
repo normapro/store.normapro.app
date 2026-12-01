@@ -65,7 +65,7 @@ const MainTecnologiaInstituto = () => {
 
                     {/* CTA */}
                     <a
-                        href="https://store.normapro.es/?ref=instituto"
+                        href="https://www.normapro.es/?ref=instituto"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-8 bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] text-white text-base px-8 py-3 rounded-xl font-semibold hover:opacity-90 transition shadow-md"

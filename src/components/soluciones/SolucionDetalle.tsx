@@ -222,7 +222,7 @@ const SolucionDetalle = ({ solucion, breadcrumbData, testimonios, error }: Props
 
 
 				<section>
-					<SolutionsRefered ambitoSlug={solucion?.slug_ambito} />
+					<SolutionsRefered ambitoSlug={solucion?.slug_ambito} excluirSoluciones={solucion ? [solucion.slug] : []} />
 				</section>
 
 				{openModal && <Formulario onClose={() => setOpenModal(false)} interes={solucion ? { tipo: "solucion", texto: solucion.description } : undefined} />}

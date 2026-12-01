@@ -181,7 +181,7 @@ const PackDetalle = ({ pack, ambito, breadcrumbData, testimonios, error }: Props
         </section>
 
         <section>
-          <SolutionsRefered ambitoSlug={ambito} />
+          <SolutionsRefered ambitoSlug={ambito} excluirPacks={[pack.slug]} excluirSoluciones={(pack.soluciones ?? []).map((sol) => sol.slug)} />
         </section>
 
         {openModal && <Formulario onClose={() => setOpenModal(false)} interes={{ tipo: "pack", texto: pack.description }} />}

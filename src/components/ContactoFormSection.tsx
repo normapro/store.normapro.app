@@ -25,7 +25,7 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
   const [isSent, setIsSent] = useState(false);
   const [aceptaPolitica, setAceptaPolitica] = useState(false);
   const isInstituto = variant === 'instituto';
-  const politicaHref = isInstituto ? 'https://store.normapro.es/politica-de-privacidad?ref=instituto' : '/politica-de-privacidad';
+  const politicaHref = isInstituto ? 'https://www.normapro.es/politica-de-privacidad?ref=instituto' : '/politica-de-privacidad';
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -103,8 +103,9 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
         <p className="mx-auto mt-6 max-w-4xl text-center text-[16px] text-[#010d3d]">
           Estamos aquí para ayudarte. Si tienes alguna pregunta o necesitas más información, no dudes en contactarnos.
         </p>
-        <form onSubmit={handleSubmit} className="mt-12">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+        {/* Campos uno debajo de otro y el mensaje abajo, con el formulario centrado (no a todo el ancho) */}
+        <form onSubmit={handleSubmit} className="mx-auto mt-12 max-w-2xl">
+          <div className="space-y-5">
             <div className="space-y-5">
               <div>
                 <label htmlFor="contact-name" className={labelClass}>Nombre</label>
@@ -129,7 +130,7 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
               <label htmlFor="contact-message" className={labelClass}>Mensaje</label>
               <textarea id="contact-message" name="message" required value={formData.message}
                 onChange={(e) => { setFormData(p => ({ ...p, message: e.target.value })); setIsSent(false); }}
-                className="h-full min-h-[260px] w-full rounded-xl border border-[#C5CBD8] bg-white px-4 py-4 text-[15px] text-[#001B5D] outline-none focus:ring-2 focus:ring-[#00B2E3]" />
+                className="h-[136px] w-full resize-none rounded-xl border border-[#C5CBD8] bg-white px-4 py-4 text-[15px] text-[#001B5D] outline-none focus:ring-2 focus:ring-[#00B2E3]" />
             </div>
           </div>
           <label className="mt-10 flex items-start justify-center gap-3 text-[15px] text-[#001B5D]">
