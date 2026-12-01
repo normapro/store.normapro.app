@@ -30,9 +30,10 @@ const MainFormacionSection = ({ isInstituto = false}: { isInstituto?: boolean })
     <div className={theme.general}>
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className={theme.card + " rounded-xl w-full md:h-[460px] mt-10 mb-10 relative overflow-hidden"}>
-          <h2 className="text-center text-[32px] font-black text-[#010D3D] mb-4 mt-6">Formación</h2>
+          {!isInstituto && <p className="text-center text-sm font-bold uppercase text-[#010D3D] mt-6">Formación</p>}
+          <h2 className={"text-center text-[32px] font-black text-[#010D3D] mb-4 " + (isInstituto ? "mt-6" : "")}>{isInstituto ? "Formación" : "Academia NormaPro"}</h2>
           <p className="text-center text-[#010D3D] max-w-3xl mx-auto mb-6">
-            Navegamos contigo hacia una evolución tecnológica accesible, segura y sin barreras.
+            {isInstituto ? "Navegamos contigo hacia una evolución tecnológica accesible, segura y sin barreras." : "Formación para comprender la normativa y aplicarla en tu empresa."}
           </p>
 
           <div className="flex justify-center mb-10">
@@ -40,7 +41,7 @@ const MainFormacionSection = ({ isInstituto = false}: { isInstituto?: boolean })
               href="/formacion"
               className="mt-4 bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] shadow-md text-white px-4 py-2 rounded-lg font-bold hover:opacity-90 transition"
             >
-              Explora nuestros cursos <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              {isInstituto ? <>Explora nuestros cursos <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></> : "Ver todos los cursos"}
             </Link>
           </div>
 
