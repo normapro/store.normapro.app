@@ -15,14 +15,16 @@ const HeroUserCount = () => {
           setUsers(formatted);
         }
       })
-      .catch(() => setUsers("26.000")); // fallback por si falla
+      .catch(() => setUsers(null));
   }, []);
 
   return (
     <div className="bg-white w-full text-center py-10 z-50 relative">
-      <p className="text-[15px] font-extrabold text-[#010D3D60]">
-        Únete a los {users ?? "..."} usuarios que ya confían en NormaPro
-      </p>
+      {users && (
+        <p className="text-[15px] font-extrabold text-[#010D3D60]">
+          Únete a los {users} usuarios que ya confían en NormaPro
+        </p>
+      )}
     </div>
   );
 };
