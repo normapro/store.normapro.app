@@ -30,13 +30,14 @@ async function getNoticias(): Promise<Noticia[]> {
 export default async function AparicionesPrensaPage() {
     const noticias = await getNoticias();
 
-    if (noticias.length === 0) return null;
-
     return (
         <>
             <HeaderSection text="Apariciones en prensa" variant="light" />
 
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                {noticias.length === 0 && (
+                    <p className="text-[#010D3D] text-lg font-semibold">Todavía no hay apariciones publicadas.</p>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-3">
                     {noticias.map((noticia, index) => (
                         <div

@@ -40,7 +40,7 @@ export default function ContactoPage() {
                         <div className="w-full md:w-1/2">
                             <ContactoFormSection variant="instituto" />
                         </div>
-                        <div className="w-full md:w-1/2 flex flex-col gap-50 pt-4">
+                        <div className="w-full md:w-1/2 flex flex-col gap-8 md:gap-50 pt-4">
                             <p className="text-[#010D3D] md:!text-white font-black text-2xl leading-snug">
                                 Envíanos tu mensaje a través de este formulario y te contestaremos lo antes posible
                             </p>

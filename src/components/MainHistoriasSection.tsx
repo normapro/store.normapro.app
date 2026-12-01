@@ -41,7 +41,7 @@ const MainHistoriasSection = () => {
                         target="_blank" rel="noopener noreferrer"
                         className="text-base font-bold text-[#010d3d] underline underline-offset-4 hover:opacity-70 transition"
                     >
-                        Ver todas las historiass
+                        Ver todas las historias
                     </Link>
                 </div>
 
@@ -55,7 +55,7 @@ const MainHistoriasSection = () => {
                         )}
 
                         {/* Autor + Logo */}
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                             <div className="flex items-center gap-4">
                                 {/* Foto autor */}
                                 {(() => {

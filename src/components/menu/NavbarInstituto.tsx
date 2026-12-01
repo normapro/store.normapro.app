@@ -8,7 +8,6 @@ import ConsultoriaDropdownInstituto from "./ConsultoriaDropdownInstituto";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown, faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { Consultoria } from "@/types/consultoria";
-import Formulario from "../Formulario";
 import Image from "next/image";
 import SobreNosotrosDropdownInstituto from "./SobreNosotrosDropdownInstituto";
 
@@ -23,7 +22,6 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isMobileConsultoriaOpen, setIsMobileConsultoriaOpen] = useState(false);
     const [mobileConsultorias, setMobileConsultorias] = useState<Consultoria[]>([]);
-    const [openModalContacto, setOpenModalContacto] = useState(false);
     const [isMobileSobreNosotrosOpen, setIsMobileSobreNosotrosOpen] = useState(false);
     const [isSobreNosotrosOpen, setIsSobreNosotrosOpen] = useState(false);
     const setAllDropdownsToFalse = () => {
@@ -58,9 +56,9 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                                 <Image src="/iconoInstituto.svg" alt="Instituto de Innovación Ciencia y Empresa" width={120} height={30} className="object-contain" />
                             </Link>
                         </div>
-                        <div className="hidden md:flex space-x-6 items-center">
+                        <div className="hidden lg:flex space-x-6 items-center">
                             <div className="relative" onMouseEnter={() => { setAllDropdownsToFalse(); setIsConsultoriaOpen(true); }}>
-                                <button className="text-white text-[16px] hover:text-[#00b2e3]">Consultoría <FontAwesomeIcon icon={faChevronDown} className="text-[14px]" /></button>
+                                <button onClick={() => setIsConsultoriaOpen((prev) => !prev)} aria-expanded={isConsultoriaOpen} className="text-white text-[16px] hover:text-[#00b2e3]">Consultoría <FontAwesomeIcon icon={faChevronDown} className="text-[14px]" /></button>
                                 {isConsultoriaOpen && (
                                     <div onMouseLeave={() => setIsConsultoriaOpen(false)} className="absolute top-full left-1/2 -translate-x-1/2">
                                         <ConsultoriaDropdownInstituto />
@@ -79,7 +77,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                             </Link>
 
                             <div className="relative" onMouseEnter={() => { setAllDropdownsToFalse(); setIsSobreNosotrosOpen(true); }}>
-                                <button className="text-white text-[16px] hover:text-[#00b2e3]">Sobre nosotros <FontAwesomeIcon icon={faChevronDown} className="text-[14px]" /></button>
+                                <button onClick={() => setIsSobreNosotrosOpen((prev) => !prev)} aria-expanded={isSobreNosotrosOpen} className="text-white text-[16px] hover:text-[#00b2e3]">Sobre nosotros <FontAwesomeIcon icon={faChevronDown} className="text-[14px]" /></button>
                                 {isSobreNosotrosOpen && (
                                     <div onMouseLeave={() => setIsSobreNosotrosOpen(false)} className="absolute top-full left-1/2 -translate-x-1/2">
                                         <SobreNosotrosDropdownInstituto />
@@ -100,7 +98,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                             Contacta
                         </Link>
 
-                        <div className="md:hidden flex items-center gap-2">
+                        <div className="lg:hidden flex items-center gap-2">
 
                             <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menu movil">
                                 <FontAwesomeIcon icon={isMobileMenuOpen ? faXmark : faBars} className="text-[#FFFFFF]" />
@@ -112,7 +110,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                 {/* Menú móvil */}
                 <AnimatePresence>
                     {isMobileMenuOpen && (
-                        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="md:hidden border-t border-gray-100 bg-[#010D3D] overflow-y-auto max-h-[calc(100vh-4rem)]">
+                        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="lg:hidden border-t border-gray-100 bg-[#010D3D] overflow-y-auto max-h-[calc(100vh-4rem)]">
                             <div className="px-4 py-4 flex flex-col gap-1 text-white">
                                 <button onClick={() => setIsMobileConsultoriaOpen((prev) => !prev)} className="w-full py-2 flex items-center justify-between font-semibold">
                                     Consultoría
@@ -127,7 +125,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                                 </AnimatePresence>
                                 <Link href="/instituto/tecnologia" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Tecnología</Link>
                                 <Link href="/instituto/formacion" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Formación</Link>
-                                <Link href="/instituto/historias" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Historias con clientes</Link>
+                                <Link href="https://store.normapro.es/historias?ref=instituto" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Historias con clientes</Link>
                                 <button onClick={() => setIsMobileSobreNosotrosOpen((prev) => !prev)} className="w-full py-2 flex items-center justify-between font-semibold">
                                     Sobre nosotros
                                     <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileSobreNosotrosOpen ? "rotate-180" : ""}`} />
@@ -139,10 +137,10 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                                         </motion.div>
                                     )}
                                 </AnimatePresence>
-                            <Link href="/instituto/partners" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Hazte Partner</Link>
-                            <button onClick={() => setOpenModalContacto(true)} className="mt-2 rounded-lg px-4 py-2 text-[#010D3D] bg-white font-bold">
+                            <Link href="https://store.normapro.es/partners?ref=instituto" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Hazte Partner</Link>
+                            <Link href="/contacto" onClick={() => setIsMobileMenuOpen(false)} className="mt-2 rounded-lg px-4 py-2 text-[#010D3D] bg-white font-bold text-center">
                                 Contacta
-                            </button>
+                            </Link>
                         </div>
                         </motion.div>
                     )}
@@ -152,7 +150,6 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
 
 
 
-            {openModalContacto && <Formulario onClose={() => setOpenModalContacto(false)} />}
         </nav >
         </>
     );

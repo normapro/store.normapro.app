@@ -53,7 +53,7 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
             {isLoading ? (
                 <p className={theme.text}>Cargando eventos...</p>
             ) : eventos.length === 0 ? (
-                <p className="text-[#010d3d] text-lg font-semibold">
+                <p className={theme.text + " text-lg font-semibold"}>
                     No hay eventos programados en este momento.
                 </p>
             ) : (

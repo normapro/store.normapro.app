@@ -101,6 +101,7 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
                   isInstituto ? (
                     <Link
                       href={`https://store.normapro.es/informes/${informePath}?ref=instituto`}
+                      target="_blank" rel="noopener noreferrer"
                       className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem] hover:underline underline-offset-4"
                     >
                       {titulo}

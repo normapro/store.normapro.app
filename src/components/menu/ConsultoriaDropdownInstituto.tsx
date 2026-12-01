@@ -17,7 +17,7 @@ const ConsultoriaDropdownInstituto = () => {
     }, []);
 
     return (
-        <div className="absolute bg-white shadow-md z-50 rounded-xl p-6 w-[320px]">
+        <div className="lg:absolute bg-white shadow-md z-50 rounded-xl p-6 w-[320px]">
             <div className="flex flex-col gap-4">
                 {consultorias.map((consultoria) => (
                     <a

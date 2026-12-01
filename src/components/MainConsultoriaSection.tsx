@@ -52,8 +52,8 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
   const theme = {
     general: isInstituto ? "bg-[#010D3D] text-[#FFFFFF]" : "bg-[#F2F2F5] text-[#010D3D]",
     cards: isInstituto ? "bg-[#343d64]" : "bg-[#FFFFFF]",
-    title: isInstituto ? "Programas de consutoría" : "Consultoría estratégica",
-    description: isInstituto ? "Completos programas de consultoría dirigidos por un equipo de prefesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance." : "Programas de Consultoría Estratégica basados en la Plataforma Digital NormaPro dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance."
+    title: isInstituto ? "Programas de consultoría" : "Consultoría estratégica",
+    description: isInstituto ? "Completos programas de consultoría dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance." : "Programas de Consultoría Estratégica basados en la Plataforma Digital NormaPro dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance."
   }
 
   return (

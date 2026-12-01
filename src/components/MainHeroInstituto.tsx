@@ -97,7 +97,7 @@ const MainHeroInstituto = () => {
                                     target='_blank' rel='noopener noreferrer'
                                 >
                                     <div className="flex rounded-2xl overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
-                                        <div className="w-[220px] flex-shrink-0 relative min-h-[160px]">
+                                        <div className="w-[110px] sm:w-[220px] flex-shrink-0 relative min-h-[160px]">
                                             <Image
                                                 src={actualidad.imagen?.startsWith('/') ? actualidad.imagen : `/${actualidad.imagen}`}
                                                 alt={actualidad.title}
@@ -135,7 +135,7 @@ const MainHeroInstituto = () => {
                                     target='_blank' rel='noopener noreferrer'
                                 >
                                     <div className="flex rounded-2xl overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
-                                        <div className="w-[220px] flex-shrink-0 relative min-h-[160px]">
+                                        <div className="w-[110px] sm:w-[220px] flex-shrink-0 relative min-h-[160px]">
                                             {informe.resolvedImagePath ? (
                                                 <Image
                                                     src={informe.resolvedImagePath}

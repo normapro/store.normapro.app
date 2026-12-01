@@ -77,7 +77,7 @@ export default function MisionVisionValores() {
                 <h2 className="text-[#010D3D] text-4xl font-black mb-6">Valores</h2>
                 <p className="text-[#010D3D] text-base leading-relaxed mb-8">
                     El propósito fundamental de la existencia de nuestra organización está determinado principalmente
-                    por los propios valores de las personas que trabajan dia a dia en ella:
+                    por los propios valores de las personas que trabajan día a día en ella:
                 </p>
                 <div className="flex flex-col gap-6">
                     {valores.map((valor) => (

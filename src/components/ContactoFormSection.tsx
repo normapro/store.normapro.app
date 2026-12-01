@@ -51,26 +51,26 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
       <div className="bg-gray-100 rounded-2xl p-8 w-full flex flex-col gap-4">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <label className={labelClass}>Nombre</label>
-            <input name="name" type="text" required placeholder="Nombre" value={formData.name}
+            <label htmlFor="instituto-name" className={labelClass}>Nombre</label>
+            <input id="instituto-name" name="name" type="text" required placeholder="Nombre" value={formData.name}
               onChange={(e) => { setFormData(p => ({ ...p, name: e.target.value })); setIsSent(false); }}
               className={inputClass} />
           </div>
           <div className="flex flex-col gap-1">
-            <label className={labelClass}>Email</label>
-            <input name="email" type="email" required placeholder="Email" value={formData.email}
+            <label htmlFor="instituto-email" className={labelClass}>Email</label>
+            <input id="instituto-email" name="email" type="email" required placeholder="Email" value={formData.email}
               onChange={(e) => { setFormData(p => ({ ...p, email: e.target.value })); setIsSent(false); }}
               className={inputClass} />
           </div>
           <div className="flex flex-col gap-1">
-            <label className={labelClass}>Asunto</label>
-            <input name="subject" type="text" required placeholder="Escribe el asunto de tu mensaje" value={formData.subject}
+            <label htmlFor="instituto-subject" className={labelClass}>Asunto</label>
+            <input id="instituto-subject" name="subject" type="text" required placeholder="Escribe el asunto de tu mensaje" value={formData.subject}
               onChange={(e) => { setFormData(p => ({ ...p, subject: e.target.value })); setIsSent(false); }}
               className={inputClass} />
           </div>
           <div className="flex flex-col gap-1">
-            <label className={labelClass}>Mensaje</label>
-            <textarea name="message" required rows={5} value={formData.message}
+            <label htmlFor="instituto-message" className={labelClass}>Mensaje</label>
+            <textarea id="instituto-message" name="message" required rows={5} value={formData.message}
               onChange={(e) => { setFormData(p => ({ ...p, message: e.target.value })); setIsSent(false); }}
               className={`${inputClass} resize-none`} />
           </div>
