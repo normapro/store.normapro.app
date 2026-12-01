@@ -32,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: "Encuentra productos específicos para tu empresa en 60 segundos.",
     applicationName: NORMAPRO_SITE_NAME,
+    icons: { icon: "/iconopinguino@2x.png" },
     // Fuera de los dominios de producción (previews, .local, IPs) no se indexa.
     robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {

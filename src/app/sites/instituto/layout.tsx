@@ -12,7 +12,7 @@ import { headers } from "next/headers";
 import JsonLd from "@/components/seo/JsonLd";
 import CookieBanner from "@/components/cookies/CookieBanner";
 import GoogleAnalytics from "@/components/cookies/GoogleAnalytics";
-import { absoluteUrl, INSTITUTO_SITE_NAME, INSTITUTO_SITE_URL, INSTITUTO_LOGO, isIndexableHost, organizationJsonLd } from "@/libs/seo";
+import { absoluteUrl, INSTITUTO_SITE_NAME, INSTITUTO_SITE_URL, INSTITUTO_OG_IMAGE, isIndexableHost, organizationJsonLd } from "@/libs/seo";
  
 const mulish = Mulish({
   variable: "--font-mulish",
@@ -31,13 +31,14 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${INSTITUTO_SITE_NAME}`,
     },
     applicationName: INSTITUTO_SITE_NAME,
+    icons: { icon: "/institutoLogo.png" },
     // Fuera de los dominios de producción (previews, .local, IPs) no se indexa.
     robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
       type: "website",
       locale: "es_ES",
       siteName: INSTITUTO_SITE_NAME,
-      images: [{ url: INSTITUTO_LOGO }],
+      images: [{ url: INSTITUTO_OG_IMAGE }],
     },
     twitter: { card: "summary_large_image" },
   };
