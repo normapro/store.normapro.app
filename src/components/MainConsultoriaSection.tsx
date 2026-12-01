@@ -19,6 +19,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
   const searchParams = useSearchParams();
 
   const consultoriaParam = searchParams.get("consultoria");
+  const consultoriaElegida = consultorias.find((c) => String(c.id_consultoria) === consultoriaParam);
 
   useEffect(() => {
     setOpenModal(Boolean(consultoriaParam));
@@ -98,7 +99,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
         ))}
       </div>
 
-      {openModal && <Formulario onClose={handleCloseContact} />}
+      {openModal && <Formulario onClose={handleCloseContact} interes={consultoriaElegida ? { tipo: "consultoria", texto: consultoriaElegida.description } : undefined} />}
     </section>
     </div>
   );
