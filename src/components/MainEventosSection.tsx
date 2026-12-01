@@ -3,10 +3,12 @@
 import { Evento } from "@/types/evento";
 import { useEffect, useState } from "react";
 import API_ENDPOINTS from "@/config/api";
+import Formulario from "@/components/Formulario";
 
 const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) => {
     const [eventos, setEventos] = useState<Evento[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [eventoSeleccionado, setEventoSeleccionado] = useState<Evento | null>(null);
 
     useEffect(() => {
         const fetchEventos = async () => {
@@ -77,13 +79,13 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
                                     <h3 className="text-lg font-black mb-4 leading-tight">
                                         {evento.title}
                                     </h3>
-                                    <p className=" text-base font-medium leading-relaxed mb-6 line-clamp-4">
+                                    <p className=" text-base font-medium leading-relaxed mb-6">
                                         {evento.description}
                                     </p>
 
                                     {/* Botón con degradado */}
-                                    <button className="mt-auto self-start bg-gradient-to-r from-[#00B2E3] to-[#CCA1DD] text-white font-bold py-3 px-8 rounded-xl hover:opacity-90 transition-opacity shadow-md">
-                                        Reserva tu plaza
+                                    <button type="button" onClick={() => setEventoSeleccionado(evento)} className="mt-auto self-start bg-gradient-to-r from-[#00B2E3] to-[#CCA1DD] text-white font-bold py-3 px-8 rounded-xl hover:opacity-90 transition-opacity shadow-md">
+                                        Solicitar información
                                     </button>
                                 </div>
 
@@ -93,6 +95,10 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
                 </div>
             )}
         </section>
+
+        {eventoSeleccionado && (
+            <Formulario onClose={() => setEventoSeleccionado(null)} interes={{ tipo: "evento", texto: eventoSeleccionado.title }} />
+        )}
     </div>
     );
 };
