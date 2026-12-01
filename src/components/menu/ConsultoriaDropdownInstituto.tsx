@@ -22,7 +22,7 @@ const ConsultoriaDropdownInstituto = () => {
                 {consultorias.map((consultoria) => (
                     <a
                         key={consultoria.id_consultoria}
-                        href={`https://store.normapro.es/consultorias/${consultoria.slug}?ref=instituto`}
+                        href={`https://www.normapro.es/consultorias/${consultoria.slug}?ref=instituto`}
                         target="_blank" rel="noopener noreferrer"
                         className="flex items-start gap-3 group"
                     >

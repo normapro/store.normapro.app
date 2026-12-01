@@ -40,7 +40,7 @@ export default function HomeInstituto() {
                 Actualidad
               </h2>
               <Link
-                href="https://store.normapro.es/actualidad?ref=instituto"
+                href="https://www.normapro.es/actualidad?ref=instituto"
                 target="_blank" rel="noopener noreferrer"
                 className="text-l font-bold text-[#010d3d] underline underline-offset-4"
               >
@@ -63,7 +63,7 @@ export default function HomeInstituto() {
           <header className="pb-4 flex items-center justify-between gap-4">
             <h2 className="text-3xl font-extrabold text-[#010d3d]">Informes</h2>
             <Link
-              href="https://store.normapro.es/informes?ref=instituto"
+              href="https://www.normapro.es/informes?ref=instituto"
               target="_blank" rel="noopener noreferrer"
               className="text-l font-bold text-[#010d3d] underline underline-offset-4"
             >

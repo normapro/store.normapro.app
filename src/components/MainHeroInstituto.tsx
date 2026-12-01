@@ -93,7 +93,7 @@ const MainHeroInstituto = () => {
                         {actualidad && (
                             <div className="flex flex-col gap-3">
                                 <Link
-                                    href={`https://store.normapro.es/actualidad/${actualidad.slug || actualidad.id_noticia}?ref=instituto`}
+                                    href={`https://www.normapro.es/actualidad/${actualidad.slug || actualidad.id_noticia}?ref=instituto`}
                                     target='_blank' rel='noopener noreferrer'
                                 >
                                     <div className="flex rounded-2xl overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
@@ -118,7 +118,7 @@ const MainHeroInstituto = () => {
                                 </Link>
                                 <div className="text-right">
                                     <Link
-                                        href="https://store.normapro.es/actualidad?ref=instituto" className="text-white font-bold text-sm underline underline-offset-4 hover:opacity-70 transition"
+                                        href="https://www.normapro.es/actualidad?ref=instituto" className="text-white font-bold text-sm underline underline-offset-4 hover:opacity-70 transition"
                                         target='_blank' rel='noopener noreferrer'
                                     >
                                         Ver toda la actualidad
@@ -131,7 +131,7 @@ const MainHeroInstituto = () => {
                         {informe && (
                             <div className="flex flex-col gap-3">
                                 <Link
-                                    href={informe.slug ? `https://store.normapro.es/informes/${informe.slug}?ref=instituto` : 'https://store.normapro.es/informes?ref=instituto'}
+                                    href={informe.slug ? `https://www.normapro.es/informes/${informe.slug}?ref=instituto` : 'https://www.normapro.es/informes?ref=instituto'}
                                     target='_blank' rel='noopener noreferrer'
                                 >
                                     <div className="flex rounded-2xl overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
@@ -162,7 +162,7 @@ const MainHeroInstituto = () => {
                                 </Link>
                                 <div className="text-right">
                                     <Link 
-                                        href="https://store.normapro.es/informes?ref=instituto" className="text-white font-bold text-sm underline underline-offset-4 hover:opacity-70 transition"
+                                        href="https://www.normapro.es/informes?ref=instituto" className="text-white font-bold text-sm underline underline-offset-4 hover:opacity-70 transition"
                                         target='_blank' rel='noopener noreferrer'
                                     >
                                         Ver todos los informes

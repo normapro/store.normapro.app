@@ -363,7 +363,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
                 onChange={onCheckboxChange}
                 className="mt-1"
               />
-              <span>He leído y acepto la <a className="text-blue-600" href="https://store.normapro.es/politica-de-privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</a> de NormaPro. *</span>
+              <span>He leído y acepto la <a className="text-blue-600" href="https://www.normapro.es/politica-de-privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</a> de NormaPro. *</span>
             </label>
             <label className="flex gap-3 items-start">
               <input

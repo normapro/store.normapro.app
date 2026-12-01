@@ -25,7 +25,7 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
   const [isSent, setIsSent] = useState(false);
   const [aceptaPolitica, setAceptaPolitica] = useState(false);
   const isInstituto = variant === 'instituto';
-  const politicaHref = isInstituto ? 'https://store.normapro.es/politica-de-privacidad?ref=instituto' : '/politica-de-privacidad';
+  const politicaHref = isInstituto ? 'https://www.normapro.es/politica-de-privacidad?ref=instituto' : '/politica-de-privacidad';
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

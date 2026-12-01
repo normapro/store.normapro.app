@@ -183,7 +183,7 @@ export default function ActualidadGridSection({
 					{noticiasToShow.map((noticia) => {
 						const resumen = getResumenFromContent(noticia.content);
 						const noticiaPath = isInstituto
-							? `https://store.normapro.es/actualidad/${noticia.slug || noticia.id_noticia}?ref=instituto`
+							? `https://www.normapro.es/actualidad/${noticia.slug || noticia.id_noticia}?ref=instituto`
 							: `/actualidad/${noticia.slug || noticia.id_noticia}`;
 						return (
 							<article key={noticia.id_noticia} className="flex flex-col mb-10">
