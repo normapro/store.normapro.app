@@ -111,7 +111,7 @@ const Footer = () => {
                                     onChange={(e) => setAceptaNewsletter(e.target.checked)}
                                     className="mt-1"
                                 />
-                                <span>Acepto recibir comunicaciones comerciales de Instituto de Innovación, Ciencia y Empresa y la <Link href="https://store.normapro.es/politica-de-privacidad?ref=instituto" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</Link>.</span>
+                                <span>Acepto recibir comunicaciones comerciales de Instituto de Innovación, Ciencia y Empresa y la <Link href="https://www.normapro.es/politica-de-privacidad?ref=instituto" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</Link>.</span>
                             </label>
                             {newsletterMessage && (
                                 <p className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
@@ -151,21 +151,21 @@ const Footer = () => {
                                 <div className="flex flex-col gap-2">
                                     <span className="font-normal text-white/60">Consultoría</span>
                                     <Link
-                                        href="https://store.normapro.es/consultorias/cumplimiento-normativo?ref=instituto"
+                                        href="https://www.normapro.es/consultorias/cumplimiento-normativo?ref=instituto"
                                         target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
                                         Cumplimiento normativo técnico
                                     </Link>
                                     <Link
-                                        href="https://store.normapro.es/consultorias/compliance-penal?ref=instituto"
+                                        href="https://www.normapro.es/consultorias/compliance-penal?ref=instituto"
                                         target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
                                         Compliance penal
                                     </Link>
                                     <Link
-                                        href="https://store.normapro.es/consultorias/automatizacion-procesos?ref=instituto"
+                                        href="https://www.normapro.es/consultorias/automatizacion-procesos?ref=instituto"
                                         target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
@@ -179,7 +179,7 @@ const Footer = () => {
                                     <Link href="/mision-vision-valores" className="font-bold">Misión, Visión y valores</Link>
                                     <Link href="/equipo" className="font-bold">El equipo</Link>
                                     <Link
-                                        href="https://store.normapro.es/politicas?ref=instituto"
+                                        href="https://www.normapro.es/politicas?ref=instituto"
                                         target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
@@ -216,14 +216,14 @@ const Footer = () => {
                                     <span className="font-normal text-white/60">Contacto</span>
                                     <Link href="/contacto" className="font-bold">Contacta con nosotros</Link>
                                     <Link
-                                        href="https://store.normapro.es/partners?ref=instituto"
+                                        href="https://www.normapro.es/partners?ref=instituto"
                                         target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
                                         Hazte Partner NormaPro
                                     </Link>
                                     <Link
-                                        href="https://store.normapro.es/trabaja?ref=instituto"
+                                        href="https://www.normapro.es/trabaja?ref=instituto"
                                         target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
@@ -292,21 +292,21 @@ const Footer = () => {
                 </p>
                 <p className="grid grid-cols-3 gap-10">
                     <Link
-                        href="https://store.normapro.es/aviso-legal?ref=instituto"
+                        href="https://www.normapro.es/aviso-legal?ref=instituto"
                         target="_blank" rel="noopener noreferrer"
                         className="hover:underline"
                     >
                         Aviso Legal
                     </Link>
                     <Link
-                        href="https://store.normapro.es/politica-de-privacidad?ref=instituto"
+                        href="https://www.normapro.es/politica-de-privacidad?ref=instituto"
                         target="_blank" rel="noopener noreferrer"
                         className="hover:underline"
                     >
                         Política de privacidad
                     </Link>
                     <Link
-                        href="https://store.normapro.es/politica-de-cookies-ue?ref=instituto"
+                        href="https://www.normapro.es/politica-de-cookies-ue?ref=instituto"
                         target="_blank" rel="noopener noreferrer"
                         className="hover:underline"
                     >

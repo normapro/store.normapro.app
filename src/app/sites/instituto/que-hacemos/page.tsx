@@ -13,9 +13,9 @@ const soluciones = [
         title: "Programas de consultoría",
         description: "Nuestros programas exclusivos de consultoría (Mentoría), que proporcionan un asesoramiento personalizado y continuo.",
         links: [
-            { text: "Programa avanzado de Cumplimiento normativo Técnico", href: "https://store.normapro.es/consultorias/cumplimiento-normativo?ref=instituto" },
-            { text: "Programa avanzado de Compliance Penal", href: "https://store.normapro.es/consultorias/compliance-penal?ref=instituto" },
-            { text: "Consultoría para automatización de procesos de negocio", href: "https://store.normapro.es/consultorias/automatizacion-procesos?ref=instituto" },
+            { text: "Programa avanzado de Cumplimiento normativo Técnico", href: "https://www.normapro.es/consultorias/cumplimiento-normativo?ref=instituto" },
+            { text: "Programa avanzado de Compliance Penal", href: "https://www.normapro.es/consultorias/compliance-penal?ref=instituto" },
+            { text: "Consultoría para automatización de procesos de negocio", href: "https://www.normapro.es/consultorias/automatizacion-procesos?ref=instituto" },
         ]
     },
     {
@@ -24,7 +24,7 @@ const soluciones = [
         title: "Tecnología NormaPro",
         description: "Nuestra Plataforma Digital NormaPro, que facilita la gestión y el control del sistema mediante la digitalización y la automatización.",
         links: [
-            { text: "Ver más sobre la Plataforma NormaPro", href: "https://store.normapro.es/?ref=instituto" },
+            { text: "Ver más sobre la Plataforma NormaPro", href: "https://www.normapro.es/?ref=instituto" },
         ]
     }
 ]
