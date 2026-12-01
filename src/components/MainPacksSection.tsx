@@ -31,7 +31,7 @@ const MainPacksSection = () => {
             : packs.filter((p) => p.categoria === selectedCategoria);
 
     return (
-        <section className="max-w-7xl mx-auto px-6 py-12">
+        <section id="soluciones" className="max-w-7xl mx-auto px-6 py-12 scroll-mt-20">
             <h2 className="text-center text-[32px] font-black text-[#010D3D] mb-4">Packs</h2>
             <p className="text-center text-[#010D3D] max-w-3xl mx-auto mb-6">
                 Todo lo que necesitas para tener tu empresa o el área de la que eres responsable bajo control, agilizar procesos internos del negocio y cumplir con la normativa.
