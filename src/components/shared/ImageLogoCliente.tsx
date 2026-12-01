@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { logoDimensions, LogoType } from "@/libs/logovars";
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
 
 const ImageLogoCliente = ({ logoName, logoType, clienteName, theme = "light" }: Props) => {
   const dimensions = logoDimensions[logoType];
+  // Si un cliente no tiene logo en blanco, se usa el de color en vez de dejar la imagen rota
+  const [sinVersionBlanca, setSinVersionBlanca] = useState(false);
 
   if (!dimensions) {
     console.warn(`LogoType "${logoType}" no es válido. Usando dimensiones por defecto.`);
@@ -28,12 +31,13 @@ const ImageLogoCliente = ({ logoName, logoType, clienteName, theme = "light" }: 
 
   const { maxWidth, maxHeight } = dimensions;
 
-  const ruta = theme === "dark" ? "/logos/white/" : "/logos/";
+  const ruta = theme === "dark" && !sinVersionBlanca ? "/logos/white/" : "/logos/";
 
   return (
     <Image
       src={`${ruta}${logoName}`}
       alt={`Logo de ${clienteName}`}
+      onError={() => setSinVersionBlanca(true)}
       width={maxWidth}
       height={maxHeight}
       style={{ maxWidth, maxHeight, height: "auto", objectFit: "contain" }}
