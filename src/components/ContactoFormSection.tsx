@@ -23,7 +23,9 @@ type Props = {
 const ContactoFormSection = ({ variant = 'default' }: Props) => {
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
   const [isSent, setIsSent] = useState(false);
+  const [aceptaPolitica, setAceptaPolitica] = useState(false);
   const isInstituto = variant === 'instituto';
+  const politicaHref = isInstituto ? 'https://store.normapro.es/politica-de-privacidad?ref=instituto' : '/politica-de-privacidad';
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -32,9 +34,11 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
       name.trim().length > 0 &&
       email.trim().length > 0 &&
       subject.trim().length > 0 &&
-      message.trim().length > 0;
+      message.trim().length > 0 &&
+      aceptaPolitica;
     if (!isValid) return;
     setFormData(initialFormData);
+    setAceptaPolitica(false);
     setIsSent(true);
   };
 
@@ -74,6 +78,12 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
               onChange={(e) => { setFormData(p => ({ ...p, message: e.target.value })); setIsSent(false); }}
               className={`${inputClass} resize-none`} />
           </div>
+          <label className="flex items-start gap-2 text-sm text-[#010D3D]">
+            <input type="checkbox" required checked={aceptaPolitica}
+              onChange={(e) => { setAceptaPolitica(e.target.checked); setIsSent(false); }}
+              className="mt-1" />
+            <span>He leído y acepto la <a href={politicaHref} target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>.</span>
+          </label>
           <div className="flex flex-col gap-2">
             <button type="submit"
               className="bg-[#010D3D] text-white font-bold px-6 py-2 rounded-lg w-fit hover:bg-[#04176f] transition text-sm">
@@ -122,7 +132,13 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
                 className="h-full min-h-[260px] w-full rounded-xl border border-[#C5CBD8] bg-white px-4 py-4 text-[15px] text-[#001B5D] outline-none focus:ring-2 focus:ring-[#00B2E3]" />
             </div>
           </div>
-          <div className="mt-20 flex flex-col items-center gap-4">
+          <label className="mt-10 flex items-start justify-center gap-3 text-[15px] text-[#001B5D]">
+            <input type="checkbox" required checked={aceptaPolitica}
+              onChange={(e) => { setAceptaPolitica(e.target.checked); setIsSent(false); }}
+              className="mt-1" />
+            <span>He leído y acepto la <a href={politicaHref} target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>.</span>
+          </label>
+          <div className="mt-10 flex flex-col items-center gap-4">
             <button type="submit"
               className="rounded-2xl bg-[#001B5D] px-10 py-4 text-[15px] font-extrabold text-white transition hover:opacity-90">
               Enviar
