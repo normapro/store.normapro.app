@@ -66,6 +66,13 @@ const DescargaInformeModal = ({
         setSubmitMessage(null);
     }, [isOpen, initialEmail]);
 
+    // Al cerrar, el foco vuelve al botón que abrió la ventana
+    useEffect(() => {
+        if (!isOpen) return;
+        const anterior = document.activeElement as HTMLElement | null;
+        return () => anterior?.focus();
+    }, [isOpen]);
+
     // La ventana se cierra con Escape
     useEffect(() => {
         if (!isOpen) return;
@@ -79,7 +86,7 @@ const DescargaInformeModal = ({
     const validate = (data: FormValues): FormErrors => {
         const nextErrors: FormErrors = {};
 
-        if (!data.nombre.trim()) nextErrors.nombre = 'Este campo es obligatorio';
+        if (!data.nombre.trim()) nextErrors.nombre = 'Introduce tu nombre.';
         if (!data.apellidos.trim()) nextErrors.apellidos = 'Este campo es obligatorio';
         if (!data.empresa.trim()) nextErrors.empresa = 'Este campo es obligatorio';
         if (!data.cargo.trim()) nextErrors.cargo = 'Este campo es obligatorio';
@@ -87,7 +94,7 @@ const DescargaInformeModal = ({
         if (!data.empleados.trim()) nextErrors.empleados = 'Este campo es obligatorio';
         if (!data.telefono.trim()) nextErrors.telefono = 'Este campo es obligatorio';
         if (!data.email.trim()) nextErrors.email = 'Este campo es obligatorio';
-        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) nextErrors.email = 'Escribe un email válido';
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) nextErrors.email = 'Introduce una dirección de correo electrónico válida.';
         if (!data.politica) nextErrors.politica = 'Debes aceptar la política de privacidad';
 
         return nextErrors;
@@ -144,18 +151,15 @@ const DescargaInformeModal = ({
                     acepta_marketing: values.marketing,
                     acepta_contacto: values.demo,
                     acepta_politica: values.politica,
+                    interes: tituloInforme,
+                    interes_tipo: 'informe',
                     origen_ruta,
                     website,
                 }),
             });
 
             if (!response.ok) {
-                const errorBody = await response.json().catch(() => null);
-                const apiMessage =
-                    typeof errorBody?.error === 'string'
-                        ? errorBody.error
-                        : 'No se pudo enviar el formulario';
-                throw new Error(apiMessage);
+                throw new Error('No hemos podido tramitar tu solicitud. Se ha producido un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.');
             }
 
             onClose();
@@ -164,7 +168,7 @@ const DescargaInformeModal = ({
             const message =
                 error instanceof Error
                     ? error.message
-                    : 'No se pudo enviar. Intentalo de nuevo en unos minutos.';
+                    : 'No hemos podido tramitar tu solicitud. Se ha producido un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.';
             setSubmitMessage(message);
         } finally {
             setIsSubmitting(false);
@@ -232,6 +236,7 @@ const DescargaInformeModal = ({
                                     Nombre
                                     <input
                                         name="nombre"
+                                        aria-invalid={!!errors.nombre}
                                         value={values.nombre}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
@@ -244,6 +249,7 @@ const DescargaInformeModal = ({
                                     Apellidos
                                     <input
                                         name="apellidos"
+                                        aria-invalid={!!errors.apellidos}
                                         value={values.apellidos}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
@@ -256,6 +262,7 @@ const DescargaInformeModal = ({
                                     Empresa
                                     <input
                                         name="empresa"
+                                        aria-invalid={!!errors.empresa}
                                         value={values.empresa}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
@@ -268,6 +275,7 @@ const DescargaInformeModal = ({
                                     Cargo en la empresa
                                     <input
                                         name="cargo"
+                                        aria-invalid={!!errors.cargo}
                                         value={values.cargo}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
@@ -280,6 +288,7 @@ const DescargaInformeModal = ({
                                     País
                                     <input
                                         name="pais"
+                                        aria-invalid={!!errors.pais}
                                         value={values.pais}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
@@ -309,6 +318,7 @@ const DescargaInformeModal = ({
                                     Teléfono
                                     <input
                                         name="telefono"
+                                        aria-invalid={!!errors.telefono}
                                         value={values.telefono}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
@@ -321,6 +331,8 @@ const DescargaInformeModal = ({
                                     Email
                                     <input
                                         name="email"
+                                        aria-invalid={!!errors.email}
+                                        type="email"
                                         value={values.email}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
@@ -331,7 +343,7 @@ const DescargaInformeModal = ({
                             </div>
 
                             {submitMessage && (
-                                <p className="text-left text-sm text-[#b42318]">{submitMessage}</p>
+                                <p role="alert" className="text-left text-sm text-[#b42318]">{submitMessage}</p>
                             )}
 
                             <label className="flex items-start gap-2 text-left text-sm sm:text-base text-[#1b2a53]">
