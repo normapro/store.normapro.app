@@ -94,15 +94,16 @@ const SolutionsDropdown = ({ mobile = false, onNavigate }: Props) => {
             <ul className="flex flex-col gap-1">
               {sectores.map((sector) => (
                 <li key={sector.id_sector}>
-                  <span
+                  <button
+                    type="button"
                     onClick={() => {
                       setSelectedSector(sector.slug);
                       setModalOpen(true);
                     }}
-                    className="block py-1 text-[14px] font-bold text-[#010D3D] font-mulish hover:underline cursor-pointer"
+                    className="block text-left py-1 text-[14px] font-bold text-[#010D3D] font-mulish hover:underline cursor-pointer"
                   >
                     {sector.description}
-                  </span>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -184,12 +185,13 @@ const SolutionsDropdown = ({ mobile = false, onNavigate }: Props) => {
               <ul className="space-y-[6px] ml-[10px]">
                 {sectores.map((sector) => (
                   <li key={sector.id_sector}>
-                    <span
+                    <button
+                      type="button"
                       onClick={() => { setSelectedSector(sector.slug); setModalOpen(true); }}
-                      className="hover:underline font-mulish text-[14px] text-[#010D3D] font-bold leading-[18px] cursor-pointer"
+                      className="text-left hover:underline font-mulish text-[14px] text-[#010D3D] font-bold leading-[18px] cursor-pointer"
                     >
                       {sector.description}
-                    </span>
+                    </button>
                   </li>
                 ))}
               </ul>
