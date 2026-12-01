@@ -58,8 +58,9 @@ const MainAplicacionesSection = () => {
                       />
                     </div>
                     <div>
-                      <p className="font-bold text-[#010D3D] text-sm sm:text-base">{app.description}</p>
+                      <h3 className="font-bold text-[#010D3D] text-sm sm:text-base">{app.description}</h3>
                       <p className="text-[#4B4B4B] text-xs sm:text-sm">{app.shortDescription}</p>
+                      <span className="mt-1 inline-block text-xs sm:text-sm font-bold text-[#010D3D] underline underline-offset-2">Ver aplicación</span>
                     </div>
                   </div>
                 </Link>

@@ -11,6 +11,8 @@ export const INSTITUTO_SITE_NAME = "Instituto de Innovación, Ciencia y Empresa"
 // Imagen por defecto para redes sociales: logo existente en /public.
 export const DEFAULT_OG_IMAGE = "/logos/NormaPro_Horizontal_Color@2x.png";
 export const INSTITUTO_LOGO = "/iconoInstituto.svg";
+// Imagen para redes del sitio Instituto: PNG (las redes no aceptan SVG).
+export const INSTITUTO_OG_IMAGE = "/og-instituto.png";
 
 // Hosts que sirve cada sitio (los usa también el middleware).
 export const INSTITUTO_HOSTS = [
@@ -94,7 +96,7 @@ export function pageMetadata({
 	const canonical = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}`;
 	const resolvedTitle = cleanTitleWeb ? { absolute: cleanTitleWeb } : cleanTitle || undefined;
 	const socialTitle = cleanTitleWeb || cleanTitle || undefined;
-	const images = [{ url: image || (site === "instituto" ? INSTITUTO_LOGO : DEFAULT_OG_IMAGE) }];
+	const images = [{ url: image || (site === "instituto" ? INSTITUTO_OG_IMAGE : DEFAULT_OG_IMAGE) }];
 
 	return {
 		...(resolvedTitle ? { title: resolvedTitle } : {}),

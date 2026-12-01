@@ -52,6 +52,12 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
+  // Al cerrar, el foco vuelve al botón que abrió la ventana
+  React.useEffect(() => {
+    const anterior = document.activeElement as HTMLElement | null;
+    return () => anterior?.focus();
+  }, []);
+
   const onTextChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
@@ -67,24 +73,35 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitMessage(null);
+    const campos = e.currentTarget.elements;
+    // Enseña el aviso y lleva el foco al campo que falla
+    const avisa = (campo: string, texto: string) => {
+      setSubmitMessage(texto);
+      (campos.namedItem(campo) as HTMLElement | null)?.focus();
+    };
 
-    if (!form.nombre.trim() || !form.apellidos.trim()) {
-      setSubmitMessage("Escribe tu nombre y tus apellidos.");
+    if (!form.nombre.trim()) {
+      avisa("nombre", "Escribe tu nombre y tus apellidos.");
+      return;
+    }
+
+    if (!form.apellidos.trim()) {
+      avisa("apellidos", "Escribe tu nombre y tus apellidos.");
       return;
     }
 
     if (form.consulta.trim().length < 10) {
-      setSubmitMessage("Cuéntanos tu consulta (mínimo 10 caracteres).");
+      avisa("consulta", "Cuéntanos tu consulta (mínimo 10 caracteres).");
       return;
     }
 
     if (!form.acepta_politica) {
-      setSubmitMessage("Debes aceptar la política de privacidad.");
+      avisa("acepta_politica", "Debes aceptar la política de privacidad.");
       return;
     }
 
     if (!form.acepta_contacto) {
-      setSubmitMessage("Necesitamos tu permiso para contactarte.");
+      avisa("acepta_contacto", "Necesitamos tu permiso para contactarte.");
       return;
     }
 
@@ -371,7 +388,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
           </div>
 
           {submitMessage && (
-            <p className={`mt-4 text-center text-sm font-semibold ${isSent ? "text-[#119F3B]" : "text-red-500"}`}>{submitMessage}</p>
+            <p role={isSent ? "status" : "alert"} className={`mt-4 text-center text-sm font-semibold ${isSent ? "text-[#119F3B]" : "text-red-500"}`}>{submitMessage}</p>
           )}
 
           <div className="flex justify-center mt-8">

@@ -138,7 +138,8 @@ export default function NosotrosPage() {
         <CertificacionesSection
             title="Calidad y seguridad certificada"
             subtitle="Nuestros productos y servicios cuentan con certificaciones reconocidas."
-            images={["9001.png", "27001.png", "45001.png", "iqnet.png", "qaec.png", "ascom.png"]}
+            images={["9001.png", "27001.png", "45001.png", "iqnet.png"]}
+            miembros={["qaec.png", "ascom.png"]}
         />
 
         <section className="w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">

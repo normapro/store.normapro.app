@@ -51,6 +51,19 @@ const MainFormacionSection = ({ isInstituto = false}: { isInstituto?: boolean })
             ))}
           </div>
         </div>
+
+        {/* Los usuarios de NormaPro ya tienen la formación normativa incluida: mismo destino que «Entrar» */}
+        {!isInstituto && (
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 rounded-xl bg-[#f9d7e3] px-6 py-5 text-[#010D3D]">
+            <p className="font-bold text-center md:text-left">Formación normativa incluida para usuarios de NormaPro</p>
+            <a
+              href="https://danubio.normapro.es"
+              className="rounded-lg bg-[#010D3D] px-5 py-2 font-bold text-white hover:bg-[#04176f] transition whitespace-nowrap"
+            >
+              Acceder a mi formación
+            </a>
+          </div>
+        )}
       </section>
     </div>
   );
