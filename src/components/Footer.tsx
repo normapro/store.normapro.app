@@ -42,6 +42,7 @@ const Footer = () => {
 				body: JSON.stringify({
 					email,
 					acepta_marketing: aceptaNewsletter,
+acepta_politica: aceptaNewsletter,
 					website,
 					origen_ruta,
 				}),
