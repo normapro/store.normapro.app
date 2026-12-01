@@ -111,7 +111,7 @@ acepta_politica: aceptaNewsletter,
 								<span>Acepto recibir comunicaciones comerciales de NormaPro y la <Link href="/politica-de-privacidad" className="underline">política de privacidad</Link>.</span>
 							</label>
 							{newsletterMessage && (
-								<p className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
+								<p role="status" className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
 							)}
 						</div>
 						<div className="flex items-center gap-8 text-base">
