@@ -96,6 +96,12 @@ const MainPacksSection = () => {
                     </Link>
                 ))}
             </div>
+
+            <div className="flex justify-center mt-8">
+                <Link href="/soluciones/all" className="text-l font-bold text-[#010d3d] underline underline-offset-4">
+                    Ver todas las soluciones
+                </Link>
+            </div>
         </section>
     );
 };
