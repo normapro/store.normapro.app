@@ -12,20 +12,17 @@ const oficinas = [
   {
     ciudad: "Jaén",
     direccion: "C/ Antonio de las Viñas nº 35",
-    cp: "23009 Jaén",
-    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.1!2d-3.7849!3d37.7796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6d5c05f8b2d0f1%3A0x1!2sC%2F+Antonio+de+las+Vi%C3%B1as%2C+35%2C+23009+Ja%C3%A9n!5e0!3m2!1ses!2ses!4v1"
+    cp: "23009 Jaén"
   },
   {
     ciudad: "Sevilla",
     direccion: "C/ Regla León 17 – Bajo",
-    cp: "41010 Sevilla",
-    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3170.1!2d-6.0!3d37.38!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sC%2F+Regla+Le%C3%B3n+17%2C+41010+Sevilla!5e0!3m2!1ses!2ses!4v1"
+    cp: "41010 Sevilla"
   },
   {
     ciudad: "Murcia",
     direccion: "C/ Polo de Medina 21, 1°",
-    cp: "30004 Murcia",
-    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149!2d-1.1307!3d37.9834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sC%2F+Polo+de+Medina+21%2C+30004+Murcia!5e0!3m2!1ses!2ses!4v1"
+    cp: "30004 Murcia"
   }
 ];
 
@@ -69,8 +66,10 @@ export default function ContactoPage() {
                             <h3 className="text-[#010D3D] text-2xl font-black">{oficina.ciudad}</h3>
                             <div className="w-full h-52 rounded-xl overflow-hidden">
                                 <ConsentEmbed provider="Google Maps" className="w-full h-full">
+                                {/* El mapa busca la calle y el número (sin piso) para que salga la chincheta de la oficina */}
                                 <iframe
-                                    src={oficina.mapSrc}
+                                    src={`https://www.google.com/maps?q=${encodeURIComponent(`${oficina.direccion.split(/[–,]/)[0].trim()}, ${oficina.cp}`)}&output=embed`}
+                                    title={`Mapa de la oficina de ${oficina.ciudad}`}
                                     width="100%"
                                     height="100%"
                                     style={{ border: 0 }}
