@@ -15,6 +15,7 @@ const Footer = () => {
     const [website, setWebsite] = useState("");
     const [isSubmittingNewsletter, setIsSubmittingNewsletter] = useState(false);
     const [newsletterMessage, setNewsletterMessage] = useState<string | null>(null);
+    const [aceptaNewsletter, setAceptaNewsletter] = useState(false);
 
     const handleNewsletterSubmit = async () => {
         const email = newsletterEmail.trim();
@@ -22,6 +23,11 @@ const Footer = () => {
 
         if (!email) {
             setNewsletterMessage("Introduce un email válido.");
+            return;
+        }
+
+        if (!aceptaNewsletter) {
+            setNewsletterMessage("Para suscribirte tienes que aceptar las comunicaciones comerciales y la política de privacidad.");
             return;
         }
 
@@ -35,7 +41,7 @@ const Footer = () => {
                 },
                 body: JSON.stringify({
                     email,
-                    acepta_marketing: true,
+                    acepta_marketing: aceptaNewsletter,
                     website,
                     origen_ruta,
                 }),
@@ -72,12 +78,12 @@ const Footer = () => {
                     <div className="flex flex-col md:flex-row justify-between items-center border-b border-white/20 pb-8 gap-6">
                         <div className="w-full md:w-full">
 
-                            <div className="flex items-center gap-8">
-                                <p className="text-base w-[500px] leading-relaxed">
+                            <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+                                <p className="text-base md:w-[500px] leading-relaxed">
                                     Suscríbete a nuestra newsletter y mantente informado de las
                                     novedades de Instituto de Innovación, Ciencia y Empresa.
                                 </p>
-                                <div className="flex flex-1">
+                                <div className="flex flex-col sm:flex-row flex-1 gap-2 sm:gap-0">
                                     <HoneypotField value={website} onChange={setWebsite} />
                                     <input
                                         type="email"
@@ -85,18 +91,27 @@ const Footer = () => {
                                         value={newsletterEmail}
                                         onChange={(e) => setNewsletterEmail(e.target.value)}
                                         disabled={isSubmittingNewsletter}
-                                        className="px-4 rounded-l-md w-full text-black placeholder:text-gray-500 text-[15px] bg-white h-[40px]"
+                                        className="px-4 rounded-md sm:rounded-r-none w-full text-black placeholder:text-gray-500 text-[15px] bg-white h-[40px]"
                                     />
                                     <button
                                         type="button"
                                         onClick={handleNewsletterSubmit}
                                         disabled={isSubmittingNewsletter}
-                                        className="bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] px-6 py-2 rounded-r-md text-white text-[15px] font-bold h-[40px] whitespace-nowrap disabled:opacity-70"
+                                        className="bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] px-6 py-2 rounded-md sm:rounded-l-none text-white text-[15px] font-bold h-[40px] whitespace-nowrap disabled:opacity-70"
                                     >
                                         {isSubmittingNewsletter ? "Enviando..." : "Suscribirme a la newsletter"}
                                     </button>
                                 </div>
                             </div>
+                            <label className="mt-3 flex gap-3 items-start text-sm text-white/90">
+                                <input
+                                    type="checkbox"
+                                    checked={aceptaNewsletter}
+                                    onChange={(e) => setAceptaNewsletter(e.target.checked)}
+                                    className="mt-1"
+                                />
+                                <span>Acepto recibir comunicaciones comerciales de Instituto de Innovación, Ciencia y Empresa y la <Link href="https://store.normapro.es/politica-de-privacidad?ref=instituto" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</Link>.</span>
+                            </label>
                             {newsletterMessage && (
                                 <p className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
                             )}
@@ -129,7 +144,7 @@ const Footer = () => {
                         </div>
 
                         {/* Menú navegación */}
-                        <div className="col-span-12 md:col-span-10 grid grid-cols-3 gap-10 text-base">
+                        <div className="col-span-12 md:col-span-10 grid grid-cols-1 sm:grid-cols-3 gap-10 text-base">
                             {/* Columna 1 */}
                             <div className="flex flex-col gap-8">
                                 <div className="flex flex-col gap-2">
@@ -142,7 +157,7 @@ const Footer = () => {
                                         Cumplimiento normativo técnico
                                     </Link>
                                     <Link
-                                        href="https://store.normapro.es/consultorias/cumpliance-penal?ref=instituto"
+                                        href="https://store.normapro.es/consultorias/compliance-penal?ref=instituto"
                                         target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
@@ -158,8 +173,8 @@ const Footer = () => {
                                     <Link href="/ingenieria" className="font-bold">Ingeniería y Medioambiente</Link>
                                 </div>
                                 <div className="flex flex-col gap-2">
-                                    <span className="font-normal text-white/60">Sobre Instituto de Innovación Ciencia y Empresa</span>
-                                    <Link href="/que-hacemos" className="font-bold">Sobre nosotros</Link>
+                                    <span className="font-normal text-white/60">Sobre Instituto de Innovación, Ciencia y Empresa</span>
+                                    <Link href="/que-hacemos" className="font-bold">Qué hacemos</Link>
                                     <Link href="/mision-vision-valores" className="font-bold">Misión, Visión y valores</Link>
                                     <Link href="/equipo" className="font-bold">El equipo</Link>
                                     <Link
@@ -167,7 +182,7 @@ const Footer = () => {
                                         target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
-                                        Política
+                                        Políticas
                                     </Link>
                                 </div>
                             </div>
@@ -201,7 +216,7 @@ const Footer = () => {
                                     <Link href="/contacto" className="font-bold">Contacta con nosotros</Link>
                                     <Link
                                         href="https://store.normapro.es/partners?ref=instituto"
-                                        target="_blank" rel="noopener noferrer"
+                                        target="_blank" rel="noopener noreferrer"
                                         className="font-bold"
                                     >
                                         Hazte Partner NormaPro
@@ -272,23 +287,26 @@ const Footer = () => {
             {/* Texto legal */}
             <div className="mt-6 flex flex-row text-center justify-between text-xs text-gray-500">
                 <p>
-                    © Instituto de Innovación y Empresa
+                    © Instituto de Innovación, Ciencia y Empresa
                 </p>
                 <p className="grid grid-cols-3 gap-10">
                     <Link
                         href="https://store.normapro.es/aviso-legal?ref=instituto"
+                        target="_blank" rel="noopener noreferrer"
                         className="hover:underline"
                     >
                         Aviso Legal
                     </Link>
                     <Link
                         href="https://store.normapro.es/politica-de-privacidad?ref=instituto"
+                        target="_blank" rel="noopener noreferrer"
                         className="hover:underline"
                     >
                         Política de privacidad
                     </Link>
                     <Link
                         href="https://store.normapro.es/politica-de-cookies-ue?ref=instituto"
+                        target="_blank" rel="noopener noreferrer"
                         className="hover:underline"
                     >
                         Política de cookies
