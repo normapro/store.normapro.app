@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, FormEvent, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import SolutionsDropdown from "@/components/menu/SolutionsDropdown";
@@ -47,6 +48,13 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
   const [showResults, setShowResults] = useState(false);
   const [activeTab, setActiveTab] = useState("Resultados");
   const [openModalContacto, setOpenModalContacto] = useState(false);
+  const pathname = usePathname();
+
+  // Al cambiar de página se cierran los desplegables y el buscador
+  useEffect(() => {
+    setAllDropdownsToFalse();
+    setIsSearchOpen(false);
+  }, [pathname]);
   const tabOrder = ["Resultados", "Aplicaciones", "Soluciones"];
 
   const fetchResults = useCallback(async (query: string) => {
@@ -146,7 +154,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 className={`relative h-16 flex items-center px-4 transition-colors rounded-t-3xl ${isSolutionsOpen ? "bg-[#f8f8fa]" : "hover:bg-[#f8f8fa]"}`}
                 onMouseEnter={() => { setAllDropdownsToFalse(); setIsSolutionsOpen(true); }}
               >
-                <button className="text-[#010d3d] text-[14px]">
+                <button type="button" onClick={() => { const abrir = !isSolutionsOpen; setAllDropdownsToFalse(); setIsSolutionsOpen(abrir); }} aria-expanded={isSolutionsOpen} className="text-[#010d3d] text-[14px]">
                   Soluciones <FontAwesomeIcon icon={faChevronDown} className="text-[10px]" />
                 </button>
               </div>
@@ -154,7 +162,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 className={`relative h-16 flex items-center px-4 transition-colors rounded-t-3xl ${isAplicacionesOpen ? "bg-[#f8f8fa]" : "hover:bg-[#f8f8fa]"}`}
                 onMouseEnter={() => { setAllDropdownsToFalse(); setIsAplicacionesOpen(true); }}
               >
-                <button className="text-[#010d3d] text-[14px]">
+                <button type="button" onClick={() => { const abrir = !isAplicacionesOpen; setAllDropdownsToFalse(); setIsAplicacionesOpen(abrir); }} aria-expanded={isAplicacionesOpen} className="text-[#010d3d] text-[14px]">
                   Aplicaciones <FontAwesomeIcon icon={faChevronDown} className="text-[10px]" />
                 </button>
               </div>
@@ -162,7 +170,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 className={`relative h-16 flex items-center px-4 transition-colors rounded-t-3xl ${isConsultoriaOpen ? "bg-[#f8f8fa]" : "hover:bg-[#f8f8fa]"}`}
                 onMouseEnter={() => { setAllDropdownsToFalse(); setIsConsultoriaOpen(true); }}
               >
-                <button className="text-[#010d3d] text-[14px]">
+                <button type="button" onClick={() => { const abrir = !isConsultoriaOpen; setAllDropdownsToFalse(); setIsConsultoriaOpen(abrir); }} aria-expanded={isConsultoriaOpen} className="text-[#010d3d] text-[14px]">
                   Consultoría <FontAwesomeIcon icon={faChevronDown} className="text-[10px]" />
                 </button>
               </div>
@@ -259,6 +267,9 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                   <button type="button" onClick={() => { setIsMobileMenuOpen(false); setIsModalOpen(true); }} className="mt-3 w-full rounded-lg px-4 py-2 text-white font-bold bg-gradient-to-r from-[#00B2E3] to-[#CCA1DD]">
                     Descubrir →
                   </button>
+                </div>
+                <div className="mt-6 flex justify-center">
+                  <NormaProAccessButton />
                 </div>
                 <div className="mt-6 flex items-center justify-center gap-8 text-base">
                   <span>Síguenos en</span>

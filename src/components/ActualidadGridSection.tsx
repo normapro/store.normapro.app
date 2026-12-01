@@ -211,7 +211,10 @@ export default function ActualidadGridSection({
 										/>
 									</Link>
 								)}
-								<p className="mt-4 text-xs text-[#010D3D]">{noticia.fecha}</p>
+								{parseCategorias(noticia.categoria ?? null).filter((cat) => cat !== "destacado").length > 0 && (
+									<p className="mt-4 text-xs font-bold uppercase text-[#77809d]">{parseCategorias(noticia.categoria ?? null).filter((cat) => cat !== "destacado").join(" · ")}</p>
+								)}
+								<p className="mt-2 text-xs text-[#010D3D]">{noticia.fecha}</p>
 								<h3 className="mt-3 text-base font-bold text-[#010D3D] leading-tight w-[85%]">
 									{isInstituto ? (
 										<a
