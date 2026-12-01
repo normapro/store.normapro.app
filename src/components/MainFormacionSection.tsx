@@ -30,7 +30,7 @@ const MainFormacionSection = ({ isInstituto = false}: { isInstituto?: boolean })
     <div className={theme.general}>
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className={theme.card + " rounded-xl w-full md:h-[460px] mt-10 mb-10 relative overflow-hidden"}>
-          {!isInstituto && <p className="text-center text-sm font-bold uppercase text-[#010D3D] mt-6">Formación</p>}
+          {!isInstituto && <p className="text-center text-sm font-bold text-[#010D3D] mt-6">Formación</p>}
           <h2 className={"text-center text-[32px] font-black text-[#010D3D] mb-4 " + (isInstituto ? "mt-6" : "")}>{isInstituto ? "Formación" : "Academia NormaPro"}</h2>
           <p className="text-center text-[#010D3D] max-w-3xl mx-auto mb-6">
             {isInstituto ? "Navegamos contigo hacia una evolución tecnológica accesible, segura y sin barreras." : "Formación para comprender la normativa y aplicarla en tu empresa."}

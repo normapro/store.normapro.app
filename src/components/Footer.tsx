@@ -158,7 +158,7 @@ acepta_politica: aceptaNewsletter,
 								<button type="button" onClick={() => setOpenModal(true)} className="block w-full text-center md:text-left cursor-pointer">
 									Contacto
 								</button>
-								<button type="button" onClick={() => setOpenModal(true)} className="block w-full text-center md:text-left cursor-pointer text-[#00b2e3] underline underline-offset-4">
+								<button type="button" onClick={() => setOpenModal(true)} className="block w-full text-center md:text-left cursor-pointer text-[#00b2e3] underline underline-offset-4 whitespace-nowrap">
 									Solicitar asesoramiento →
 								</button>
 							</div>
