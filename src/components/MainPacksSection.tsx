@@ -77,7 +77,7 @@ const MainPacksSection = () => {
                     >
                         {/* Texto izquierda */}
                         <div className="flex flex-col gap-3">
-                            <p className="text-[16px] font-bold text-[#010D3D]">{pack.description}</p>
+                            <h3 className="text-[16px] font-bold text-[#010D3D]">{pack.description}</h3>
                             <span className="underline font-bold text-[#00aae0] text-sm group-hover:text-blue-600 transition">
                                 Saber más
                             </span>
