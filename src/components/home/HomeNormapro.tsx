@@ -63,11 +63,11 @@ export default function HomeNormapro() {
       </FadeInOnScroll>
 
       <FadeInOnScroll>
-        <MainAplicacionesSection />
+        <MainConsultoriaSection />
       </FadeInOnScroll>
 
       <FadeInOnScroll>
-        <MainConsultoriaSection />
+        <MainAplicacionesSection />
       </FadeInOnScroll>
 
       <FadeInOnScroll>
