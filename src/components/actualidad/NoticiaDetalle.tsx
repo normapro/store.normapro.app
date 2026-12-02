@@ -164,7 +164,7 @@ export default function NoticiaDetalle({ noticia }: Props) {
 						</h1>
 
 						<div className="mt-5 flex flex-wrap items-center gap-5 text-sm font-bold text-[#0B1D4D]">
-							{categorias.filter((categoria) => categoria.toLowerCase() !== 'destacado').map((categoria) => (
+							{categorias.filter((categoria) => !['destacado', 'destacadas'].includes(categoria.toLowerCase())).map((categoria) => (
 								<Link key={categoria} href={`/actualidad?tema=${encodeURIComponent(categoria)}`} className="underline underline-offset-2">
 									{categoria}
 								</Link>
