@@ -199,7 +199,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
             </div>
 
             <div className="md:hidden flex items-center gap-2">
-              <button onClick={() => { setIsSearchOpen((prev) => !prev); setIsMobileMenuOpen(false); }} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`} aria-label="Abrir buscador">
+              <button onClick={() => { const abrir = !isSearchOpen; setAllDropdownsToFalse(); setIsSearchOpen(abrir); setIsMobileMenuOpen(false); }} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`} aria-label="Abrir buscador">
                 <FontAwesomeIcon icon={faMagnifyingGlass} className="text-[#010d3d]" />
               </button>
               <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menú" aria-expanded={isMobileMenuOpen}>
