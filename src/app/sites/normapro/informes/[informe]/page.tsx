@@ -74,6 +74,19 @@ function normalizePrologoField(field: unknown): { items: PrologoInformeItem[]; h
 	return { items: [], html: null };
 }
 
+// Parte un texto plano en párrafos por sus saltos de línea.
+function splitParagraphs(text: string): string[] {
+	return text
+		.split(/\r?\n/)
+		.map((line) => line.trim())
+		.filter((line) => line.length > 0);
+}
+
+const HTML_TAG_PATTERN = /<\/?[a-z][\s\S]*>/i;
+
+// Títulos de bloque que repiten el encabezado de la sección.
+const RESUMEN_TITLES = ["resumen ejecutivo", "prologo", "prólogo"];
+
 function normalizeIndiceChild(child: IndiceInformeChild): string {
 	if (typeof child === "string") {
 		return child.trim();
@@ -231,7 +244,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 		);
 	}
 
-	const titulo = data.titulo?.trim() || "Informe sin titulo";
+	const titulo = data.titulo?.trim() || "Informe sin título";
 	const prologoItems = data.prologoSafe;
 	const prologoHtml = data.prologoHtmlSafe;
 	const indiceItems = data.indiceSafe;
@@ -282,7 +295,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 									<img
 										src={data.resolvedImgInforme}
 										alt={titulo}
-										className="w-full w-[2000px]"
+										className="w-full max-h-[240px] md:max-h-none object-contain"
 									/>
 								) : (
 									<div className="h-full w-full grid place-items-center px-6 text-center text-white text-lg font-semibold">
@@ -306,30 +319,43 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 						<div>
 							{/*  prologo */}
 							<section>
-								<h2 className="text-[42px] font-extrabold text-[#010d3d] mb-4">Prólogo</h2>
-								{prologoHtml ? (
+								<h2 className="text-[42px] font-extrabold text-[#010d3d] mb-4">Resumen ejecutivo</h2>
+								{prologoHtml && HTML_TAG_PATTERN.test(prologoHtml) ? (
 									<div
 										className="text-[#010d3d] text-[22px] leading-relaxed [&_p]:mb-4 [&_p:empty]:hidden [&_br]:block [&_br]:my-1 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ul]:space-y-2 [&_li]:leading-relaxed"
 										dangerouslySetInnerHTML={{ __html: prologoHtml }}
 									/>
+								) : prologoHtml ? (
+									<div className="space-y-4">
+										{splitParagraphs(prologoHtml).map((parrafo, parrafoIndex) => (
+											<p key={`prologo-p-${parrafoIndex}`} className="text-[#010d3d] text-[22px] leading-relaxed">{parrafo}</p>
+										))}
+									</div>
 								) : prologoItems.length === 0 ? (
-									<p className="text-[#010d3d] text-[22px] leading-relaxed">Contenido de prólogo pendiente.</p>
+									<p className="text-[#010d3d] text-[22px] leading-relaxed">Resumen ejecutivo pendiente.</p>
 								) : (
 									<div className="space-y-6">
 										{prologoItems.map((item, index) => {
-											const title = item.title?.trim();
+											const rawTitle = item.title?.trim();
+											const title = rawTitle && !RESUMEN_TITLES.includes(rawTitle.toLowerCase()) ? rawTitle : "";
 											const content = item.content?.trim();
 
 											return (
 												<article key={`prologo-${index}`}>
 													{title ? <h3 className="text-[26px] font-bold text-[#010d3d] mb-2">{title}</h3> : null}
-													{content && /<\/?[a-z][\s\S]*>/i.test(content) ? (
+													{content && HTML_TAG_PATTERN.test(content) ? (
 														<div
 															className="text-[#010d3d] text-[18px] leading-relaxed [&_p]:mb-4 [&_p:empty]:hidden [&_br]:block [&_br]:my-1 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ul]:space-y-2 [&_li]:leading-relaxed"
 															dangerouslySetInnerHTML={{ __html: content }}
 														/>
+													) : content ? (
+														<div className="space-y-4">
+															{splitParagraphs(content).map((parrafo, parrafoIndex) => (
+																<p key={`prologo-${index}-p-${parrafoIndex}`} className="text-[#010d3d] text-[22px] leading-relaxed">{parrafo}</p>
+															))}
+														</div>
 													) : (
-														<p className="text-[#010d3d] text-[22px] leading-relaxed">{content || "Texto pendiente."}</p>
+														<p className="text-[#010d3d] text-[22px] leading-relaxed">Texto pendiente.</p>
 													)}
 												</article>
 											);
