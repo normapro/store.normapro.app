@@ -78,6 +78,23 @@ const parseCategorias = (categoria: string | null): string[] => {
 		.filter((item) => item.length > 0);
 };
 
+// El editor guarda algunos temas con errata ('Mediambiente', 'Digitalizacion'): se buscan con su alias y se muestran bien escritos
+const ALIAS_TEMAS: Record<string, string[]> = {
+	medioambiente: ['medio ambiente', 'mediambiente'],
+	'digitalización': ['digitalizacion'],
+};
+const NOMBRE_TEMA: Record<string, string> = {
+	mediambiente: 'medioambiente',
+	digitalizacion: 'digitalización',
+};
+// «Destacado/Destacadas» marca la noticia como destacada; no es un tema que deba salir en la tarjeta
+const ETIQUETAS_OCULTAS = ['destacado', 'destacadas'];
+
+const getTemasVisibles = (categoria: string | null): string[] =>
+	parseCategorias(categoria)
+		.filter((cat) => !ETIQUETAS_OCULTAS.includes(cat))
+		.map((cat) => NOMBRE_TEMA[cat] ?? cat);
+
 /** Rejilla de noticias de Actualidad; excluirId deja fuera una noticia (la que se está leyendo) */
 export default function ActualidadGridSection({
 	onlyLatest,
@@ -118,7 +135,7 @@ export default function ActualidadGridSection({
 	const noticiasToShow = useMemo(() => {
 		const temasActivos = temaActivo === 'todos'
 			? (temas ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean)
-			: [temaActivo.toLowerCase()];
+			: [temaActivo.toLowerCase(), ...(ALIAS_TEMAS[temaActivo.toLowerCase()] ?? [])];
 
 		const noticiasVisibles = noticias.filter((noticia) => noticia.id_noticia !== excluirId);
 		const noticiasFiltradas = temasActivos.length === 0
@@ -211,8 +228,8 @@ export default function ActualidadGridSection({
 										/>
 									</Link>
 								)}
-								{parseCategorias(noticia.categoria ?? null).filter((cat) => cat !== "destacado").length > 0 && (
-									<p className="mt-4 text-xs font-bold uppercase text-[#77809d]">{parseCategorias(noticia.categoria ?? null).filter((cat) => cat !== "destacado").join(" · ")}</p>
+								{getTemasVisibles(noticia.categoria ?? null).length > 0 && (
+									<p className="mt-4 text-xs font-bold uppercase text-[#77809d]">{getTemasVisibles(noticia.categoria ?? null).join(" · ")}</p>
 								)}
 								<p className="mt-2 text-xs text-[#010D3D]">{noticia.fecha}</p>
 								<h3 className="mt-3 text-base font-bold text-[#010D3D] leading-tight w-[85%]">

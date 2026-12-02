@@ -10,7 +10,7 @@ const tabs = ['Todas las publicaciones', 'Destacadas', 'Temas', 'Servicios'];
 const temasDisponibles = [
 	{ label: 'Tecnología', filters: ['Tecnología', 'Tecnologica'] },
 	{ label: 'Salud', filters: ['Salud'] },
-	{ label: 'Medioambiente', filters: ['Medioambiente', 'Medio ambiente'] },
+	{ label: 'Medioambiente', filters: ['Medioambiente', 'Medio ambiente', 'Mediambiente'] },
 	{ label: 'Digitalización', filters: ['Digitalización', 'Digitalizacion'] },
 	{ label: 'Formación', filters: ['Formación', 'Formacion'] },
 	{ label: 'Industria', filters: ['Industria'] },
