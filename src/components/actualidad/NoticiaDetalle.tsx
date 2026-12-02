@@ -121,7 +121,7 @@ export default function NoticiaDetalle({ noticia }: Props) {
 							href: solucion.slug ? `/soluciones/${slugAmbitoForHref}/${solucion.slug}` : null,
 						};
 					})
-					.filter(Boolean) as SolucionRelacionada[];
+					.filter((solucion) => solucion?.href) as SolucionRelacionada[];
 
 				setSolucionesRelacionadas(solucionesFiltradas);
 			} catch (err) {
@@ -164,7 +164,7 @@ export default function NoticiaDetalle({ noticia }: Props) {
 						</h1>
 
 						<div className="mt-5 flex flex-wrap items-center gap-5 text-sm font-bold text-[#0B1D4D]">
-							{categorias.filter((categoria) => categoria !== 'Destacado').map((categoria) => (
+							{categorias.filter((categoria) => categoria.toLowerCase() !== 'destacado').map((categoria) => (
 								<Link key={categoria} href={`/actualidad?tema=${encodeURIComponent(categoria)}`} className="underline underline-offset-2">
 									{categoria}
 								</Link>
@@ -235,19 +235,12 @@ export default function NoticiaDetalle({ noticia }: Props) {
 
 							<div className="space-y-2 mt-10">
 								{solucionesRelacionadas.map((sol, index) => (
-									sol.href ? (
-										<Link key={sol.id_solucion} href={sol.href} className="block">
-											<div className="py-2 px-3 bg-white shadow rounded-lg flex items-center hover:bg-[#f7fbff] transition-colors">
-												<FontAwesomeIcon icon={iconForSolution(index)} className="w-5 h-5 text-[#010D3D] mr-3" />
-												<p className="font-bold text-[#0B1D4D] text-[15px] leading-tight">{sol.description}</p>
-											</div>
-										</Link>
-									) : (
-										<div key={sol.id_solucion} className="py-2 px-3 bg-white shadow rounded-lg flex items-center">
+									<Link key={sol.id_solucion} href={sol.href ?? '#'} className="block">
+										<div className="py-2 px-3 bg-white shadow rounded-lg flex items-center hover:bg-[#f7fbff] transition-colors">
 											<FontAwesomeIcon icon={iconForSolution(index)} className="w-5 h-5 text-[#010D3D] mr-3" />
 											<p className="font-bold text-[#0B1D4D] text-[15px] leading-tight">{sol.description}</p>
 										</div>
-									)
+									</Link>
 								))}
 							</div>
 						</div>
