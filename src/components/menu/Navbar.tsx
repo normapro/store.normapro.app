@@ -138,6 +138,14 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
 
   const handleSearchSubmit = (e: FormEvent) => { e.preventDefault(); };
 
+  // Pone en negrita el término buscado dentro del nombre del resultado
+  const resaltarTermino = (texto: string) => {
+    const termino = searchQuery.trim();
+    if (typeof texto !== "string" || termino.length < 3) return texto;
+    const escapado = termino.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return texto.split(new RegExp(`(${escapado})`, "gi")).map((parte, i) => (i % 2 === 1 ? <strong key={i} className="font-black">{parte}</strong> : parte));
+  };
+
   return (
     <>
       {/* Barra superior */}
@@ -334,7 +342,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 <div className="space-y-10 max-w-4xl min-h-[200px]">
                   {groupedResults[activeTab]?.length > 0 ? groupedResults[activeTab].map((item: any, idx: number) => (
                     <Link key={idx} href={`/${item.slug}`} className="group block" onClick={() => setIsSearchOpen(!isSearchOpen)}>
-                      <h4 className="text-[18px] font-bold text-[#020a31] group-hover:text-blue-600 transition-colors mb-1">{item.name}</h4>
+                      <h4 className="text-[18px] font-bold text-[#020a31] group-hover:text-blue-600 transition-colors mb-1">{resaltarTermino(item.name)}</h4>
                       <p className="text-gray-600 leading-relaxed text-[15px]">{item.description || "Haz clic para ver los detalles de este recurso."}</p>
                     </Link>
                   )) : <div className="text-gray-400 py-10">No hay resultados en esta categoría.</div>}
