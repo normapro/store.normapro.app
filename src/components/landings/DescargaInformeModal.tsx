@@ -179,7 +179,7 @@ const DescargaInformeModal = ({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#010d3d]/45 px-4 py-6 sm:items-center"
+            className="fixed inset-0 z-[110] flex items-start justify-center overflow-y-auto bg-[#010d3d]/45 px-4 py-6 sm:items-center"
             onClick={onClose}
         >
             <div
@@ -233,7 +233,7 @@ const DescargaInformeModal = ({
                             <HoneypotField value={website} onChange={setWebsite} />
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Nombre
+                                    Nombre *
                                     <input
                                         name="nombre"
                                         aria-invalid={!!errors.nombre}
@@ -246,7 +246,7 @@ const DescargaInformeModal = ({
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Apellidos
+                                    Apellidos *
                                     <input
                                         name="apellidos"
                                         aria-invalid={!!errors.apellidos}
@@ -259,7 +259,7 @@ const DescargaInformeModal = ({
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Empresa
+                                    Empresa *
                                     <input
                                         name="empresa"
                                         aria-invalid={!!errors.empresa}
@@ -272,7 +272,7 @@ const DescargaInformeModal = ({
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Cargo en la empresa
+                                    Cargo en la empresa *
                                     <input
                                         name="cargo"
                                         aria-invalid={!!errors.cargo}
@@ -285,7 +285,7 @@ const DescargaInformeModal = ({
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    País
+                                    País *
                                     <input
                                         name="pais"
                                         aria-invalid={!!errors.pais}
@@ -298,7 +298,7 @@ const DescargaInformeModal = ({
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Número de empleados
+                                    Número de empleados *
                                     <select
                                         name="empleados"
                                         value={values.empleados}
@@ -315,7 +315,7 @@ const DescargaInformeModal = ({
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Teléfono
+                                    Teléfono *
                                     <input
                                         name="telefono"
                                         aria-invalid={!!errors.telefono}
@@ -328,7 +328,7 @@ const DescargaInformeModal = ({
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Email
+                                    Email *
                                     <input
                                         name="email"
                                         aria-invalid={!!errors.email}
@@ -354,7 +354,7 @@ const DescargaInformeModal = ({
                                     onChange={handleFieldChange}
                                     className="mt-1 h-4 w-4 shrink-0 rounded border-[#ccd1df]"
                                 />
-                                <span>Acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>, términos y condiciones, y el tratamiento de mis datos personales.</span>
+                                <span>Acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>, términos y condiciones, y el tratamiento de mis datos personales. *</span>
                             </label>
                             {errors.politica && <p className="text-left text-sm text-[#b42318]">{errors.politica}</p>}
 
