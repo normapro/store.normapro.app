@@ -108,7 +108,7 @@ const SolutionsRefered = ({ sectorSlug, ambitoSlug, excluirSoluciones = [], excl
 								{packsVisibles.map((pack) => {
 									return (
 										<Link key={pack.id_pack} href={`/soluciones/${pack.slug_ambito}/packs/${pack.slug}`} rel="noopener noreferrer">
-											<div className="py-2 px-3 bg-[#e4f6fc] shadow rounded-lg mb-2 cursor-pointer h-[200px] px-7 ">
+											<div className="py-2 px-3 bg-[#e4f6fc] shadow rounded-lg mb-2 cursor-pointer min-h-[200px] px-7">
 												<div className="grid grid-cols-12">
 													<div className="col-span-8 mt-7">
 														<h3 className="text-[#010D3D] font-bold text-[16px] overflow-hidden text-ellipsis">{pack.description}</h3>
