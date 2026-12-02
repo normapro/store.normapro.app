@@ -22,7 +22,7 @@ const AmbitoSelectModal = ({ isOpen, onClose, ambitos, onSelectAmbito }: AmbitoS
 
   return (
         <Transition appear show={isOpen} as={Fragment}>
-        <Dialog as="div" className="relative z-50" onClose={onClose}>
+        <Dialog as="div" className="relative z-[120]" onClose={onClose}>
             
             {/* 🔹 Fondo translúcido con desenfoque */}
             <div className="fixed inset-0 bg-gray-900 bg-opacity-30 backdrop-blur-sm backdrop-custom" />

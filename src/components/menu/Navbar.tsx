@@ -375,7 +375,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
       </nav>
 
       <ModalDescubrir isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-      {openModalContacto && <Formulario onClose={() => setOpenModalContacto(false)} />}
+      {openModalContacto && <Formulario onClose={() => setOpenModalContacto(false)} zIndexClass="z-[120]" />}
     </>
   );
 };
