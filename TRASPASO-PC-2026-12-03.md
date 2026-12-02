@@ -1584,1278 +1584,5956 @@ index 0000000..6e2ba53
 
 </details>
 
-<details><summary><b>api-store.normapro.app</b> · <code>fix/38-9-noticias-fecha</code> · 0 ficheros</summary>
+<details><summary><b>api-store.normapro.app</b> · <code>fix/38-9-noticias-fecha</code> · 4 ficheros</summary>
 
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/st-api-05-cliente-url</code> · 0 ficheros</summary>
-
-
+- ef076ab docs(actualidad): especificación del orden por fecha y orden documentado en Swagger (38.9)
+- 9f13a94 test(actualidad): el test del orden comprueba la respuesta completa con dos noticias cuya fecha contradice el id
+- 18e57ae fix(actualidad): las noticias se listan de la más reciente a la más antigua por fecha (38.9)
 
 ````diff
-
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/editor-updates-parciales</code> · 0 ficheros</summary>
-
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/api-errores-y-login</code> · 0 ficheros</summary>
-
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/clientes-sin-url</code> · 22 ficheros</summary>
-
-- ad2f162 fix(clientes): clienteTieneWeb va en src/libs, junto al resto de utilidades
-- 13775be fix(clientes): los logos de clientes sin web no llevan enlace (1.1)
-- 4a6dfcd fix(portada): «Solicitar asesoramiento →» no parte la flecha y la etiqueta «Formación» conserva la tilde
-- 0c3142b fix(portada): títulos y textos del documento de optimización en Soluciones, Consultoría estratégica y Academia NormaPro
-- a8e156f fix(portada): «Ver toda la actualidad» y la fecha de los eventos lleva el año
-- c2ff04e fix(pie): textos del documento de optimización en la newsletter, los enlaces, INICIE, los sellos y la marca; «Solicitar asesoramiento →» abre el formulario
-- 3b2eefa fix(cabecera): «Historias de clientes» y rótulo «Aplicaciones NormaPro» en el desplegable de aplicaciones
-- bc8a2fd fix(portada): el titular nuevo va en tres líneas y el bloque principal crece para que no pise las capturas
-- 664fa4d fix(cabecera): los sectores del desplegable de Soluciones son botones y se pueden abrir con el teclado
-- f68e6e7 fix(formulario): título, texto, botón y mensajes del plan; avisa si falta la empresa o el correo no es válido; el foco entra en la ventana al abrirla
-- 0d4bccb fix(portada): titular, subtítulo y botones nuevos del bloque principal; «Descubre nuestras soluciones» baja a los packs
-- eff0b1e fix(cabecera): el menú móvil se cierra al navegar, el buscador y los desplegables no se abren a la vez, Escape los cierra y los botones dicen si están abiertos
-- 1c4c290 fix(cabecera): «Encuentra soluciones para tu empresa en 60 segundos» en la franja, el menú móvil, la ventana «Descubrir» y la descripción del sitio
-- d5f18e0 fix(clientes): el carrusel de logos no pinta un título vacío cuando no tiene texto
-- d93d4c8 fix(pie): el resultado de la suscripción a la newsletter se anuncia a los lectores de pantalla
-- 3c7c854 fix(informes): la ventana del informe guarda qué informe se pide, avisa con los textos del plan, marca los campos con error y devuelve el foco al cerrar
-- 349d616 fix(informes): el título de cada informe es un h3 y la portada lleva el título como texto alternativo
-- 8bcdcd6 fix(eventos): la portada enseña los dos próximos eventos y la solicitud lleva la fecha de la convocatoria
-- b58095c fix(portada): «Ver todas las soluciones» al final de los packs lleva al catálogo completo
-- 55c3b6a fix(portada): la franja de formación explica que los cursos están en FormaPro
-- a00bdb0 fix(consultoria): el formulario que se abre desde la portada lleva el programa de consultoría elegido
-- e86685f fix(portada): foco visible en las tarjetas de packs y aplicaciones, e imágenes decorativas sin texto alternativo repetido
-- b9450f7 fix(portada): las áreas van en el orden Soluciones, Consultoría estratégica, Aplicaciones y Formación
-
-````diff
-diff --git a/src/app/sites/normapro/layout.tsx b/src/app/sites/normapro/layout.tsx
-index 10ea3a0..cc21656 100644
---- a/src/app/sites/normapro/layout.tsx
-+++ b/src/app/sites/normapro/layout.tsx
-@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
-       default: NORMAPRO_SITE_NAME,
-       template: `%s | ${NORMAPRO_SITE_NAME}`,
-     },
--    description: "Encuentra productos específicos para tu empresa en 60 segundos.",
-+    description: "Encuentra soluciones para tu empresa en 60 segundos.",
-     applicationName: NORMAPRO_SITE_NAME,
-     icons: { icon: "/iconopinguino@2x.png" },
-     // Fuera de los dominios de producción (previews, .local, IPs) no se indexa.
-diff --git a/src/components/Footer.tsx b/src/components/Footer.tsx
-index 4d077fd..e14f9dd 100644
---- a/src/components/Footer.tsx
-+++ b/src/components/Footer.tsx
-@@ -80,13 +80,14 @@ acepta_politica: aceptaNewsletter,
- 						<div className="w-full md:w-2/3">
- 							<div className="flex flex-col md:flex-row">
- 								<label htmlFor="newsletter-email" className="text-base block mb-1 w-full md:w-[400px] justify-center item-center py-2">
--									Mantente informado
-+									<span className="block font-bold">Mantente al día</span>
-+									<span className="block text-sm text-white/80">Recibe novedades normativas, recursos prácticos y noticias de NormaPro.</span>
- 								</label>
- 								<HoneypotField value={website} onChange={setWebsite} />
- 								<input
- 									id="newsletter-email"
- 									type="email"
--									placeholder="Escribe tu email"
-+									placeholder="Tu correo electrónico"
- 									value={newsletterEmail}
- 									onChange={(e) => setNewsletterEmail(e.target.value)}
- 									disabled={isSubmittingNewsletter}
-@@ -111,7 +112,7 @@ acepta_politica: aceptaNewsletter,
- 								<span>Acepto recibir comunicaciones comerciales de NormaPro y la <Link href="/politica-de-privacidad" className="underline">política de privacidad</Link>.</span>
- 							</label>
- 							{newsletterMessage && (
--								<p className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
-+								<p role="status" className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
- 							)}
- 						</div>
- 						<div className="flex items-center gap-8 text-base">
-@@ -144,19 +145,22 @@ acepta_politica: aceptaNewsletter,
- 						<div className="col-span-12 md:col-span-6 flex flex-col md:grid md:grid-cols-2 md:gap-50 gap-5 text-base font-extrabold text-center md:text-left order-2 md:order-none">
- 							<div className="space-y-5">
- 								<Link href="/soluciones" className="block">Soluciones</Link>
--								<Link href="/formacion" className="block">Formación</Link>
--								<Link href="/historias" className="block">Historias con clientes</Link>
-+								<Link href="/formacion" className="block">Academia NormaPro</Link>
-+								<Link href="/historias" className="block">Historias de clientes</Link>
- 								<Link href="/actualidad" className="block">Actualidad</Link>
--								<Link href="/informes" className="block">Informes</Link>
-+								<Link href="/informes" className="block">Informes y guías</Link>
- 							</div>
- 							<div className="space-y-5">
- 								<Link href="/nosotros" className="block">Quiénes somos</Link>
--								<Link href="/partners" className="block">Programa de Partners</Link>
-+								<Link href="/partners" className="block">Programa de partners</Link>
- 								<Link href="/trabaja" className="block">Trabaja en NormaPro</Link>
--								<Link href="/politicas" className="block">Políticas</Link>
-+								<Link href="/politicas" className="block">Políticas corporativas</Link>
- 								<button type="button" onClick={() => setOpenModal(true)} className="block w-full text-center md:text-left cursor-pointer">
- 									Contacto
- 								</button>
-+								<button type="button" onClick={() => setOpenModal(true)} className="block w-full text-center md:text-left cursor-pointer text-[#00b2e3] underline underline-offset-4 whitespace-nowrap">
-+									Solicitar asesoramiento →
-+								</button>
- 							</div>
- 						</div>
+diff --git a/app/controllers/storeController.ts b/app/controllers/storeController.ts
+index 5458da0..3ba156c 100644
+--- a/app/controllers/storeController.ts
++++ b/app/controllers/storeController.ts
+@@ -1559,7 +1559,7 @@ export class StoreController {
+      *      description: Devuelve una lista de las últimas noticias, artículos o novedades publicadas en la sección de actualidad.
+      *      responses:
+      *          200:
+-     *              description: Lista de noticias obtenida correctamente.
++     *              description: Lista de noticias obtenida correctamente, ordenada por fecha de la más reciente a la más antigua (a igual fecha, por id descendente).
+      *          500:
+      *              description: Error interno del servidor.
+      */
+diff --git a/app/models/storeModel.ts b/app/models/storeModel.ts
+index b037005..57ead2c 100644
+--- a/app/models/storeModel.ts
++++ b/app/models/storeModel.ts
+@@ -1468,8 +1468,8 @@ export class StoreModel {
+     }
+     /**
+      * Obtiene el listado completo de noticias o artículos de actualidad.
+-     * Recupera los registros de la tabla storeActualidad ordenados por ID de forma descendente 
+-     * (los más recientes primero) y aplica un mapeo de datos para transformar cada fila 
++     * Recupera los registros de la tabla storeActualidad ordenados por fecha de forma descendente
++     * (los más recientes primero; a igual fecha, por ID) y aplica un mapeo de datos para transformar cada fila
+      * al formato de la interfaz Actualidad.
+      * @returns Promise<Actualidad[]> - Array de noticias procesadas y formateadas.
+      */
+@@ -1477,7 +1477,7 @@ export class StoreModel {
+         const sql = `
+             SELECT id_noticia, imagen, fecha, title, slug, content, categoria, id_pack, id_soluciones
+             FROM storeActualidad
+-            ORDER BY id_noticia DESC
++            ORDER BY fecha DESC, id_noticia DESC
+         `;
  
-@@ -171,12 +175,15 @@ acepta_politica: aceptaNewsletter,
- 									className="rounded-xl"
- 								/>
- 							</Link>
--							<Image
--								src="/footer/iconoInstituto.svg"
--								alt="Instituto de Innovación Ciencia y Empresa"
--								width={160}
--								height={80}
--							/>
-+							<div className="flex flex-col items-end gap-2 max-w-[220px] text-right">
-+								<Image
-+									src="/footer/iconoInstituto.svg"
-+									alt="Instituto de Innovación Ciencia y Empresa"
-+									width={160}
-+									height={80}
-+								/>
-+								<p className="text-xs text-white/80">NormaPro es la plataforma tecnológica desarrollada por el Instituto de Innovación, Ciencia y Empresa (INICIE).</p>
-+							</div>
- 						</div>
- 					</div>
- 				</div>
-@@ -188,6 +195,8 @@ acepta_politica: aceptaNewsletter,
- 					{/* Certificaciones + miembros */}
- 					<div className="flex flex-wrap justify-between items-center gap-6 md:mx-17">
- 						{/* Certificaciones */}
-+						<div className="flex flex-col items-center">
-+						<span className="font-extralight text-[11px] text-gray-600 mb-2">Sistemas de gestión certificados</span>
- 						<div className="place-items-center gap-6 flex md:flex-wrap md:items-center md:gap-15">
- 							{[
- 								{ img: "Grupo 4494@2x.png", alt: "AENOR Gestión de la calidad ISO 9001" },
-@@ -205,6 +214,7 @@ acepta_politica: aceptaNewsletter,
- 								/>
- 							))}
- 						</div>
-+						</div>
+         const [rows]: any[] = await db.query(sql);
+diff --git a/docs/actualidad/specs/actualidad_orden_fecha_spec.md b/docs/actualidad/specs/actualidad_orden_fecha_spec.md
+new file mode 100644
+index 0000000..14abe38
+--- /dev/null
++++ b/docs/actualidad/specs/actualidad_orden_fecha_spec.md
+@@ -0,0 +1,46 @@
++# Especificación Técnica: Orden de las noticias de actualidad por fecha
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Actualidad (`GET /v1/store/actualidad`)  
++**Ruta del documento:** `docs/actualidad/specs/actualidad_orden_fecha_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++La página de actualidad de la store (incidencia 38.9) lista las noticias en el orden en que se dieron de alta (`id_noticia DESC`). Si una noticia se carga tarde o se le cambia la fecha en el editor, aparece fuera de sitio. El listado tiene que ir de la noticia más reciente a la más antigua según su `fecha`.
++
++## 2. Reglas
++
++1. `GET /v1/store/actualidad` devuelve las noticias ordenadas por `fecha` descendente.
++2. A igual fecha, se ordenan por `id_noticia` descendente (la última dada de alta primero), para que el orden sea estable.
++3. No cambian los campos devueltos ni el mapeo de cada noticia.
++4. `GET /v1/store/actualidad/id/{id}` y `GET /v1/store/actualidad/slug/{slug}` no cambian.
++
++## 3. Capas tocadas
++
++- **Tipos:** sin cambios.
++- **Modelo:** `app/models/storeModel.ts` (`getActualidad`, `ORDER BY fecha DESC, id_noticia DESC`).
++- **Facade:** sin cambios.
++- **Controlador:** `app/controllers/storeController.ts` (descripción de la respuesta en el bloque `@openapi`).
++- **Rutas:** sin cambios.
++
++## 4. Tests
++
++`tests/integration/actualidadRoute.test.ts`:
++- la consulta ordena por `fecha DESC, id_noticia DESC` y la respuesta conserva ese orden (la noticia más reciente tiene un id menor que la antigua).
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 33 tests en verde (32 anteriores + 1 nuevo), sin aserciones relajadas.
++- Swagger: sin avisos YAML nuevos (los 8 avisos que ya existían en `main` siguen igual).
++
++## 6. Orden de despliegue
++
++1. API.
++2. Store: sin cambios (pinta el listado en el orden que devuelve la API).
+diff --git a/tests/integration/actualidadRoute.test.ts b/tests/integration/actualidadRoute.test.ts
+new file mode 100644
+index 0000000..464faf5
+--- /dev/null
++++ b/tests/integration/actualidadRoute.test.ts
+@@ -0,0 +1,46 @@
++import request from 'supertest';
++import { app } from '../../app/app';
++import { db } from '../../app/lib/db';
++
++// La noticia más reciente tiene un id menor: el orden lo marca la fecha, no el id.
++const noticiaReciente = {
++    id_noticia: 7,
++    imagen: 'noticia-reciente.jpg',
++    fecha: '2026-11-20T00:00:00.000Z',
++    title: 'Noticia reciente',
++    slug: 'noticia-reciente',
++    content: null,
++    categoria: 'General',
++    id_pack: null,
++    id_soluciones: null,
++};
++
++const noticiaAntigua = {
++    id_noticia: 9,
++    imagen: 'noticia-antigua.jpg',
++    fecha: '2026-10-05T00:00:00.000Z',
++    title: 'Noticia antigua',
++    slug: 'noticia-antigua',
++    content: null,
++    categoria: 'General',
++    id_pack: null,
++    id_soluciones: null,
++};
++
++describe('Actualidad Route Integration Tests (GET /v1/store/actualidad)', () => {
++    let querySpy: jest.SpyInstance;
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        querySpy = jest.spyOn(db, 'query').mockResolvedValue([[noticiaReciente, noticiaAntigua], []]);
++    });
++
++    test('ordena las noticias por fecha descendente y, a igual fecha, por id', async () => {
++        const response = await request(app).get('/v1/store/actualidad');
++
++        expect(response.status).toBe(200);
++        expect(response.body).toEqual([noticiaReciente, noticiaAntigua]);
++        expect(querySpy).toHaveBeenCalledTimes(1);
++        expect(querySpy.mock.calls[0][0]).toContain('ORDER BY fecha DESC, id_noticia DESC');
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/st-api-05-cliente-url</code> · 7 ficheros</summary>
+
+- 8f2a443 test(clientes): el token de los tests del editor lleva scope editor_admin, igual que el que firma el login
+- 6225e20 fix(clientes): el resultado del UPDATE de cliente se tipa con ResultSetHeader en lugar de any
+- ac97074 docs(clientes): especificación de la URL y el permiso web del cliente y contrato real en Swagger (1.1, ST-API-05)
+- de02036 fix(clientes): el tipo Cliente documenta permisoweb
+- adfed25 fix(clientes): editar un cliente en el editor ya no guarda una URL local ni anula el permiso web (1.1, ST-API-05)
+
+````diff
+diff --git a/app/controllers/editorStoreController.ts b/app/controllers/editorStoreController.ts
+index 35d98a8..c668890 100644
+--- a/app/controllers/editorStoreController.ts
++++ b/app/controllers/editorStoreController.ts
+@@ -2362,7 +2362,7 @@ export class EditorStoreController {
+      *      tags:
+      *          - Clientes
+      *      summary: Actualiza un cliente existente
+-     *      description: Modifica los datos de un cliente identificado por su ID utilizando la información proporcionada en el body.
++     *      description: Modifica los datos de un cliente identificado por su ID utilizando la información proporcionada en el body. url y permisoweb solo se escriben si vienen en el cuerpo; si no se envían conservan su valor.
+      *      parameters:
+      *          - in: path
+      *            name: id
+@@ -2377,12 +2377,23 @@ export class EditorStoreController {
+      *                  schema:
+      *                      type: object
+      *                      properties:
+-     *                          nombre:
++     *                          description:
+      *                              type: string
+-     *                              description: Nuevo nombre o razón social.
+-     *                          email:
++     *                              description: Nombre comercial del cliente.
++     *                          url:
++     *                              type: string
++     *                              description: URL del cliente. Opcional; si no se envía, no se toca.
++     *                          logo:
++     *                              type: string
++     *                              description: Logotipo del cliente.
++     *                          logoType:
+      *                              type: string
+-     *                              description: Nuevo correo electrónico de contacto.
++     *                              enum: [square, wide, ultrawide]
++     *                              description: Formato del logotipo.
++     *                          permisoweb:
++     *                              type: integer
++     *                              nullable: true
++     *                              description: Permiso para mostrarse en la web. Opcional; si no se envía, no se toca.
+      *      responses:
+      *          200:
+      *              description: El cliente ha sido actualizado correctamente.
+diff --git a/app/controllers/storeController.ts b/app/controllers/storeController.ts
+index 5458da0..ceb800b 100644
+--- a/app/controllers/storeController.ts
++++ b/app/controllers/storeController.ts
+@@ -488,6 +488,27 @@ export class StoreController {
+      *     responses:
+      *       200:
+      *         description: Cliente encontrado correctamente.
++     *         content:
++     *           application/json:
++     *             schema:
++     *               type: object
++     *               properties:
++     *                 id_cliente:
++     *                   type: integer
++     *                 description:
++     *                   type: string
++     *                 url:
++     *                   type: string
++     *                   description: URL del cliente; cadena vacía si no tiene.
++     *                 logo:
++     *                   type: string
++     *                 logoType:
++     *                   type: string
++     *                   enum: [square, wide, ultrawide]
++     *                 permisoweb:
++     *                   type: integer
++     *                   nullable: true
++     *                   description: Permiso del cliente para mostrarse en la web; lo usa el editor para rellenar el formulario.
+      *       400:
+      *         description: ID de cliente inválido.
+      *       404:
+diff --git a/app/models/editorStoreModel.ts b/app/models/editorStoreModel.ts
+index fdea840..5b135f2 100644
+--- a/app/models/editorStoreModel.ts
++++ b/app/models/editorStoreModel.ts
+@@ -1,3 +1,4 @@
++import { ResultSetHeader } from 'mysql2';
+ import { db } from '../lib/db';
  
- 						{/* Separador vertical */}
- 						<div className="hidden md:block w-[2px] h-[95px] bg-gray-300" />
-@@ -234,13 +244,13 @@ acepta_politica: aceptaNewsletter,
- 					{/* Texto legal */}
- 					<div className="mt-6 pt-6 md:pt-0 flex flex-col md:flex-row text-center md:text-left justify-between items-center md:items-start gap-4 text-xs text-gray-500">
- 						<p className="flex flex-row flex-wrap justify-center gap-x-6 gap-y-2 md:gap-10 order-1">
--							<Link href="/aviso-legal" className="underline whitespace-nowrap">Aviso Legal</Link>
-+							<Link href="/aviso-legal" className="underline whitespace-nowrap">Aviso legal</Link>
- 							<Link href="/politica-de-privacidad" className="underline whitespace-nowrap">Política de privacidad</Link>
- 							<Link href="/politica-de-cookies-ue" className="underline whitespace-nowrap">Política de cookies</Link>
- 							<CookieSettingsLink className="underline whitespace-nowrap" />
- 						</p>
- 						<p className="order-2 md:order-none">
--							NormaPro® es una marca registrada por Instituto de Innovación, Ciencia y Empresa
-+							NormaPro® es una marca registrada del Instituto de Innovación, Ciencia y Empresa.
- 						</p>
- 					</div>
- 				</div>
-diff --git a/src/components/Formulario.tsx b/src/components/Formulario.tsx
-index b895db0..d907f10 100644
---- a/src/components/Formulario.tsx
-+++ b/src/components/Formulario.tsx
-@@ -81,12 +81,22 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
+ export interface ActualidadPayload {
+@@ -1991,26 +1992,35 @@ export class EditorStoreModel {
+         return Number(result.insertId);
+     }
+     /**
+-     * Crea un nuevo registro de cliente en la base de datos.
+-     * * @param payload Objeto con los datos del cliente 
+-     * @returns ID del registro creado.
++     * Actualiza un cliente existente.
++     * url y permisoweb solo se escriben si vienen en el cuerpo: así un guardado que no los
++     * incluye no sustituye la URL guardada ni anula el permiso web.
++     * * @param payload Objeto con los datos del cliente
++     * @returns Booleano que confirma si la operación tuvo éxito.
+      */
+     public async updateCliente(idCliente: number, payload: ClientePayload): Promise<boolean> {
++        const hasOwn = (key: string) => Object.prototype.hasOwnProperty.call(payload ?? {}, key);
+         const data = this.normalizeClientePayload(payload);
++        const sets = ['description = ?', 'logo = ?', 'logoType = ?'];
++        const values: unknown[] = [data.description, data.logo, data.logoType];
++
++        if (hasOwn('url')) {
++            sets.push('url = ?');
++            values.push(data.url);
++        }
++
++        if (hasOwn('permisoweb')) {
++            sets.push('permisoweb = ?');
++            values.push(data.permisoweb);
++        }
++
+         const sql = `
+             UPDATE storeClientes
+-            SET description = ?, url = ?, logo = ?, permisoweb = ?, logoType = ?
++            SET ${sets.join(', ')}
+             WHERE id_cliente = ?
+         `;
+ 
+-        const [result]: any[] = await db.query(sql, [
+-            data.description,
+-            data.url,
+-            data.logo,
+-            data.permisoweb,
+-            data.logoType,
+-            idCliente,
+-        ]);
++        const [result]: [ResultSetHeader] = await db.query(sql, [...values, idCliente]);
+ 
+         return Number(result.affectedRows) > 0;
+     }
+diff --git a/app/models/storeModel.ts b/app/models/storeModel.ts
+index b037005..8c39fc4 100644
+--- a/app/models/storeModel.ts
++++ b/app/models/storeModel.ts
+@@ -358,12 +358,14 @@ export class StoreModel {
+ 
+         /**
+          * Obtiene un cliente específico por su ID desde la base de datos.
+-         * Selecciona id_cliente, description, url (con valor por defecto), logo y logoType de la tabla storeClientes.
++         * Selecciona id_cliente, description, url, logo, logoType y permisoweb de la tabla storeClientes.
++         * La usa el editor para cargar el formulario: la URL vacía se devuelve como '' (sin la URL local
++         * por defecto), para que al guardar no se escriba http://localhost:3000 en el cliente.
+          * @param clienteId - ID del cliente a buscar
+          * @returns Promise<Cliente | null> - Objeto cliente o null si no existe
+          */
+         public async getClienteById(clienteId: number): Promise<Cliente | null> {
+-                const sql = ` SELECT id_cliente,description,IFNULL(url, "http://localhost:3000") AS url,logo,logoType FROM storeClientes WHERE id_cliente = ? LIMIT 1 `;
++                const sql = ` SELECT id_cliente,description,IFNULL(url, '') AS url,logo,logoType,permisoweb FROM storeClientes WHERE id_cliente = ? LIMIT 1 `;
+                 const [rows]: [Cliente[]] = await db.query(sql, [clienteId]);
+                 return rows[0] ?? null;
+         }
+diff --git a/app/types/cliente.ts b/app/types/cliente.ts
+index 1ade446..a3333da 100644
+--- a/app/types/cliente.ts
++++ b/app/types/cliente.ts
+@@ -15,6 +15,7 @@ export enum LogoType {
+  * @property {string} url - Enlace al sitio web oficial del cliente.
+  * @property {string} logo - URL o ruta del archivo de imagen del logotipo.
+  * @property {LogoType} logoType - Tipo de formato del logo para su renderizado correcto.
++ * @property {number | null} [permisoweb] - Permiso del cliente para mostrarse en la web (solo lo devuelve la lectura por id).
+  */
+ export 
+ interface Cliente {
+@@ -23,4 +24,5 @@ interface Cliente {
+   url: string;
+   logo: string;
+   logoType: LogoType;
++  permisoweb?: number | null;
+ }
+\ No newline at end of file
+diff --git a/docs/clientes/specs/clientes_url_permisoweb_spec.md b/docs/clientes/specs/clientes_url_permisoweb_spec.md
+new file mode 100644
+index 0000000..e07d957
+--- /dev/null
++++ b/docs/clientes/specs/clientes_url_permisoweb_spec.md
+@@ -0,0 +1,53 @@
++# Especificación Técnica: URL y permiso web al editar un cliente
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Clientes (`GET /v1/store/clientes/{id}`, `PUT /v1/editor/store/clientes/{id}`)  
++**Ruta del documento:** `docs/clientes/specs/clientes_url_permisoweb_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++Incidencia 1.1 (ST-API-05). El editor carga el formulario de un cliente con `GET /v1/store/clientes/{id}` y lo guarda con `PUT /v1/editor/store/clientes/{id}`. Había dos fallos:
++
++- la lectura devolvía `http://localhost:3000` cuando el cliente no tenía URL, y al guardar esa URL local quedaba escrita en el cliente;
++- la lectura no devolvía `permisoweb` y el `UPDATE` escribía siempre todas las columnas, así que guardar el formulario sin ese campo anulaba el permiso web.
++
++## 2. Reglas
++
++1. `GET /v1/store/clientes/{id}` devuelve `url` como `''` si es nula (sin la URL local por defecto) y devuelve también `permisoweb`.
++2. `PUT /v1/editor/store/clientes/{id}` escribe siempre `description`, `logo` y `logoType`, como hasta ahora.
++3. `url` y `permisoweb` solo se escriben si vienen en el cuerpo. Si no vienen, conservan su valor.
++4. Los nombres de columna del `UPDATE` son literales del modelo; ninguno sale de las claves del cuerpo. Los valores van con `?`.
++5. No cambia el listado aleatorio de clientes (`GET /v1/store/clientes`).
++
++## 3. Capas tocadas
++
++- **Tipos:** `app/types/cliente.ts` (`Cliente.permisoweb`).
++- **Modelo:** `app/models/storeModel.ts` (`getClienteById`) y `app/models/editorStoreModel.ts` (`updateCliente`).
++- **Facade:** sin cambios.
++- **Controlador:** `app/controllers/storeController.ts` (respuesta de `GET /v1/store/clientes/{id}`) y `app/controllers/editorStoreController.ts` (cuerpo real de `PUT /v1/editor/store/clientes/{id}`; el bloque documentaba `nombre` y `email`, que el endpoint no usa).
++- **Rutas:** sin cambios.
++
++## 4. Tests
++
++`tests/integration/clienteRoute.test.ts`:
++- `PUT` sin `url` ni `permisoweb` en el cuerpo no los escribe;
++- `PUT` con `url` y `permisoweb` los escribe;
++- `PUT` sin token responde `401` y no toca la base de datos;
++- `GET /v1/store/clientes/{id}` devuelve `permisoweb` y no pone la URL local por defecto.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 36 tests en verde (32 anteriores + 4 nuevos), sin aserciones relajadas.
++- Swagger: sin avisos YAML nuevos (los 8 avisos que ya existían en `main` siguen igual).
++
++## 6. Orden de despliegue
++
++1. API.
++2. Editor: sin cambios obligatorios. El formulario ya recibe `permisoweb` y la URL vacía.
+diff --git a/tests/integration/clienteRoute.test.ts b/tests/integration/clienteRoute.test.ts
+new file mode 100644
+index 0000000..8171f78
+--- /dev/null
++++ b/tests/integration/clienteRoute.test.ts
+@@ -0,0 +1,82 @@
++import request from 'supertest';
++import jwt from 'jsonwebtoken';
++import { app } from '../../app/app';
++import { db } from '../../app/lib/db';
++
++const JWT_SECRET = 'secreto-de-pruebas';
++
++describe('Cliente Routes Integration Tests (editor)', () => {
++    let querySpy: jest.SpyInstance;
++    let token: string;
++    const secretoOriginal = process.env.EDITOR_JWT_SECRET;
++
++    beforeAll(() => {
++        process.env.EDITOR_JWT_SECRET = JWT_SECRET;
++        token = jwt.sign({ sub: 1, email: 'editor@example.com', nombre: 'Editor', scope: 'editor_admin' }, JWT_SECRET);
++    });
++
++    afterAll(() => {
++        if (secretoOriginal === undefined) {
++            delete process.env.EDITOR_JWT_SECRET;
++        } else {
++            process.env.EDITOR_JWT_SECRET = secretoOriginal;
++        }
++    });
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        querySpy = jest.spyOn(db, 'query').mockResolvedValue([{ affectedRows: 1 }, []]);
++    });
++
++    describe('PUT /v1/editor/store/clientes/:id', () => {
++        test('sin url ni permisoweb en el cuerpo no los escribe', async () => {
++            const response = await request(app)
++                .put('/v1/editor/store/clientes/5')
++                .set('Authorization', `Bearer ${token}`)
++                .send({ description: 'Cliente', logo: 'logo.png', logoType: 'wide' });
++
++            expect(response.status).toBe(200);
++            const [sql, params] = querySpy.mock.calls[0];
++            expect(sql).not.toMatch(/url\s*=/);
++            expect(sql).not.toMatch(/permisoweb\s*=/);
++            expect(params).toEqual(['Cliente', 'logo.png', 'wide', 5]);
++        });
++
++        test('con url y permisoweb en el cuerpo los escribe', async () => {
++            const response = await request(app)
++                .put('/v1/editor/store/clientes/5')
++                .set('Authorization', `Bearer ${token}`)
++                .send({ description: 'Cliente', url: 'https://cliente.example.com', logo: 'logo.png', permisoweb: 1, logoType: 'wide' });
++
++            expect(response.status).toBe(200);
++            const [sql, params] = querySpy.mock.calls[0];
++            expect(sql).toMatch(/url = \?/);
++            expect(sql).toMatch(/permisoweb = \?/);
++            expect(params).toEqual(['Cliente', 'logo.png', 'wide', 'https://cliente.example.com', 1, 5]);
++        });
++
++        test('sin token responde 401 y no toca la base de datos', async () => {
++            const response = await request(app)
++                .put('/v1/editor/store/clientes/5')
++                .send({ description: 'Cliente' });
++
++            expect(response.status).toBe(401);
++            expect(querySpy).not.toHaveBeenCalled();
++        });
++    });
++
++    describe('GET /v1/store/clientes/:id (lectura del editor)', () => {
++        test('devuelve permisoweb y no pone la URL local por defecto', async () => {
++            const cliente = { id_cliente: 5, description: 'Cliente', url: '', logo: 'logo.png', logoType: 'wide', permisoweb: 1 };
++            querySpy.mockResolvedValue([[cliente], []]);
++
++            const response = await request(app).get('/v1/store/clientes/5');
++
++            expect(response.status).toBe(200);
++            expect(response.body).toEqual(cliente);
++            const [sql] = querySpy.mock.calls[0];
++            expect(sql).toContain('permisoweb');
++            expect(sql).not.toContain('localhost');
++        });
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/editor-updates-parciales</code> · 8 ficheros</summary>
+
+- 00303e7 fix(editor): los resultados de los UPDATE parciales se tipan con ResultSetHeader en lugar de any
+- 9c88fbb docs(editor): especificación de las actualizaciones parciales y contrato en Swagger (consultoría, ámbito y sector por id)
+- c72496b test(editor): las lecturas por id y el cuerpo vacío comprueban el SQL y la respuesta completos; casos de registro inexistente y claves ajenas a la lista blanca
+- 5803da2 fix(editor): las columnas del UPDATE parcial y la tabla de rowExists salen de listas blancas tipadas y los tipos de ámbito y sector incluyen prefijo y textoweb
+- 546ae0a fix(editor): guardar una ficha ya no borra su landing ni el prefijo/texto web de ámbitos y sectores
+
+````diff
+diff --git a/app/controllers/editorStoreController.ts b/app/controllers/editorStoreController.ts
+index 35d98a8..66d3c51 100644
+--- a/app/controllers/editorStoreController.ts
++++ b/app/controllers/editorStoreController.ts
+@@ -728,7 +728,7 @@ export class EditorStoreController {
+      *      tags:
+      *          - Consultoria
+      *      summary: Actualiza una consultoría existente
+-     *      description: Modifica los datos de una consultoría identificada por su ID en la URL.
++     *      description: Modifica los datos de una consultoría identificada por su ID en la URL. Solo se actualizan los campos presentes en el cuerpo; los que no se envían conservan su valor (guardar la ficha no borra la landing en contenidos).
+      *      parameters:
+      *          - name: id
+      *            in: path
+@@ -743,13 +743,27 @@ export class EditorStoreController {
+      *              application/json:
+      *                  schema:
+      *                      type: object
+-     *                      required:
+-     *                          - description
++     *                      description: Obligatorio description, salvo cuando solo se envía contenidos.
+      *                      properties:
+      *                          description:
+      *                              type: string
+      *                              description: Nueva descripción o contenido de la consultoría.
+      *                              example: "Descripción actualizada del servicio de consultoría."
++     *                          slug:
++     *                              type: string
++     *                              description: Slug público. Si se envía vacío se genera a partir de description.
++     *                          uriIcon:
++     *                              type: string
++     *                              description: Icono de la consultoría.
++     *                          shortDescription:
++     *                              type: string
++     *                              description: Descripción corta.
++     *                          contenidos:
++     *                              type: array
++     *                              nullable: true
++     *                              description: Bloques de la landing. Si no se envía, no se toca; null la vacía.
++     *                              items:
++     *                                  type: object
+      *      responses:
+      *          200:
+      *              description: La consultoría se ha actualizado correctamente.
+diff --git a/app/controllers/storeController.ts b/app/controllers/storeController.ts
+index 5458da0..ef47a06 100644
+--- a/app/controllers/storeController.ts
++++ b/app/controllers/storeController.ts
+@@ -206,6 +206,24 @@ export class StoreController {
+      *     responses:
+      *       200:
+      *         description: Ámbito encontrado correctamente.
++     *         content:
++     *           application/json:
++     *             schema:
++     *               type: object
++     *               properties:
++     *                 id_ambito:
++     *                   type: integer
++     *                 description:
++     *                   type: string
++     *                 slug:
++     *                   type: string
++     *                 textoweb:
++     *                   type: string
++     *                   nullable: true
++     *                 prefijo:
++     *                   type: string
++     *                   nullable: true
++     *                   description: Texto antepuesto al nombre; lo usa el editor para rellenar el formulario.
+      *       400:
+      *         description: ID de ámbito inválido.
+      *       404:
+@@ -317,6 +335,29 @@ export class StoreController {
+      *     responses:
+      *       200:
+      *         description: Sector encontrado correctamente.
++     *         content:
++     *           application/json:
++     *             schema:
++     *               type: object
++     *               properties:
++     *                 id_sector:
++     *                   type: integer
++     *                 description:
++     *                   type: string
++     *                 slug:
++     *                   type: string
++     *                 prefijo:
++     *                   type: string
++     *                 textoweb:
++     *                   type: string
++     *                   nullable: true
++     *                   description: Texto del sector para la web; lo usa el editor para rellenar el formulario.
++     *                 descriptionweb:
++     *                   type: string
++     *                 titleweb:
++     *                   type: string
++     *                 backgroundImage:
++     *                   type: string
+      *       400:
+      *         description: ID de sector inválido.
+      *       404:
+diff --git a/app/models/editorStoreModel.ts b/app/models/editorStoreModel.ts
+index fdea840..66afa54 100644
+--- a/app/models/editorStoreModel.ts
++++ b/app/models/editorStoreModel.ts
+@@ -1,3 +1,4 @@
++import { ResultSetHeader } from 'mysql2';
+ import { db } from '../lib/db';
+ 
+ export interface ActualidadPayload {
+@@ -172,6 +173,15 @@ export interface FaqPayload {
+     answer?: string | null;
+ }
+ 
++/** Tablas con UPDATE parcial y su columna id: lista blanca para rowExists. */
++const COLUMNA_ID_POR_TABLA = {
++    storeConsultoria: 'id_consultoria',
++    storeHistoriasClientes: 'id',
++    storeAmbitos: 'id_ambito',
++    storeSectores: 'id_sector',
++} as const;
++
++type TablaConId = keyof typeof COLUMNA_ID_POR_TABLA;
+ 
+ export class EditorStoreModel {
+     private toSlug(value: string, fallback: string = 'actualidad'): string {
+@@ -284,6 +294,47 @@ export class EditorStoreModel {
+         return JSON.stringify(value);
+     }
+ 
++    /**
++     * Construye el SET de un UPDATE solo con las columnas que vienen en el cuerpo.
++     * Una columna ausente (o undefined) no se toca, para que guardar un formulario
++     * no borre lo que ese formulario no envía (p. ej. la landing de una ficha).
++     * @param payload - Cuerpo recibido.
++     * @param data - Valores ya normalizados, indexados por columna.
++     * @param columns - Lista blanca fija de columnas actualizables, escrita en el modelo (mismo nombre en el
++     * cuerpo y en la tabla). Los nombres que acaban en el SQL salen solo de esta lista, nunca de las claves del cuerpo,
++     * y el tipo obliga a que cada columna exista en los valores normalizados.
++     */
++    private buildPartialSet<K extends string>(
++        payload: unknown,
++        data: Record<K, unknown>,
++        columns: readonly K[]
++    ): { setClause: string; params: unknown[] } {
++        const body = (payload ?? {}) as Record<string, unknown>;
++        const present = columns.filter(
++            (column) => Object.prototype.hasOwnProperty.call(body, column) && body[column] !== undefined
++        );
++
++        return {
++            setClause: present.map((column) => `${column} = ?`).join(', '),
++            params: present.map((column) => data[column]),
++        };
++    }
++
++    /**
++     * Indica si existe el registro (para un UPDATE sin columnas que cambiar).
++     * La tabla solo puede ser una de COLUMNA_ID_POR_TABLA y de ahí sale su columna id:
++     * ningún nombre del SQL viene de la petición.
++     */
++    private async rowExists(table: TablaConId, id: number): Promise<boolean> {
++        const idColumn = COLUMNA_ID_POR_TABLA[table];
++        const [rows]: [unknown[]] = await db.query(
++            `SELECT ${idColumn} FROM ${table} WHERE ${idColumn} = ? LIMIT 1`,
++            [id]
++        );
++
++        return rows.length > 0;
++    }
++
+     private normalizePayload(payload: ActualidadPayload) {
+         const normalizedTitle = this.emptyToNull(payload.title) ?? '';
+         const normalizedSlug = this.emptyToNull(payload.slug) ?? this.toSlug(normalizedTitle, 'actualidad');
+@@ -1040,23 +1091,22 @@ export class EditorStoreModel {
+         }
+ 
+         const data = this.normalizeAplicacionPayload(payload);
+-        const sql = `
++        const { setClause, params } = this.buildPartialSet(payload, data, [
++            'description', 'slug', 'uriIcon', 'shortDescription', 'contenidos',
++        ]);
++
++        if (setClause) {
++            const sql = `
+             UPDATE storeAplicaciones
+-            SET description = ?, slug = ?, uriIcon = ?, shortDescription = ?, contenidos = ?
++            SET ${setClause}
+             WHERE id_app = ?
+         `;
+ 
+-        const [result]: any[] = await db.query(sql, [
+-            data.description,
+-            data.slug,
+-            data.uriIcon,
+-            data.shortDescription,
+-            data.contenidos,
+-            idAplicacion,
+-        ]);
++            const [result]: [ResultSetHeader] = await db.query(sql, [...params, idAplicacion]);
+ 
+-        if (Number(result.affectedRows) > 0) {
+-            return true;
++            if (Number(result.affectedRows) > 0) {
++                return true;
++            }
+         }
+ 
+         const [rows]: any[] = await db.query(
+@@ -1124,20 +1174,21 @@ export class EditorStoreModel {
+         }
+ 
+         const data = this.normalizeConsultoriaPayload(payload);
++        const { setClause, params } = this.buildPartialSet(payload, data, [
++            'description', 'slug', 'uriIcon', 'shortDescription', 'contenidos',
++        ]);
++
++        if (!setClause) {
++            return this.rowExists('storeConsultoria', idConsultoria);
++        }
++
+         const sql = `
+             UPDATE storeConsultoria
+-            SET description = ?, slug = ?, uriIcon = ?, shortDescription = ?, contenidos = ?
++            SET ${setClause}
+             WHERE id_consultoria = ?
+         `;
+ 
+-        const [result]: any[] = await db.query(sql, [
+-            data.description,
+-            data.slug,
+-            data.uriIcon,
+-            data.shortDescription,
+-            data.contenidos,
+-            idConsultoria,
+-        ]);
++        const [result]: [ResultSetHeader] = await db.query(sql, [...params, idConsultoria]);
+ 
+         return Number(result.affectedRows) > 0;
+     }
+@@ -1201,21 +1252,21 @@ export class EditorStoreModel {
+         }
+ 
+         const data = this.normalizeHistoriaPayload(payload);
++        const { setClause, params } = this.buildPartialSet(payload, data, [
++            'id_cliente', 'nombre', 'slug', 'descripcion', 'imagen', 'componentes',
++        ]);
++
++        if (!setClause) {
++            return this.rowExists('storeHistoriasClientes', idHistoria);
++        }
++
+         const sql = `
+             UPDATE storeHistoriasClientes
+-            SET id_cliente = ?, nombre = ?, slug = ?, descripcion = ?, imagen = ?, componentes = ?
++            SET ${setClause}
+             WHERE id = ?
+         `;
+ 
+-        const [result]: any[] = await db.query(sql, [
+-            data.id_cliente,
+-            data.nombre,
+-            data.slug,
+-            data.descripcion,
+-            data.imagen,
+-            data.componentes,
+-            idHistoria,
+-        ]);
++        const [result]: [ResultSetHeader] = await db.query(sql, [...params, idHistoria]);
+ 
+         return Number(result.affectedRows) > 0;
+     }
+@@ -1393,19 +1444,21 @@ export class EditorStoreModel {
+ 
+     public async updateAmbito(idAmbito: number, payload: StoreAmbitoPayload): Promise<boolean> {
+         const data = this.normalizeAmbitoPayload(payload);
++        const { setClause, params } = this.buildPartialSet(payload, data, [
++            'description', 'textoweb', 'prefijo', 'slug',
++        ]);
++
++        if (!setClause) {
++            return this.rowExists('storeAmbitos', idAmbito);
++        }
++
+         const sql = `
+             UPDATE storeAmbitos
+-            SET description = ?, textoweb = ?, prefijo = ?, slug = ?
++            SET ${setClause}
+             WHERE id_ambito = ?
+         `;
+ 
+-        const [result]: any[] = await db.query(sql, [
+-            data.description,
+-            data.textoweb,
+-            data.prefijo,
+-            data.slug,
+-            idAmbito,
+-        ]);
++        const [result]: [ResultSetHeader] = await db.query(sql, [...params, idAmbito]);
+ 
+         return Number(result.affectedRows) > 0;
+     }
+@@ -1438,22 +1491,21 @@ export class EditorStoreModel {
+ 
+     public async updateSector(idSector: number, payload: StoreSectorPayload): Promise<boolean> {
+         const data = this.normalizeSectorPayload(payload);
++        const { setClause, params } = this.buildPartialSet(payload, data, [
++            'description', 'textoweb', 'prefijo', 'slug', 'descriptionweb', 'titleweb', 'backgroundImage',
++        ]);
++
++        if (!setClause) {
++            return this.rowExists('storeSectores', idSector);
++        }
++
+         const sql = `
+             UPDATE storeSectores
+-            SET description = ?, textoweb = ?, prefijo = ?, slug = ?, descriptionweb = ?, titleweb = ?, backgroundImage = ?
++            SET ${setClause}
+             WHERE id_sector = ?
+         `;
+ 
+-        const [result]: any[] = await db.query(sql, [
+-            data.description,
+-            data.textoweb,
+-            data.prefijo,
+-            data.slug,
+-            data.descriptionweb,
+-            data.titleweb,
+-            data.backgroundImage,
+-            idSector,
+-        ]);
++        const [result]: [ResultSetHeader] = await db.query(sql, [...params, idSector]);
+ 
+         return Number(result.affectedRows) > 0;
+     }
+diff --git a/app/models/storeModel.ts b/app/models/storeModel.ts
+index b037005..d1f9470 100644
+--- a/app/models/storeModel.ts
++++ b/app/models/storeModel.ts
+@@ -223,12 +223,12 @@ export class StoreModel {
+ 
+     /**
+      * Obtiene un ámbito específico por su ID desde la base de datos.
+-     * Selecciona id_ambito, description, slug y textoweb de la tabla storeAmbitos donde id_ambito = ambitoId.
++     * Selecciona id_ambito, description, slug, textoweb y prefijo de la tabla storeAmbitos donde id_ambito = ambitoId.
+      * @param ambitoId - ID del ámbito a buscar
+      * @returns Promise<ambito | null> - Objeto ambito o null si no existe
+      */
+     public async getAmbitoById(ambitoId: number): Promise<ambito | null> {
+-        const sql = `select id_ambito,description,slug,textoweb from storeAmbitos where id_ambito=?`;
++        const sql = `select id_ambito,description,slug,textoweb,prefijo from storeAmbitos where id_ambito=?`;
+         const [rows]: [ambito[]] = await db.query(sql, [ambitoId]);
+         return rows[0] ?? null;
+     }
+@@ -279,12 +279,12 @@ export class StoreModel {
+ 
+     /**
+      * Obtiene un sector específico por su ID desde la base de datos.
+-     * Incluye campos adicionales como prefijo, descriptionweb, titleweb y backgroundImage.
++     * Incluye campos adicionales como prefijo, textoweb, descriptionweb, titleweb y backgroundImage.
+      * @param sectorId - ID del sector a buscar
+      * @returns Promise<sector | null> - Objeto sector o null si no existe
+      */
+     public async getSectorById(sectorId: number): Promise<sector | null> {
+-        const sql = `select id_sector,description,slug,prefijo,descriptionweb,titleweb,backgroundImage from storeSectores where id_sector=?`;
++        const sql = `select id_sector,description,slug,prefijo,textoweb,descriptionweb,titleweb,backgroundImage from storeSectores where id_sector=?`;
+         const [rows]: [sector[]] = await db.query(sql, [sectorId]);
+         return rows[0] ?? null;
+     }
+diff --git a/app/types/ambito.ts b/app/types/ambito.ts
+index 5ee1bfc..c1c819b 100644
+--- a/app/types/ambito.ts
++++ b/app/types/ambito.ts
+@@ -5,6 +5,7 @@
+  * @property {string} description - Nombre o descripción detallada del ámbito.
+  * @property {string} slug - Texto amigable para la formación de URLs.
+  * @property {string | null} [textoweb] - Texto descriptivo del ámbito para la web, editado desde el CMS.
++ * @property {string | null} [prefijo] - Texto breve antepuesto al nombre del ámbito (solo lo devuelve la lectura por id).
+  * @property {number} [total_soluciones] - Cantidad opcional de soluciones asociadas a este ámbito.
+  */
+ export interface ambito{
+@@ -12,5 +13,6 @@ export interface ambito{
+     description: string,
+     slug: string,
+     textoweb?: string | null,
++    prefijo?: string | null,
+     total_soluciones?: number
+ }
+\ No newline at end of file
+diff --git a/app/types/sector.ts b/app/types/sector.ts
+index efc7337..8a0bacb 100644
+--- a/app/types/sector.ts
++++ b/app/types/sector.ts
+@@ -8,6 +8,7 @@
+  * @property {string} [titleweb] - Título optimizado para mostrar en la pestaña del navegador o encabezados SEO.
+  * @property {string} [descriptionweb] - Meta-descripción o resumen extendido para la página del sector.
+  * @property {string} [prefijo] - Texto breve antepuesto al nombre (ej: "Sector", "Área de").
++ * @property {string | null} [textoweb] - Texto descriptivo del sector para la web (solo lo devuelve la lectura por id).
+  */
+ export interface sector {
+     id_sector: number;
+@@ -17,6 +18,7 @@ export interface sector {
+     titleweb?: string;
+     descriptionweb?: string;
+     prefijo?: string;
++    textoweb?: string | null;
+   
+   }
+   
+\ No newline at end of file
+diff --git a/docs/editor/specs/editor_updates_parciales_spec.md b/docs/editor/specs/editor_updates_parciales_spec.md
+new file mode 100644
+index 0000000..663366c
+--- /dev/null
++++ b/docs/editor/specs/editor_updates_parciales_spec.md
+@@ -0,0 +1,59 @@
++# Especificación Técnica: Actualizaciones parciales en el editor
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Editor (`PUT /v1/editor/store/aplicaciones/{id}`, `consultoria/{id}`, `historias/{id}`, `ambitos/{id}`, `sectores/{id}`) y lecturas por id (`GET /v1/store/ambitos/{id}`, `GET /v1/store/sectores/{id}`)  
++**Ruta del documento:** `docs/editor/specs/editor_updates_parciales_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++Los `UPDATE` del editor escribían siempre todas las columnas de la tabla. Cada formulario del editor envía solo sus campos, así que lo que no enviaba se sobrescribía con `''` o `null`:
++
++- guardar la ficha de una aplicación o una consultoría borraba su landing (`contenidos`);
++- guardar una historia de cliente borraba sus `componentes`;
++- guardar un ámbito borraba su `prefijo` y guardar un sector borraba su `textoweb`, porque además las lecturas por id no devolvían esos campos y el formulario no podía reenviarlos.
++
++## 2. Reglas
++
++1. En `updateAplicacion`, `updateConsultoria`, `updateHistoria`, `updateAmbito` y `updateSector` solo se escriben las columnas que vienen en el cuerpo. Una columna ausente (o `undefined`) conserva su valor.
++2. Las columnas que sí vienen mantienen la normalización actual (`''` en textos vacíos o `null`, JSON serializado en `contenidos`/`componentes`). Un `null` explícito en `contenidos` sigue vaciando la landing.
++3. Los nombres de columna del `SET` salen de una lista blanca fija escrita en el modelo en cada método (`buildPartialSet`), nunca de las claves del cuerpo. El tipo obliga a que cada columna de la lista exista en los valores normalizados. Una clave del cuerpo que no está en la lista se ignora.
++4. Si el cuerpo no trae ninguna columna actualizable no se lanza `UPDATE`: se comprueba que el registro existe (`rowExists`) y se responde `200` si existe y `404` si no. La tabla y su columna id salen de la lista blanca `COLUMNA_ID_POR_TABLA`.
++5. `updateAplicacion` conserva el caso existente de «solo contenidos».
++6. `GET /v1/store/ambitos/{id}` devuelve también `prefijo` y `GET /v1/store/sectores/{id}` devuelve también `textoweb`, para que el editor rellene el formulario con el valor guardado.
++7. El `slug` solo se reescribe si viene en el cuerpo (antes se regeneraba a partir del nombre en cada guardado si no se enviaba).
++
++## 3. Capas tocadas
++
++- **Tipos:** `app/types/ambito.ts` (`prefijo`) y `app/types/sector.ts` (`textoweb`).
++- **Modelo:** `app/models/editorStoreModel.ts` (`buildPartialSet`, `rowExists`, `COLUMNA_ID_POR_TABLA` y los cinco `update*`); `app/models/storeModel.ts` (`getAmbitoById`, `getSectorById`).
++- **Facade:** sin cambios.
++- **Controlador:** `app/controllers/editorStoreController.ts` (bloque `@openapi` de `PUT /v1/editor/store/consultoria/{id}`) y `app/controllers/storeController.ts` (respuesta de `GET /v1/store/ambitos/{id}` y `GET /v1/store/sectores/{id}`).
++- **Rutas:** sin cambios.
++
++## 4. Tests
++
++`tests/unit/editorStoreModelUpdates.test.ts`:
++- guardar la ficha de una aplicación, una consultoría o una historia no toca `contenidos`/`componentes`;
++- `contenidos: null` explícito sí vacía la landing; guardar solo la landing actualiza solo `contenidos`;
++- un ámbito sin `prefijo` y un sector sin `textoweb` en el cuerpo no los pisan;
++- las columnas que vienen mantienen la normalización (`''`);
++- un cuerpo sin columnas no lanza `UPDATE` y devuelve `true` si el registro existe y `false` si no;
++- una clave del cuerpo que no es columna actualizable no llega al SQL;
++- `getAmbitoById` devuelve `prefijo` y `getSectorById` devuelve `textoweb`.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 45 tests en verde (32 anteriores + 13 nuevos), sin aserciones relajadas.
++- Swagger: sin avisos YAML nuevos (los 8 avisos que ya existían en `main` siguen igual).
++
++## 6. Orden de despliegue
++
++1. API.
++2. Editor: sin cambios obligatorios. Los formularios de ámbito y sector ya pueden mostrar `prefijo` y `textoweb` guardados.
+diff --git a/tests/unit/editorStoreModelUpdates.test.ts b/tests/unit/editorStoreModelUpdates.test.ts
+new file mode 100644
+index 0000000..4916c52
+--- /dev/null
++++ b/tests/unit/editorStoreModelUpdates.test.ts
+@@ -0,0 +1,167 @@
++import { db } from '../../app/lib/db';
++import { EditorStoreModel, StoreAmbitoPayload } from '../../app/models/editorStoreModel';
++import { StoreModel } from '../../app/models/storeModel';
++
++/** Normaliza espacios y saltos de línea del SQL para poder compararlo entero. */
++const setDe = (sql: string): string => sql.replace(/\s+/g, ' ').trim();
++
++describe('Updates del editor: solo se tocan las columnas que vienen en el cuerpo', () => {
++    let querySpy: jest.SpyInstance;
++    const model = new EditorStoreModel();
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        querySpy = jest.spyOn(db, 'query').mockResolvedValue([{ affectedRows: 1 }, []]);
++    });
++
++    test('guardar la ficha de una aplicación no borra su landing (contenidos)', async () => {
++        await model.updateAplicacion(7, { description: 'App', slug: 'app', uriIcon: 'i.png', shortDescription: 'corta' });
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(setDe(sql)).toBe('UPDATE storeAplicaciones SET description = ?, slug = ?, uriIcon = ?, shortDescription = ? WHERE id_app = ?');
++        expect(sql).not.toContain('contenidos');
++        expect(params).toEqual(['App', 'app', 'i.png', 'corta', 7]);
++    });
++
++    test('guardar la ficha de una consultoría no borra su landing (contenidos)', async () => {
++        await model.updateConsultoria(3, { description: 'Consultoría', slug: 'consultoria-x', uriIcon: '', shortDescription: '' });
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(sql).not.toContain('contenidos');
++        expect(setDe(sql)).toBe('UPDATE storeConsultoria SET description = ?, slug = ?, uriIcon = ?, shortDescription = ? WHERE id_consultoria = ?');
++        expect(params).toEqual(['Consultoría', 'consultoria-x', '', '', 3]);
++    });
++
++    test('guardar la ficha de una historia no borra sus componentes', async () => {
++        await model.updateHistoria(5, { id_cliente: 2, nombre: 'Historia', slug: 'historia', descripcion: 'd', imagen: 'h.png' });
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(sql).not.toContain('componentes');
++        expect(setDe(sql)).toBe('UPDATE storeHistoriasClientes SET id_cliente = ?, nombre = ?, slug = ?, descripcion = ?, imagen = ? WHERE id = ?');
++        expect(params).toEqual([2, 'Historia', 'historia', 'd', 'h.png', 5]);
++    });
++
++    test('la landing sigue pudiendo vaciarse si se envía null explícito junto a la ficha', async () => {
++        await model.updateAplicacion(7, { description: 'App', contenidos: null });
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(setDe(sql)).toBe('UPDATE storeAplicaciones SET description = ?, contenidos = ? WHERE id_app = ?');
++        expect(params).toEqual(['App', null, 7]);
++    });
++
++    test('guardar solo la landing sigue actualizando solo contenidos', async () => {
++        await model.updateAplicacion(7, { contenidos: [{ type: 'hero' }] });
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(setDe(sql)).toBe('UPDATE storeAplicaciones SET contenidos = ? WHERE id_app = ?');
++        expect(params).toEqual([JSON.stringify([{ type: 'hero' }]), 7]);
++    });
++
++    test('un ámbito sin prefijo en el cuerpo no lo pisa', async () => {
++        await model.updateAmbito(4, { description: 'Calidad', textoweb: 'texto', slug: 'calidad' });
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(sql).not.toContain('prefijo');
++        expect(setDe(sql)).toBe('UPDATE storeAmbitos SET description = ?, textoweb = ?, slug = ? WHERE id_ambito = ?');
++        expect(params).toEqual(['Calidad', 'texto', 'calidad', 4]);
++    });
++
++    test('un sector sin textoweb en el cuerpo no lo pisa', async () => {
++        await model.updateSector(9, {
++            description: 'Salud',
++            prefijo: 'de la',
++            slug: 'salud',
++            descriptionweb: 'dw',
++            titleweb: 'tw',
++            backgroundImage: 'bg.png',
++        });
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(sql).not.toContain('textoweb');
++        expect(setDe(sql)).toBe(
++            'UPDATE storeSectores SET description = ?, prefijo = ?, slug = ?, descriptionweb = ?, titleweb = ?, backgroundImage = ? WHERE id_sector = ?'
++        );
++        expect(params).toEqual(['Salud', 'de la', 'salud', 'dw', 'tw', 'bg.png', 9]);
++    });
++
++    test('las columnas que sí vienen mantienen la normalización actual ("" en textos)', async () => {
++        await model.updateSector(9, { prefijo: null, textoweb: '   ' });
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(setDe(sql)).toBe('UPDATE storeSectores SET textoweb = ?, prefijo = ? WHERE id_sector = ?');
++        expect(params).toEqual(['', '', 9]);
++    });
++
++    test('un cuerpo sin columnas no lanza UPDATE: solo comprueba que el registro existe', async () => {
++        querySpy.mockResolvedValue([[{ id_ambito: 4 }], []]);
++
++        const updated = await model.updateAmbito(4, {});
++
++        expect(updated).toBe(true);
++        expect(querySpy).toHaveBeenCalledTimes(1);
++        expect(setDe(querySpy.mock.calls[0][0])).toBe('SELECT id_ambito FROM storeAmbitos WHERE id_ambito = ? LIMIT 1');
++        expect(querySpy.mock.calls[0][1]).toEqual([4]);
++    });
++
++    test('un cuerpo sin columnas sobre un registro inexistente devuelve false', async () => {
++        querySpy.mockResolvedValue([[], []]);
++
++        const updated = await model.updateSector(99, {});
++
++        expect(updated).toBe(false);
++        expect(querySpy).toHaveBeenCalledTimes(1);
++        expect(setDe(querySpy.mock.calls[0][0])).toBe('SELECT id_sector FROM storeSectores WHERE id_sector = ? LIMIT 1');
++        expect(querySpy.mock.calls[0][1]).toEqual([99]);
++    });
++
++    test('las claves del cuerpo que no son columnas actualizables no llegan al SQL', async () => {
++        await model.updateAmbito(4, { description: 'Calidad', 'id_ambito = 1; --': 'x' } as StoreAmbitoPayload);
++
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(setDe(sql)).toBe('UPDATE storeAmbitos SET description = ? WHERE id_ambito = ?');
++        expect(params).toEqual(['Calidad', 4]);
++    });
++});
++
++describe('Lecturas por id que usa el editor para rellenar el formulario', () => {
++    let querySpy: jest.SpyInstance;
++    const storeModel = new StoreModel();
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        querySpy = jest.spyOn(db, 'query');
++    });
++
++    test('getAmbitoById devuelve prefijo', async () => {
++        const fila = { id_ambito: 4, description: 'Calidad', slug: 'calidad', textoweb: 'texto', prefijo: 'de la' };
++        querySpy.mockResolvedValue([[fila], []]);
++
++        const ambito = await storeModel.getAmbitoById(4);
++
++        expect(ambito).toEqual(fila);
++        expect(setDe(querySpy.mock.calls[0][0])).toBe('select id_ambito,description,slug,textoweb,prefijo from storeAmbitos where id_ambito=?');
++        expect(querySpy.mock.calls[0][1]).toEqual([4]);
++    });
++
++    test('getSectorById devuelve textoweb', async () => {
++        const fila = {
++            id_sector: 9,
++            description: 'Salud',
++            slug: 'salud',
++            prefijo: 'de la',
++            textoweb: 'texto',
++            descriptionweb: 'dw',
++            titleweb: 'tw',
++            backgroundImage: 'bg.png',
++        };
++        querySpy.mockResolvedValue([[fila], []]);
++
++        const sector = await storeModel.getSectorById(9);
++
++        expect(sector).toEqual(fila);
++        expect(setDe(querySpy.mock.calls[0][0])).toBe(
++            'select id_sector,description,slug,prefijo,textoweb,descriptionweb,titleweb,backgroundImage from storeSectores where id_sector=?'
++        );
++        expect(querySpy.mock.calls[0][1]).toEqual([9]);
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/api-errores-y-login</code> · 10 ficheros</summary>
+
+- 13d1965 test(editor): el token de los tests de errores del editor lleva scope editor_admin, igual que el que firma el login
+- e171b11 docs(errores): especificación de los códigos de error, el login del editor y su límite de intentos
+- 6486b30 test(editor-auth): login correcto y contraseña incorrecta, cuerpos y Retry-After exactos y el límite se reinicia en cada test
+- b309975 fix(editor-auth): el login pasa por EditorAuthFacade en lugar de llamar al modelo desde el controlador y Swagger documenta la cabecera y el cuerpo del 429
+- d3e9ce7 fix(api): sendControllerError recibe el error como unknown en lugar de any
+- b6d7304 fix(editor): los errores de las rutas del editor ya no devuelven el detalle de mysql
+- d4045e1 fix(editor-auth): el login del editor limita los intentos a 10 cada 15 minutos por IP
+- 17775a4 fix(editor-auth): si falla la base de datos el login responde 500 en lugar de quedarse colgado
+- ff0104a fix(api): los errores de la web pública responden con su código HTTP correcto
+
+````diff
+diff --git a/app/controllers/editorAuthController.ts b/app/controllers/editorAuthController.ts
+index 191f226..670e930 100644
+--- a/app/controllers/editorAuthController.ts
++++ b/app/controllers/editorAuthController.ts
+@@ -1,9 +1,8 @@
+ import { Request, Response } from 'express';
+-import bcrypt from 'bcryptjs';
+ import jwt, { SignOptions } from 'jsonwebtoken';
+ import { Config } from '../types/config';
+ import { getConfig } from '../lib/config';
+-import { EditorAuthModel } from '../models/editorAuthModel';
++import { EditorAuthFacade } from '../facades/editorAuthFacade';
+ import { EditorLoginResponse } from '../types/editorAuth';
+ 
+ export class EditorAuthController {
+@@ -33,8 +32,26 @@ export class EditorAuthController {
+      *         description: Email o password faltante.
+      *       401:
+      *         description: Credenciales inválidas.
++     *       429:
++     *         description: Demasiados intentos desde la misma IP (10 cada 15 minutos, cuenten o no como login correcto). La IP queda bloqueada 15 minutos.
++     *         headers:
++     *           Retry-After:
++     *             description: Segundos que faltan para poder volver a intentarlo.
++     *             schema:
++     *               type: integer
++     *         content:
++     *           application/json:
++     *             schema:
++     *               type: object
++     *               properties:
++     *                 message:
++     *                   type: string
++     *                   example: Demasiados intentos de inicio de sesión. Inténtalo de nuevo en 15 minutos.
++     *                 retry_after_seconds:
++     *                   type: integer
++     *                   example: 900
+      *       500:
+-     *         description: Error interno o JWT secret no configurado.
++     *         description: Error interno o JWT secret no configurado. Un fallo de la base de datos responde con el mensaje genérico «error interno», sin el detalle.
+      */
+     public login = async (req: Request, res: Response) => {
+         const email = String(req.body?.email ?? '').trim().toLowerCase();
+@@ -45,51 +62,47 @@ export class EditorAuthController {
+             return;
+         }
+ 
+-        const editorAuthModel = new EditorAuthModel();
+-        const user = await editorAuthModel.getUserByEmail(email);
++        try {
++            const editorAuthFacade = new EditorAuthFacade();
++            const user = await editorAuthFacade.validateCredentials(email, password);
+ 
+-        if (!user) {
+-            res.status(401).json({ message: 'credenciales invalidas' });
+-            return;
+-        }
+-
+-        const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+-        if (!isPasswordValid) {
+-            res.status(401).json({ message: 'credenciales invalidas' });
+-            return;
+-        }
++            if (!user) {
++                res.status(401).json({ message: 'credenciales invalidas' });
++                return;
++            }
+ 
+-        const config: Config = getConfig();
+-        const jwtSecret = config.editor_jwt_secret;
+-        const expiresIn = config.editor_jwt_expires_in || '8h';
++            const config: Config = getConfig();
++            const jwtSecret = config.editor_jwt_secret;
++            const expiresIn = config.editor_jwt_expires_in || '8h';
+ 
+-        if (!jwtSecret) {
+-            res.status(500).json({ message: 'jwt secret no configurado' });
+-            return;
+-        }
++            if (!jwtSecret) {
++                res.status(500).json({ message: 'jwt secret no configurado' });
++                return;
++            }
+ 
+-        const signOptions: SignOptions = { expiresIn: expiresIn as SignOptions['expiresIn'] };
++            const signOptions: SignOptions = { expiresIn: expiresIn as SignOptions['expiresIn'] };
+ 
+-        const token = jwt.sign(
+-            {
+-                sub: user.id,
+-                email: user.email,
+-                nombre: user.nombre,
+-                scope: 'editor_admin',
+-            },
+-            jwtSecret,
+-            signOptions,
+-        );
++            const token = jwt.sign(
++                {
++                    sub: user.id,
++                    email: user.email,
++                    nombre: user.nombre,
++                    scope: 'editor_admin',
++                },
++                jwtSecret,
++                signOptions,
++            );
+ 
+-        const response: EditorLoginResponse = {
+-            token,
+-            user: {
+-                id: user.id,
+-                nombre: user.nombre,
+-                email: user.email,
+-            },
+-        };
++            const response: EditorLoginResponse = {
++                token,
++                user,
++            };
+ 
+-        res.status(200).json(response);
++            res.status(200).json(response);
++        } catch (e) {
++            // Sin try/catch un fallo de BD dejaba la petición colgada (promesa rechazada sin manejar).
++            console.error(e);
++            res.status(500).json({ message: 'error interno' });
++        }
+     };
+ }
+diff --git a/app/controllers/editorStoreController.ts b/app/controllers/editorStoreController.ts
+index 35d98a8..df189d9 100644
+--- a/app/controllers/editorStoreController.ts
++++ b/app/controllers/editorStoreController.ts
+@@ -1,5 +1,6 @@
+ import { Request, Response } from 'express';
+ import { EditorStoreFacade } from '../facades/editorStoreFacade';
++import { sendControllerError } from '../lib/httpError';
+ 
+ export class EditorStoreController {
+     /**
+@@ -45,7 +46,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_noticia: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -115,7 +116,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -163,7 +164,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -217,7 +218,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_evento: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -287,7 +288,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -335,7 +336,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -385,7 +386,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_informe: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -455,7 +456,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -503,7 +504,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -553,7 +554,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_app: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -672,7 +673,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -718,7 +719,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_consultoria: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -834,7 +835,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -884,7 +885,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_historia: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1003,7 +1004,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1049,7 +1050,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_pack: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1116,7 +1117,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1164,7 +1165,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
      };
  
-     if (!form.nombre.trim()) {
--      avisa("nombre", "Escribe tu nombre y tus apellidos.");
-+      avisa("nombre", "Introduce tu nombre.");
-       return;
+@@ -1485,7 +1486,7 @@ export class EditorStoreController {
+                 res.status(201).json(response);
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1550,7 +1551,7 @@ export class EditorStoreController {
+                 res.status(200).json(response);
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1608,7 +1609,7 @@ export class EditorStoreController {
+                 res.status(200).json(response);
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1648,7 +1649,7 @@ export class EditorStoreController {
+                 res.status(200).json({ id_problemas: ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1702,7 +1703,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1757,7 +1758,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1805,7 +1806,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1871,7 +1872,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1933,7 +1934,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -1982,7 +1983,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids: idsList });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2055,7 +2056,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2123,7 +2124,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2172,7 +2173,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids: idsList });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2245,7 +2246,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2313,7 +2314,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2352,7 +2353,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_cliente: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2412,7 +2413,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2459,7 +2460,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ 
+@@ -2477,7 +2478,7 @@ export class EditorStoreController {
+                 res.status(200).json({ id_sectores: ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ 
+@@ -2501,7 +2502,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ 
+@@ -2525,7 +2526,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ 
+@@ -2576,7 +2577,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_testimonio: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2635,7 +2636,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2682,7 +2683,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2723,7 +2724,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_problema: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2782,7 +2783,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2829,7 +2830,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2869,7 +2870,7 @@ export class EditorStoreController {
+                 res.status(200).json({ id_soluciones: ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2925,7 +2926,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -2980,7 +2981,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3020,7 +3021,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3079,7 +3080,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3134,7 +3135,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3176,7 +3177,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3235,7 +3236,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3290,7 +3291,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ 
+@@ -3331,7 +3332,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_beneficio: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3390,7 +3391,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3437,7 +3438,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3477,7 +3478,7 @@ export class EditorStoreController {
+                 res.status(200).json({ id_packs: ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3536,7 +3537,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3591,7 +3592,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3631,7 +3632,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3690,7 +3691,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3745,7 +3746,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3785,7 +3786,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3844,7 +3845,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3899,7 +3900,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ 
+@@ -3940,7 +3941,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_casodeuso: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -3999,7 +4000,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4046,7 +4047,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4086,7 +4087,7 @@ export class EditorStoreController {
+                 res.status(200).json({ id_packs: ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4145,7 +4146,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4200,7 +4201,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4240,7 +4241,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4299,7 +4300,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4354,7 +4355,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4394,7 +4395,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4453,7 +4454,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4508,7 +4509,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ 
+@@ -4549,7 +4550,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_caracteristica: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4608,7 +4609,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4655,7 +4656,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4695,7 +4696,7 @@ export class EditorStoreController {
+                 res.status(200).json({ id_packs: ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4754,7 +4755,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4809,7 +4810,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4849,7 +4850,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4908,7 +4909,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -4963,7 +4964,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5003,7 +5004,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5063,7 +5064,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5118,7 +5119,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ 
+@@ -5160,7 +5161,7 @@ export class EditorStoreController {
+                 res.status(201).json({ id_faq: id });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5219,7 +5220,7 @@ export class EditorStoreController {
+                 res.status(200).json({ updated: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5266,7 +5267,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5306,7 +5307,7 @@ export class EditorStoreController {
+                 res.status(200).json({ id_packs: ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5365,7 +5366,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5420,7 +5421,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5460,7 +5461,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5519,7 +5520,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5574,7 +5575,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5614,7 +5615,7 @@ export class EditorStoreController {
+                 res.status(200).json({ ids });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5673,7 +5674,7 @@ export class EditorStoreController {
+                 res.status(201).json({ created: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+     /**
+@@ -5728,7 +5729,7 @@ export class EditorStoreController {
+                 res.status(200).json({ deleted: true });
+             })
+             .catch((e) => {
+-                res.status(e.status || 500).json({ error: e });
++                sendControllerError(res, e);
+             });
+     };
+ }
+\ No newline at end of file
+diff --git a/app/controllers/storeController.ts b/app/controllers/storeController.ts
+index 5458da0..718ea9d 100644
+--- a/app/controllers/storeController.ts
++++ b/app/controllers/storeController.ts
+@@ -184,7 +184,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -232,7 +232,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -269,7 +269,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -295,7 +295,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -343,7 +343,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -383,7 +383,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -421,7 +421,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -466,7 +466,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -514,7 +514,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -562,7 +562,7 @@ export class StoreController {
+             }
+             )
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     };
+ 
+@@ -620,7 +620,7 @@ export class StoreController {
+             }
+             )
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
      }
  
-     if (!form.apellidos.trim()) {
--      avisa("apellidos", "Escribe tu nombre y tus apellidos.");
-+      avisa("apellidos", "Introduce tus apellidos.");
-+      return;
-+    }
-+
-+    if (!form.empresa.trim()) {
-+      avisa("empresa", "Introduce el nombre de tu empresa.");
-+      return;
-+    }
-+
-+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-+      avisa("email", "Introduce una dirección de correo electrónico válida.");
-       return;
+@@ -679,7 +679,7 @@ export class StoreController {
+             }
+             )
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+@@ -717,7 +717,7 @@ export class StoreController {
+             }
+             )
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
      }
  
-@@ -124,15 +134,10 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
-       });
+@@ -759,7 +759,7 @@ export class StoreController {
+             }
+             )
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+@@ -796,7 +796,7 @@ export class StoreController {
+             }
+             )
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+@@ -832,7 +832,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+@@ -879,7 +879,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+@@ -926,7 +926,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
  
-       if (!response.ok) {
--        const errorBody = await response.json().catch(() => null);
--        const apiMessage =
--          typeof errorBody?.error === "string"
--            ? errorBody.error
--            : "No se pudo enviar el formulario";
--        throw new Error(apiMessage);
-+        throw new Error("No hemos podido enviar tu solicitud. Se ha producido un problema al enviar el formulario. Por favor, inténtalo de nuevo.");
-       }
+@@ -953,7 +953,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+@@ -1000,7 +1000,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+@@ -1047,7 +1047,7 @@ export class StoreController {
+                 res.status(200).json(response);
+             })
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+@@ -1081,7 +1081,7 @@ export class StoreController {
+             }
+             )
+             .catch(e => {
+-                res.status(e.status | 500).json({ error: e });
++                res.status(e.status || 500).json({ error: e });
+             });
+     }
+     /**
+diff --git a/app/facades/editorAuthFacade.ts b/app/facades/editorAuthFacade.ts
+new file mode 100644
+index 0000000..72dcd5e
+--- /dev/null
++++ b/app/facades/editorAuthFacade.ts
+@@ -0,0 +1,31 @@
++import bcrypt from 'bcryptjs';
++import { EditorAuthModel } from '../models/editorAuthModel';
++import { EditorUserPublic } from '../types/editorAuth';
++
++export class EditorAuthFacade {
++    /**
++     * Comprueba las credenciales de un usuario del editor.
++     * * @param email - Email ya recortado y en minúsculas.
++     * @param password - Contraseña recibida en el login.
++     * @returns Datos públicos del usuario (sin password_hash), o null si el email no existe o la contraseña no coincide.
++     */
++    public validateCredentials = async (email: string, password: string): Promise<EditorUserPublic | null> => {
++        const editorAuthModel = new EditorAuthModel();
++        const user = await editorAuthModel.getUserByEmail(email);
++
++        if (!user) {
++            return null;
++        }
++
++        const isPasswordValid = await bcrypt.compare(password, user.password_hash);
++        if (!isPasswordValid) {
++            return null;
++        }
++
++        return {
++            id: user.id,
++            nombre: user.nombre,
++            email: user.email,
++        };
++    };
++}
+diff --git a/app/lib/httpError.ts b/app/lib/httpError.ts
+new file mode 100644
+index 0000000..9b07388
+--- /dev/null
++++ b/app/lib/httpError.ts
+@@ -0,0 +1,21 @@
++import { Response } from 'express';
++
++/**
++ * Responde a un error capturado en un controlador sin exponer el detalle interno.
++ * Si es un error propio con status 4xx se devuelve ese status y su mensaje; cualquier otro
++ * (p. ej. un error de mysql, que incluye la SQL) se registra con console.error y se responde
++ * 500 con un mensaje genérico.
++ * Solo deben usarlo los controladores: recibe el Response de Express.
++ */
++export function sendControllerError(res: Response, e: unknown): void {
++    const error: { status?: unknown; message?: unknown } = typeof e === 'object' && e !== null ? e : {};
++    const status = Number(error.status);
++    if (Number.isInteger(status) && status >= 400 && status < 500) {
++        const message = typeof error.message === 'string' && error.message.trim() !== '' ? error.message : 'petición no válida';
++        res.status(status).json({ error: message });
++        return;
++    }
++
++    console.error(e);
++    res.status(500).json({ error: 'error interno' });
++}
+diff --git a/app/middlewares/editorLoginRateLimit.ts b/app/middlewares/editorLoginRateLimit.ts
+new file mode 100644
+index 0000000..6a66803
+--- /dev/null
++++ b/app/middlewares/editorLoginRateLimit.ts
+@@ -0,0 +1,91 @@
++import { NextFunction, Request, Response } from 'express';
++
++// Mismo mecanismo que leadRateLimit (contador en memoria por clave), solo por IP:
++// limitar por email permitiría bloquear la cuenta de un editor desde fuera.
++type EditorLoginRateState = {
++    count: number;
++    windowStart: number;
++    blockedUntil: number;
++};
++
++const MAX_REQUESTS = 10;
++const BLOCK_MS = 15 * 60 * 1000;
++const WINDOW_MS = 15 * 60 * 1000;
++
++const editorLoginRateStore = new Map<string, EditorLoginRateState>();
++
++export function resetEditorLoginRateLimitStore(): void {
++    editorLoginRateStore.clear();
++}
++
++function getClientKey(req: Request): string {
++    const forwarded = req.headers['x-forwarded-for'];
++    if (typeof forwarded === 'string' && forwarded.trim().length > 0) {
++        return forwarded.split(',')[0].trim();
++    }
++
++    if (Array.isArray(forwarded) && forwarded.length > 0) {
++        return forwarded[0];
++    }
++
++    return req.ip || 'unknown';
++}
++
++function getStateOrCreate(key: string, now: number): EditorLoginRateState {
++    const existing = editorLoginRateStore.get(key);
++    if (existing) {
++        return existing;
++    }
++
++    const created: EditorLoginRateState = {
++        count: 0,
++        windowStart: now,
++        blockedUntil: 0,
++    };
++    editorLoginRateStore.set(key, created);
++    return created;
++}
++
++function isBlocked(state: EditorLoginRateState, now: number): number | null {
++    if (state.blockedUntil > now) {
++        return Math.ceil((state.blockedUntil - now) / 1000);
++    }
++    return null;
++}
++
++function registerAttempt(state: EditorLoginRateState, now: number): number | null {
++    if (now - state.windowStart > WINDOW_MS) {
++        state.count = 0;
++        state.windowStart = now;
++        state.blockedUntil = 0;
++    }
++
++    state.count += 1;
++
++    if (state.count > MAX_REQUESTS) {
++        state.blockedUntil = now + BLOCK_MS;
++        return Math.ceil(BLOCK_MS / 1000);
++    }
++
++    return null;
++}
++
++export class EditorLoginRateLimitMiddleware {
++    public verify = (req: Request, res: Response, next: NextFunction) => {
++        const now = Date.now();
++        const key = `ip:${getClientKey(req)}`;
++        const state = getStateOrCreate(key, now);
++
++        const retrySeconds = isBlocked(state, now) ?? registerAttempt(state, now);
++        if (retrySeconds !== null) {
++            res.setHeader('Retry-After', String(retrySeconds));
++            res.status(429).json({
++                message: 'Demasiados intentos de inicio de sesión. Inténtalo de nuevo en 15 minutos.',
++                retry_after_seconds: retrySeconds,
++            });
++            return;
++        }
++
++        next();
++    };
++}
+diff --git a/app/routes/v1/editorAuth.ts b/app/routes/v1/editorAuth.ts
+index b99cbb6..2be9757 100644
+--- a/app/routes/v1/editorAuth.ts
++++ b/app/routes/v1/editorAuth.ts
+@@ -1,9 +1,11 @@
+ import express from 'express';
+ import { EditorAuthController } from '../../controllers/editorAuthController';
++import { EditorLoginRateLimitMiddleware } from '../../middlewares/editorLoginRateLimit';
  
--      setSubmitMessage(`¡Gracias, ${form.nombre.trim()}! Hemos recibido tu consulta. Te contactaremos en breve.`);
-+      setSubmitMessage("Gracias por contactar con NormaPro. Hemos recibido tu solicitud. Nuestro equipo se pondrá en contacto contigo para conocer tus necesidades y concertar una reunión personalizada.");
-       setIsSent(true);
-       setForm({
-         nombre: "",
-@@ -151,7 +156,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
-       const message =
-         error instanceof Error
-           ? error.message
--          : "No se pudo enviar. Inténtalo de nuevo en unos minutos.";
-+          : "No hemos podido enviar tu solicitud. Se ha producido un problema al enviar el formulario. Por favor, inténtalo de nuevo.";
-       setSubmitMessage(message);
-     } finally {
-       setIsSubmitting(false);
-@@ -174,7 +179,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
-         <div className="sticky top-0 z-10 flex items-start justify-between bg-[#f4f5f7] p-5 pb-4 sm:p-8 sm:pb-4">
-           <div>
-             <h2 id="formulario-titulo" className="mb-2 text-left text-xl font-extrabold text-gray-800 sm:text-2xl">
--              Reserva una sesión estratégica con nosotros
-+              Descubre cómo NormaPro puede ayudar a tu empresa
-             </h2>
-             <p className="mb-1 text-left text-sm font-bold text-gray-800 sm:text-base">
-               Llámanos ahora al{" "}
-@@ -183,8 +188,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
-               </a>
-             </p>
-             <p className="max-w-2xl text-left text-sm text-gray-600 sm:text-base">
--              O rellena este formulario y nos pondremos en contacto contigo para
--              hacerte una demostración gratuita y sin compromiso.
-+              Cuéntanos cómo podemos ayudarte. Nuestro equipo contactará contigo para conocer tus necesidades y concertar una reunión personalizada, gratuita y sin compromiso.
-             </p>
-           </div>
-           <button
-@@ -215,6 +219,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
-               </label>
-               <input
-                 id="formulario-nombre"
-+                autoFocus
-                 name="nombre"
-                 type="text"
-                 maxLength={80}
-@@ -320,7 +325,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
-             </div>
-             <div className="md:col-span-2">
-               <label htmlFor="formulario-email" className="block text-sm font-semibold mb-2">
--                Email *
-+                Correo electrónico *
-               </label>
-               <input
-                 id="formulario-email"
-@@ -406,7 +411,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
-                 disabled={isSubmitting}
-                 className="bg-[#0b1b4d] text-white font-semibold px-10 py-3 rounded-xl hover:bg-[#132a6e] transition"
-               >
--                {isSubmitting ? "Enviando..." : "Enviar consulta"}
-+                {isSubmitting ? "Enviando..." : "Solicitar asesoramiento"}
-               </button>
-             )}
-           </div>
-diff --git a/src/components/MainAplicacionesSection.tsx b/src/components/MainAplicacionesSection.tsx
-index bb14e66..fb9299f 100644
---- a/src/components/MainAplicacionesSection.tsx
-+++ b/src/components/MainAplicacionesSection.tsx
-@@ -46,12 +46,12 @@ const MainAplicacionesSection = () => {
-                 : `/${app.uriIcon || "default-icon.png"}`;
+ const editorAuthController = new EditorAuthController();
++const editorLoginRateLimitMiddleware = new EditorLoginRateLimitMiddleware();
+ const editorAuthRouter = express.Router();
+ //Esta documentado en editorAuthController
+-editorAuthRouter.post('/login', editorAuthController.login);
++editorAuthRouter.post('/login', editorLoginRateLimitMiddleware.verify, editorAuthController.login);
  
-               return (
--                <Link href={`/aplicaciones/${app.slug}`} key={app.id_app} className="block h-full">
-+                <Link href={`/aplicaciones/${app.slug}`} key={app.id_app} className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#010D3D]">
-                   <div className="flex h-full items-start gap-3 rounded-lg p-2 text-left transition-colors hover:bg-white/60 sm:items-center sm:gap-4">
-                     <div className="shrink-0 rounded-xl bg-[#EAF8FE] p-2">
-                       <Image
-                         src={iconSrc}
--                        alt={app.description}
-+                        alt=""
-                         width={36}
-                         height={36}
-                         className="h-9 w-9 sm:h-10 sm:w-10"
-diff --git a/src/components/MainConsultoriaSection.tsx b/src/components/MainConsultoriaSection.tsx
-index 30caa2f..e7d577a 100644
---- a/src/components/MainConsultoriaSection.tsx
-+++ b/src/components/MainConsultoriaSection.tsx
-@@ -19,6 +19,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?:
-   const searchParams = useSearchParams();
+ export { editorAuthRouter };
+diff --git a/docs/errores/specs/errores_y_login_editor_spec.md b/docs/errores/specs/errores_y_login_editor_spec.md
+new file mode 100644
+index 0000000..54c6bae
+--- /dev/null
++++ b/docs/errores/specs/errores_y_login_editor_spec.md
+@@ -0,0 +1,64 @@
++# Especificación Técnica: Códigos de error de la API y login del editor
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Errores de la web pública (`/v1/store/*`), login del editor (`POST /v1/editor-auth/login`) y errores del editor (`/v1/editor/store/*`)  
++**Ruta del documento:** `docs/errores/specs/errores_y_login_editor_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++Cuatro fallos en el manejo de errores:
++
++1. `storeController` calculaba el status con un OR de bits (`e.status | 500`) en 22 sitios: un `404` salía como `500 | 404 = 508`.
++2. El login del editor no tenía `try/catch`: si fallaba la base de datos la promesa quedaba rechazada sin manejar y la petición colgada. Además el controlador llamaba directamente a `EditorAuthModel`, saltándose la Facade.
++3. El login no tenía límite de intentos: se podía probar contraseñas sin freno.
++4. Los `catch` del editor devolvían el error completo (`{ error: e }`); un error de mysql incluye la SQL, el código y el mensaje de la base de datos.
++
++## 2. Reglas
++
++1. `storeController` responde con `e.status || 500`. El cuerpo de error de la web pública no cambia.
++2. `POST /v1/editor-auth/login`:
++   - pasa por `EditorAuthFacade.validateCredentials` (busca el usuario y compara la contraseña con `bcrypt`); el controlador solo firma el token y responde;
++   - email no encontrado o contraseña incorrecta → `401 { message: 'credenciales invalidas' }`;
++   - cualquier excepción → se registra con `console.error` y responde `500 { message: 'error interno' }`.
++3. Límite del login (`editorLoginRateLimit`): 10 intentos por IP en una ventana de 15 minutos. El intento 11 responde `429` con cabecera `Retry-After` y `{ message, retry_after_seconds }`, sin consultar la base de datos, y bloquea la IP 15 minutos. Cuentan todos los intentos (también los correctos). Solo por IP: limitar por email permitiría bloquear la cuenta de un editor desde fuera. Mismo mecanismo en memoria que `leadRateLimit`, sin dependencias nuevas.
++4. Errores del editor (`sendControllerError`, en `app/lib/httpError.ts`): un error propio con `status` 4xx conserva el status y su mensaje (`{ error: mensaje }`); cualquier otro se registra con `console.error` y responde `500 { error: 'error interno' }`. Se aplica en 102 de los 117 `catch` de `editorStoreController`; los 15 de `updateAplicacion`, `updateConsultoria`, `updateHistoria` y los handlers de ámbito y sector quedan para cuando se fusione la rama de actualizaciones parciales del editor.
++5. `sendControllerError` vive en `app/lib` como infraestructura compartida, pero recibe el `Response` de Express: solo lo importan controladores; nunca una Facade ni un Model.
++
++## 3. Capas tocadas
++
++- **Tipos:** sin cambios (`EditorUserPublic` ya existía).
++- **Modelo:** sin cambios.
++- **Facade:** `app/facades/editorAuthFacade.ts` (nueva, `validateCredentials`).
++- **Controlador:** `app/controllers/storeController.ts` (`||`), `app/controllers/editorAuthController.ts` (`try/catch`, Facade y bloque `@openapi` con el `429`), `app/controllers/editorStoreController.ts` (`sendControllerError`).
++- **Middleware:** `app/middlewares/editorLoginRateLimit.ts` (nuevo).
++- **Infraestructura:** `app/lib/httpError.ts` (nuevo).
++- **Rutas:** `app/routes/v1/editorAuth.ts` (middleware de límite antes del login).
++
++## 4. Tests
++
++`tests/integration/editorAuthRoute.test.ts`:
++- credenciales correctas → `200` con el token (firmado con `sub`, `email` y `scope`) y los datos públicos del editor;
++- fallo de base de datos → `500 { message: 'error interno' }` y el error queda registrado;
++- usuario inexistente y contraseña incorrecta → `401 { message: 'credenciales invalidas' }`;
++- intento 11 desde la misma IP → `429`, `Retry-After: 900` y cuerpo exacto, sin consultar la base de datos; otra IP sigue pudiendo entrar.
++
++`tests/integration/editorErrorsRoute.test.ts`:
++- un error de mysql responde `500 { error: 'error interno' }`, sin la SQL, y queda registrado;
++- un error propio con status 4xx conserva el status y su mensaje.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 39 tests en verde (32 anteriores + 7 nuevos), sin aserciones relajadas.
++- Swagger: el login documenta el `429` (cabecera y cuerpo); sin avisos YAML nuevos (los 8 avisos que ya existían en `main` siguen igual).
++
++## 6. Orden de despliegue
++
++1. API.
++2. Editor: sin cambios obligatorios. Conviene que el login muestre el mensaje del `429` y que los errores `500` muestren un texto propio en lugar del detalle que antes llegaba de mysql.
+diff --git a/tests/integration/editorAuthRoute.test.ts b/tests/integration/editorAuthRoute.test.ts
+new file mode 100644
+index 0000000..e7d14a3
+--- /dev/null
++++ b/tests/integration/editorAuthRoute.test.ts
+@@ -0,0 +1,132 @@
++import request from 'supertest';
++import bcrypt from 'bcryptjs';
++import jwt, { JwtPayload } from 'jsonwebtoken';
++import { app } from '../../app/app';
++import { EditorAuthModel } from '../../app/models/editorAuthModel';
++import { resetEditorLoginRateLimitStore } from '../../app/middlewares/editorLoginRateLimit';
++
++const JWT_SECRET = 'secreto-de-pruebas';
++
++// Cada test usa una IP distinta para no acumular intentos en el límite del login.
++let ipCounter = 0;
++const nextIp = () => `10.98.0.${++ipCounter}`;
++
++describe('Editor Auth Route Integration Tests (POST /v1/editor-auth/login)', () => {
++    const secretoOriginal = process.env.EDITOR_JWT_SECRET;
++
++    beforeAll(() => {
++        process.env.EDITOR_JWT_SECRET = JWT_SECRET;
++    });
++
++    afterAll(() => {
++        if (secretoOriginal === undefined) {
++            delete process.env.EDITOR_JWT_SECRET;
++        } else {
++            process.env.EDITOR_JWT_SECRET = secretoOriginal;
++        }
++    });
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        resetEditorLoginRateLimitStore();
++        jest.spyOn(console, 'error').mockImplementation(() => undefined);
++    });
++
++    test('con credenciales correctas responde 200 con el token y los datos públicos del editor', async () => {
++        jest.spyOn(EditorAuthModel.prototype, 'getUserByEmail').mockResolvedValue({
++            id: 3,
++            nombre: 'Editor',
++            email: 'editor@example.com',
++            password_hash: bcrypt.hashSync('secreto', 4),
++        });
++
++        const response = await request(app)
++            .post('/v1/editor-auth/login')
++            .set('X-Forwarded-For', nextIp())
++            .send({ email: ' Editor@Example.com ', password: 'secreto' });
++
++        expect(response.status).toBe(200);
++        expect(response.body.user).toEqual({ id: 3, nombre: 'Editor', email: 'editor@example.com' });
++        expect(Object.keys(response.body).sort()).toEqual(['token', 'user']);
++        const payload = jwt.verify(response.body.token, JWT_SECRET) as JwtPayload;
++        expect(payload.sub).toBe(3);
++        expect(payload.email).toBe('editor@example.com');
++        expect(payload.scope).toBe('editor_admin');
++    });
++
++    test('si falla la base de datos responde 500 con un mensaje genérico', async () => {
++        const dbError = new Error('ER_ACCESS_DENIED: detalle interno');
++        jest.spyOn(EditorAuthModel.prototype, 'getUserByEmail').mockRejectedValue(dbError);
++
++        const response = await request(app)
++            .post('/v1/editor-auth/login')
++            .set('X-Forwarded-For', nextIp())
++            .send({ email: 'editor@example.com', password: 'secreto' });
++
++        expect(response.status).toBe(500);
++        expect(response.body).toEqual({ message: 'error interno' });
++        expect(console.error).toHaveBeenCalledWith(dbError);
++    });
++
++    test('usuario inexistente responde 401', async () => {
++        jest.spyOn(EditorAuthModel.prototype, 'getUserByEmail').mockResolvedValue(null);
++
++        const response = await request(app)
++            .post('/v1/editor-auth/login')
++            .set('X-Forwarded-For', nextIp())
++            .send({ email: 'nadie@example.com', password: 'secreto' });
++
++        expect(response.status).toBe(401);
++        expect(response.body).toEqual({ message: 'credenciales invalidas' });
++    });
++
++    test('contraseña incorrecta responde 401', async () => {
++        jest.spyOn(EditorAuthModel.prototype, 'getUserByEmail').mockResolvedValue({
++            id: 3,
++            nombre: 'Editor',
++            email: 'editor@example.com',
++            password_hash: bcrypt.hashSync('secreto', 4),
++        });
++
++        const response = await request(app)
++            .post('/v1/editor-auth/login')
++            .set('X-Forwarded-For', nextIp())
++            .send({ email: 'editor@example.com', password: 'otra' });
++
++        expect(response.status).toBe(401);
++        expect(response.body).toEqual({ message: 'credenciales invalidas' });
++    });
++
++    test('a partir del intento 11 desde la misma IP responde 429 sin consultar la base de datos', async () => {
++        const getUserSpy = jest.spyOn(EditorAuthModel.prototype, 'getUserByEmail').mockResolvedValue(null);
++        const ip = nextIp();
++
++        for (let i = 0; i < 10; i++) {
++            const response = await request(app)
++                .post('/v1/editor-auth/login')
++                .set('X-Forwarded-For', ip)
++                .send({ email: 'editor@example.com', password: `intento-${i}` });
++            expect(response.status).toBe(401);
++        }
++
++        const bloqueada = await request(app)
++            .post('/v1/editor-auth/login')
++            .set('X-Forwarded-For', ip)
++            .send({ email: 'editor@example.com', password: 'otro' });
++
++        expect(bloqueada.status).toBe(429);
++        expect(bloqueada.headers['retry-after']).toBe('900');
++        expect(bloqueada.body).toEqual({
++            message: 'Demasiados intentos de inicio de sesión. Inténtalo de nuevo en 15 minutos.',
++            retry_after_seconds: 900,
++        });
++        expect(getUserSpy).toHaveBeenCalledTimes(10);
++
++        const otraIp = await request(app)
++            .post('/v1/editor-auth/login')
++            .set('X-Forwarded-For', nextIp())
++            .send({ email: 'editor@example.com', password: 'otro' });
++
++        expect(otraIp.status).toBe(401);
++    });
++});
+diff --git a/tests/integration/editorErrorsRoute.test.ts b/tests/integration/editorErrorsRoute.test.ts
+new file mode 100644
+index 0000000..ce60381
+--- /dev/null
++++ b/tests/integration/editorErrorsRoute.test.ts
+@@ -0,0 +1,59 @@
++import request from 'supertest';
++import jwt from 'jsonwebtoken';
++import { app } from '../../app/app';
++import { db } from '../../app/lib/db';
++
++const JWT_SECRET = 'secreto-de-pruebas';
++
++describe('Errores de las rutas del editor (no exponen el detalle de la base de datos)', () => {
++    let token: string;
++    const secretoOriginal = process.env.EDITOR_JWT_SECRET;
++
++    beforeAll(() => {
++        process.env.EDITOR_JWT_SECRET = JWT_SECRET;
++        token = jwt.sign({ sub: 1, email: 'editor@example.com', nombre: 'Editor', scope: 'editor_admin' }, JWT_SECRET);
++    });
++
++    afterAll(() => {
++        if (secretoOriginal === undefined) {
++            delete process.env.EDITOR_JWT_SECRET;
++        } else {
++            process.env.EDITOR_JWT_SECRET = secretoOriginal;
++        }
++    });
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        jest.spyOn(console, 'error').mockImplementation(() => undefined);
++    });
++
++    test('un error de mysql responde 500 con un mensaje genérico, sin la SQL', async () => {
++        const mysqlError = Object.assign(new Error("Table 'store.storeFaq' doesn't exist"), {
++            code: 'ER_NO_SUCH_TABLE',
++            errno: 1146,
++            sql: 'DELETE FROM storeFaq WHERE id_faq = 1',
++            sqlMessage: "Table 'store.storeFaq' doesn't exist",
++        });
++        jest.spyOn(db, 'query').mockRejectedValue(mysqlError);
++
++        const response = await request(app)
++            .delete('/v1/editor/store/faq/1')
++            .set('Authorization', `Bearer ${token}`);
++
++        expect(response.status).toBe(500);
++        expect(response.body).toEqual({ error: 'error interno' });
++        expect(JSON.stringify(response.body)).not.toContain('storeFaq');
++        expect(console.error).toHaveBeenCalledWith(mysqlError);
++    });
++
++    test('un error propio con status 4xx conserva el status y su mensaje', async () => {
++        jest.spyOn(db, 'query').mockRejectedValue({ status: 409, message: 'registro duplicado' });
++
++        const response = await request(app)
++            .delete('/v1/editor/store/faq/1')
++            .set('Authorization', `Bearer ${token}`);
++
++        expect(response.status).toBe(409);
++        expect(response.body).toEqual({ error: 'registro duplicado' });
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/clientes-sin-url</code> · 4 ficheros</summary>
+
+- 731fa12 docs: especificación de los clientes sin URL en la lista pública
+- 8d34224 fix(api): la lista pública de clientes devuelve la URL vacía como '' en lugar de http://localhost:3000
+- 6de9be4 test: la lista pública de clientes devuelve la URL vacía como cadena vacía y no como la URL local
+
+````diff
+diff --git a/app/controllers/storeController.ts b/app/controllers/storeController.ts
+index 5458da0..e60d52d 100644
+--- a/app/controllers/storeController.ts
++++ b/app/controllers/storeController.ts
+@@ -446,7 +446,7 @@ export class StoreController {
+      *         description: Sector con el que están relacionados los clientes
+      *     responses:
+      *       200:
+-     *         description: Lista de clientes obtenida correctamente.
++     *         description: Lista de clientes obtenida correctamente. Cada cliente trae id_cliente, description, url (cadena vacía si el cliente no tiene web), logo y logoType.
+      *       500:
+      *         description: Error interno del servidor.
+      */
+diff --git a/app/models/storeModel.ts b/app/models/storeModel.ts
+index b037005..8b0f5e3 100644
+--- a/app/models/storeModel.ts
++++ b/app/models/storeModel.ts
+@@ -329,7 +329,8 @@ export class StoreModel {
  
-   const consultoriaParam = searchParams.get("consultoria");
-+  const consultoriaElegida = consultorias.find((c) => String(c.id_consultoria) === consultoriaParam);
+     /**
+      * Obtiene la lista de clientes desde la base de datos.
+-     * Selecciona id_cliente, description, url (con valor por defecto), logo y logoType de la tabla storeClientes.
++     * Selecciona id_cliente, description, url, logo y logoType de la tabla storeClientes.
++     * La URL vacía se devuelve como '' (sin la URL local por defecto): la web no enlaza esos clientes.
+      * Los resultados se ordenan aleatoriamente y se limitan al número de items especificado.
+      * Si se pasa un sector se pondrán primero los clientes relacionados con dicho sector
+      * @param maxItems - Número máximo de clientes a devuelver
+@@ -338,11 +339,11 @@ export class StoreModel {
+      */
+     public async getClientes(maxItems: number, sector: string = "all"): Promise<Cliente[]> {
+         if (sector === "all") {
+-            const [rows]: [Cliente[]] = await db.query(`select id_cliente,description,IFNULL(url,"http://localhost:3000") as url,logo,logoType from storeClientes order by RAND() limit ? `, [maxItems]);
++            const [rows]: [Cliente[]] = await db.query(`select id_cliente,description,IFNULL(url,'') as url,logo,logoType from storeClientes order by RAND() limit ? `, [maxItems]);
+             return rows;
+         } else {
+             const sql = `
+-                SELECT c.id_cliente, c.description, IFNULL(c.url,"http://localhost:3000") as url, c.logo, c.logoType,
++                SELECT c.id_cliente, c.description, IFNULL(c.url,'') as url, c.logo, c.logoType,
+                     CASE WHEN cs.id_cliente IS NOT NULL THEN 1 ELSE 0 END as tiene_sector
+                 FROM storeClientes c
+                 LEFT JOIN storeClientesSectores cs
+diff --git a/docs/clientes/specs/clientes_url_vacia_spec.md b/docs/clientes/specs/clientes_url_vacia_spec.md
+new file mode 100644
+index 0000000..bf532fa
+--- /dev/null
++++ b/docs/clientes/specs/clientes_url_vacia_spec.md
+@@ -0,0 +1,46 @@
++# Especificación Técnica: Clientes sin URL en la lista pública
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Clientes (`GET /v1/store/clientes`)  
++**Ruta del documento:** `docs/clientes/specs/clientes_url_vacia_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++La lista pública de clientes sustituye la URL vacía (`NULL`) por `http://localhost:3000`. La web pinta cada logo dentro de un enlace a `cliente.url`, así que los clientes sin web enlazan a `localhost` en producción. `GET /v1/store/clientes/:id` ya devuelve la URL vacía como `''` (rama `fix/st-api-05-cliente-url`); la lista sigue el mismo patrón.
++
++## 2. Reglas
++
++1. `GET /v1/store/clientes`, con y sin `sector`, devuelve `url: ''` cuando el cliente no tiene URL (`IFNULL(url,'')`).
++2. Los clientes con URL la devuelven sin cambios.
++3. No cambian los filtros, el límite ni el orden. No se filtra por `permisoweb` (pendiente de decisión).
++
++## 3. Capas tocadas
++
++- **Tipos:** sin cambios (`Cliente.url` ya es `string`).
++- **Modelo:** `app/models/storeModel.ts` (`getClientes`: `IFNULL(url,'')` en las dos consultas).
++- **Facade:** sin cambios.
++- **Controlador:** `app/controllers/storeController.ts` (descripción de la respuesta en el bloque `@openapi` de `/v1/store/clientes`).
++- **Rutas:** sin cambios.
++
++## 4. Tests
++
++`tests/integration/clientesListRoute.test.ts` (con `db.query` simulado):
++- sin sector, la consulta usa `IFNULL(url,'')`, no contiene `localhost` y la respuesta trae `url: ''`;
++- con sector, la consulta usa `IFNULL(c.url,'')`, no contiene `localhost` y pasa `[sector, maxItems]`.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 34 tests en verde (32 anteriores + 2 nuevos), sin aserciones relajadas.
++- Swagger: sin avisos YAML nuevos (los 8 que ya existían en `packscategoria` y `beneficios/{idBeneficio}/packs` no cambian).
++
++## 6. Orden de despliegue
++
++1. Store: no pintar enlace cuando `cliente.url` venga vacío (`SolutionsHero`, `SolutionsHeroSector`, `ClientsMuralSection`, `ClientCarousel`). Con `href=""` el logo enlazaría a la propia página.
++2. API.
+diff --git a/tests/integration/clientesListRoute.test.ts b/tests/integration/clientesListRoute.test.ts
+new file mode 100644
+index 0000000..f6d786b
+--- /dev/null
++++ b/tests/integration/clientesListRoute.test.ts
+@@ -0,0 +1,42 @@
++import request from 'supertest';
++import { app } from '../../app/app';
++import { db } from '../../app/lib/db';
++
++const clienteSinUrl = {
++    id_cliente: 7,
++    description: 'Cliente sin web',
++    url: '',
++    logo: 'logo-cliente.png',
++    logoType: 'wide',
++};
++
++describe('Clientes Route Integration Tests (GET /v1/store/clientes)', () => {
++    let querySpy: jest.SpyInstance;
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        querySpy = jest.spyOn(db, 'query').mockResolvedValue([[clienteSinUrl], []]);
++    });
++
++    test('sin sector, la URL vacía se devuelve como cadena vacía y no como la URL local', async () => {
++        const response = await request(app).get('/v1/store/clientes');
++
++        expect(response.status).toBe(200);
++        expect(response.body).toEqual([clienteSinUrl]);
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(sql).toContain("IFNULL(url,'') as url");
++        expect(sql).not.toContain('localhost');
++        expect(params).toEqual([5]);
++    });
++
++    test('con sector, la URL vacía también se devuelve como cadena vacía', async () => {
++        const response = await request(app).get('/v1/store/clientes?sector=industria&maxItems=3');
++
++        expect(response.status).toBe(200);
++        expect(response.body).toEqual([clienteSinUrl]);
++        const [sql, params] = querySpy.mock.calls[0];
++        expect(sql).toContain("IFNULL(c.url,'') as url");
++        expect(sql).not.toContain('localhost');
++        expect(params).toEqual(['industria', 3]);
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/crear-solucion-id-vacio</code> · 3 ficheros</summary>
+
+- 561d8c7 docs: especificación de los ids vacíos al crear relaciones de soluciones
+- 11209de fix(api): crear una relación de solución con un id vacío responde 400 en lugar de usar 0
+- 2230f9e test: crear una relación de solución con un id vacío, nulo o 0 responde 400
+
+````diff
+diff --git a/app/controllers/editorStoreController.ts b/app/controllers/editorStoreController.ts
+index 35d98a8..f06b322 100644
+--- a/app/controllers/editorStoreController.ts
++++ b/app/controllers/editorStoreController.ts
+@@ -1446,6 +1446,8 @@ export class EditorStoreController {
+      *      responses:
+      *          201:
+      *              description: Registro creado correctamente.
++     *          400:
++     *              description: En soluciones-ambitos y soluciones-ambitos-sectores falta id_solucion, id_ambito o id_sector, o no es un entero mayor que 0 (un id vacío no se acepta como 0).
+      *          404:
+      *              description: Recurso no encontrado. La tabla especificada no es válida.
+      *          500:
+@@ -1461,10 +1463,13 @@ export class EditorStoreController {
+         const tableName = tableMap[table];
+         if (!tableName) return res.status(404).json({ message: "Recurso no encontrado" });
  
-   useEffect(() => {
-     setOpenModal(Boolean(consultoriaParam));
-@@ -53,7 +54,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?:
-     general: isInstituto ? "bg-[#010D3D] text-[#FFFFFF]" : "bg-[#F2F2F5] text-[#010D3D]",
-     cards: isInstituto ? "bg-[#343d64]" : "bg-[#FFFFFF]",
-     title: isInstituto ? "Programas de consultoría" : "Consultoría estratégica",
--    description: isInstituto ? "Completos programas de consultoría dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance." : "Programas de Consultoría Estratégica basados en la Plataforma Digital NormaPro dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance."
-+    description: isInstituto ? "Completos programas de consultoría dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance." : "Te acompañamos a diseñar, implantar y mejorar tus sistemas de gestión y procesos de negocio, combinando conocimiento experto y tecnología NormaPro."
-   }
++        // Number('') y Number(null) dan 0: un id vacío no es un id válido
++        const isValidId = (value: number) => Number.isInteger(value) && value > 0;
++
+         if (table === 'soluciones-ambitos') {
+             const idSolucion = Number(req.body?.id_solucion);
+             const idAmbito = Number(req.body?.id_ambito);
+-            if (!Number.isFinite(idSolucion) || !Number.isFinite(idAmbito)) {
++            if (!isValidId(idSolucion) || !isValidId(idAmbito)) {
+                 return res.status(400).json({ message: 'id_solucion e id_ambito son obligatorios' });
+             }
+         }
+@@ -1473,7 +1478,7 @@ export class EditorStoreController {
+             const idSolucion = Number(req.body?.id_solucion);
+             const idAmbito = Number(req.body?.id_ambito);
+             const idSector = Number(req.body?.id_sector);
+-            if (!Number.isFinite(idSolucion) || !Number.isFinite(idAmbito) || !Number.isFinite(idSector)) {
++            if (!isValidId(idSolucion) || !isValidId(idAmbito) || !isValidId(idSector)) {
+                 return res.status(400).json({ message: 'id_solucion, id_ambito e id_sector son obligatorios' });
+             }
+         }
+diff --git a/docs/soluciones/specs/soluciones_crear_id_vacio_spec.md b/docs/soluciones/specs/soluciones_crear_id_vacio_spec.md
+new file mode 100644
+index 0000000..bd344e8
+--- /dev/null
++++ b/docs/soluciones/specs/soluciones_crear_id_vacio_spec.md
+@@ -0,0 +1,47 @@
++# Especificación Técnica: ids vacíos al crear relaciones de soluciones
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Editor · Soluciones (`POST /v1/editor/store/soluciones/:table`)  
++**Ruta del documento:** `docs/soluciones/specs/soluciones_crear_id_vacio_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++`createSolucion` valida los ids de `soluciones-ambitos` y `soluciones-ambitos-sectores` con `Number.isFinite(Number(valor))`. `Number('')` y `Number(null)` dan `0`, que es finito, así que un id vacío pasa la validación y se intenta insertar la relación con id `0`.
++
++## 2. Reglas
++
++1. En `soluciones-ambitos`, `id_solucion` e `id_ambito` deben ser enteros mayores que 0. Si no → `400` «id_solucion e id_ambito son obligatorios».
++2. En `soluciones-ambitos-sectores`, `id_solucion`, `id_ambito` e `id_sector` deben ser enteros mayores que 0. Si no → `400` «id_solucion, id_ambito e id_sector son obligatorios».
++3. Vacío (`''`), nulo, ausente, `0` o no numérico no son ids válidos. Un id numérico enviado como cadena (`'3'`) se sigue aceptando.
++4. Con `400` no se toca la base de datos.
++5. `soluciones` (tabla principal) no cambia: su `id_solucion` lo genera la base de datos.
++
++## 3. Capas tocadas
++
++- **Tipos:** sin cambios.
++- **Modelo:** sin cambios.
++- **Facade:** sin cambios.
++- **Controlador:** `app/controllers/editorStoreController.ts` (`createSolucion`: validación con *early return* y respuesta `400` documentada en el bloque `@openapi`).
++- **Rutas:** sin cambios.
++
++## 4. Tests
++
++`tests/integration/editorSolucionesRoute.test.ts` (con `db.query` simulado y token del editor):
++- `soluciones-ambitos`: `400` con `id_solucion` vacío, con `id_ambito` nulo y con `id_solucion` 0, sin tocar la base de datos; `201` con los dos ids;
++- `soluciones-ambitos-sectores`: `400` con `id_sector` vacío sin tocar la base de datos; `201` con los tres ids.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 38 tests en verde (32 anteriores + 6 nuevos), sin aserciones relajadas.
++- Swagger: sin avisos YAML nuevos (los 8 que ya existían en `packscategoria` y `beneficios/{idBeneficio}/packs` no cambian).
++
++## 6. Orden de despliegue
++
++1. API. El editor no necesita cambios: con un id vacío recibe `400` en lugar de crear una relación con id 0.
+diff --git a/tests/integration/editorSolucionesRoute.test.ts b/tests/integration/editorSolucionesRoute.test.ts
+new file mode 100644
+index 0000000..cf30736
+--- /dev/null
++++ b/tests/integration/editorSolucionesRoute.test.ts
+@@ -0,0 +1,99 @@
++import request from 'supertest';
++import jwt from 'jsonwebtoken';
++import { app } from '../../app/app';
++import { db } from '../../app/lib/db';
++
++const JWT_SECRET = 'secreto-de-pruebas';
++
++describe('Editor Soluciones Route Integration Tests (POST /v1/editor/store/soluciones/:table)', () => {
++    let querySpy: jest.SpyInstance;
++    let token: string;
++    const secretoOriginal = process.env.EDITOR_JWT_SECRET;
++
++    beforeAll(() => {
++        process.env.EDITOR_JWT_SECRET = JWT_SECRET;
++        token = jwt.sign({ sub: 1, email: 'editor@example.com', nombre: 'Editor', scope: 'editor_admin' }, JWT_SECRET);
++    });
++
++    afterAll(() => {
++        if (secretoOriginal === undefined) {
++            delete process.env.EDITOR_JWT_SECRET;
++        } else {
++            process.env.EDITOR_JWT_SECRET = secretoOriginal;
++        }
++    });
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        querySpy = jest.spyOn(db, 'query').mockResolvedValue([{ insertId: 0, affectedRows: 1 }, []]);
++    });
++
++    describe('soluciones-ambitos', () => {
++        test('devuelve 400 si id_solucion llega vacío y no toca la base de datos', async () => {
++            const response = await request(app)
++                .post('/v1/editor/store/soluciones/soluciones-ambitos')
++                .set('Authorization', `Bearer ${token}`)
++                .send({ id_solucion: '', id_ambito: 2, description: 'Solución en el ámbito' });
++
++            expect(response.status).toBe(400);
++            expect(response.body).toEqual({ message: 'id_solucion e id_ambito son obligatorios' });
++            expect(querySpy).not.toHaveBeenCalled();
++        });
++
++        test('devuelve 400 si id_ambito llega nulo', async () => {
++            const response = await request(app)
++                .post('/v1/editor/store/soluciones/soluciones-ambitos')
++                .set('Authorization', `Bearer ${token}`)
++                .send({ id_solucion: 3, id_ambito: null });
++
++            expect(response.status).toBe(400);
++            expect(response.body).toEqual({ message: 'id_solucion e id_ambito son obligatorios' });
++            expect(querySpy).not.toHaveBeenCalled();
++        });
++
++        test('devuelve 400 si id_solucion es 0', async () => {
++            const response = await request(app)
++                .post('/v1/editor/store/soluciones/soluciones-ambitos')
++                .set('Authorization', `Bearer ${token}`)
++                .send({ id_solucion: 0, id_ambito: 2 });
++
++            expect(response.status).toBe(400);
++            expect(querySpy).not.toHaveBeenCalled();
++        });
++
++        test('con los dos ids crea la relación', async () => {
++            const response = await request(app)
++                .post('/v1/editor/store/soluciones/soluciones-ambitos')
++                .set('Authorization', `Bearer ${token}`)
++                .send({ id_solucion: '3', id_ambito: 2, description: 'Solución en el ámbito' });
++
++            expect(response.status).toBe(201);
++            expect(querySpy).toHaveBeenCalledTimes(1);
++            expect(querySpy.mock.calls[0][0]).toContain('INSERT INTO `storeSolucionesAmbitos`');
++        });
++    });
++
++    describe('soluciones-ambitos-sectores', () => {
++        test('devuelve 400 si id_sector llega vacío y no toca la base de datos', async () => {
++            const response = await request(app)
++                .post('/v1/editor/store/soluciones/soluciones-ambitos-sectores')
++                .set('Authorization', `Bearer ${token}`)
++                .send({ id_solucion: 3, id_ambito: 2, id_sector: '' });
++
++            expect(response.status).toBe(400);
++            expect(response.body).toEqual({ message: 'id_solucion, id_ambito e id_sector son obligatorios' });
++            expect(querySpy).not.toHaveBeenCalled();
++        });
++
++        test('con los tres ids crea la relación', async () => {
++            const response = await request(app)
++                .post('/v1/editor/store/soluciones/soluciones-ambitos-sectores')
++                .set('Authorization', `Bearer ${token}`)
++                .send({ id_solucion: 3, id_ambito: 2, id_sector: 4 });
++
++            expect(response.status).toBe(201);
++            expect(querySpy).toHaveBeenCalledTimes(1);
++            expect(querySpy.mock.calls[0][0]).toContain('INSERT INTO `storeSolucionesAmbitosSectores`');
++        });
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/slug-ambito-sin-sector</code> · 4 ficheros</summary>
+
+- 58927fb docs: especificación de slug_ambito en la lista de soluciones sin ámbito ni sector
+- 5140ca8 fix(api): la lista de soluciones con ámbito all y sin sector devuelve slug_ambito
+- 5cf827a test: con ámbito all y sin sector la lista de soluciones devuelve slug_ambito
+
+````diff
+diff --git a/app/controllers/storeController.ts b/app/controllers/storeController.ts
+index 5458da0..b1d63a6 100644
+--- a/app/controllers/storeController.ts
++++ b/app/controllers/storeController.ts
+@@ -541,7 +541,7 @@ export class StoreController {
+      *           type: string
+      *     responses:
+      *       200:
+-     *         description: Lista de soluciones obtenida correctamente.
++     *         description: Lista de soluciones obtenida correctamente. Salvo con sector "all", cada solución trae slug_ambito (sin ámbito ni sector, el de su primer ámbito; nulo si no tiene ninguno).
+      *       500:
+      *         description: Error interno del servidor.
+      */
+diff --git a/app/models/storeModel.ts b/app/models/storeModel.ts
+index b037005..735dd18 100644
+--- a/app/models/storeModel.ts
++++ b/app/models/storeModel.ts
+@@ -610,6 +610,7 @@ export class StoreModel {
+      * Obtiene la lista de soluciones desde la base de datos con filtros opcionales.
+      * Soporta filtrado por ámbito, sector, ambos o ninguno.
+      * - Si ambito='all' y sector='all': devuelve todas las soluciones
++     * - Si ambito='all' y sector='non-specified': devuelve todas las soluciones con el slug_ambito de su primer ámbito
+      * - Si ambito específico y sector='non-specified': devuelve soluciones del ámbito
+      * - Si ambito='all' y sector específico: devuelve soluciones del sector (storeSolucionesAmbitosSectores) en cualquier ámbito
+      * - Si ambito y sector específicos: devuelve soluciones que coinciden con ambos
+@@ -627,8 +628,21 @@ export class StoreModel {
+             const [rows]: [ItemListSolucion[]] = await db.query(sql);
+             return rows;
+         }if (ambito === 'all' && sector === 'non-specified') {
++            // Una fila por solución; slug_ambito es el de su primer ámbito para que el enlace no caiga en /soluciones/all
+             const [rows]: [ItemListSolucion[]] = await db.query(
+-                `SELECT id_solucion, description, subtitle, icon AS uriIcon, slug FROM storeSoluciones`
++                `SELECT
++                    s.id_solucion,
++                    s.description,
++                    s.subtitle,
++                    s.icon AS uriIcon,
++                    s.slug,
++                    (SELECT a.slug
++                        FROM storeSolucionesAmbitos sa
++                        JOIN storeAmbitos a ON a.id_ambito = sa.id_ambito
++                        WHERE sa.id_solucion = s.id_solucion
++                        ORDER BY sa.id_ambito
++                        LIMIT 1) AS slug_ambito
++                FROM storeSoluciones s`
+             );
+             return rows;
+         }else if (ambito !== 'all' && sector === 'non-specified') {
+diff --git a/docs/soluciones/specs/soluciones_slug_ambito_spec.md b/docs/soluciones/specs/soluciones_slug_ambito_spec.md
+new file mode 100644
+index 0000000..6df41fe
+--- /dev/null
++++ b/docs/soluciones/specs/soluciones_slug_ambito_spec.md
+@@ -0,0 +1,46 @@
++# Especificación Técnica: slug_ambito en la lista de soluciones sin ámbito ni sector
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Soluciones (`GET /v1/store/listsoluciones`)  
++**Ruta del documento:** `docs/soluciones/specs/soluciones_slug_ambito_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++Con `ambito=all` y sin sector (`sector=non-specified`, el valor por defecto), `getListSoluciones` lee solo `storeSoluciones` y no devuelve `slug_ambito`. La store monta el enlace con `slug_ambito ?? "all"`, así que esas soluciones enlazan a `/soluciones/all/<slug>`. Las demás ramas de la consulta ya devuelven `a.slug AS slug_ambito`.
++
++## 2. Reglas
++
++1. Con `ambito=all` y sin sector, cada solución trae `slug_ambito`: el slug de su primer ámbito (menor `id_ambito` en `storeSolucionesAmbitos`).
++2. Se mantiene una fila por solución: una solución con varios ámbitos no sale repetida.
++3. Una solución sin ámbito devuelve `slug_ambito: null` (la store sigue usando `all`).
++4. No cambian el resto de campos (`id_solucion`, `description`, `subtitle`, `uriIcon`, `slug`) ni las otras ramas de la consulta.
++
++## 3. Capas tocadas
++
++- **Tipos:** sin cambios (`ItemListSolucion.slug_ambito?` ya existe).
++- **Modelo:** `app/models/storeModel.ts` (`getListSoluciones`, rama `ambito='all'` y `sector='non-specified'`: subconsulta de `slug_ambito`).
++- **Facade:** sin cambios.
++- **Controlador:** `app/controllers/storeController.ts` (descripción de la respuesta en el bloque `@openapi` de `listsoluciones`).
++- **Rutas:** sin cambios.
++
++## 4. Tests
++
++`tests/integration/listSolucionesRoute.test.ts` (con `db.query` simulado):
++- con `ambito=all` y sin sector, la consulta pide `slug_ambito` a `storeSolucionesAmbitos`/`storeAmbitos` y la respuesta lo devuelve;
++- sin parámetros, también lo pide.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 34 tests en verde (32 anteriores + 2 nuevos), sin aserciones relajadas.
++- Swagger: sin avisos YAML nuevos (los 8 que ya existían en `packscategoria` y `beneficios/{idBeneficio}/packs` no cambian).
++
++## 6. Orden de despliegue
++
++1. API. La store no necesita cambios: ya usa `slug_ambito` cuando viene.
+diff --git a/tests/integration/listSolucionesRoute.test.ts b/tests/integration/listSolucionesRoute.test.ts
+new file mode 100644
+index 0000000..16e0aeb
+--- /dev/null
++++ b/tests/integration/listSolucionesRoute.test.ts
+@@ -0,0 +1,39 @@
++import request from 'supertest';
++import { app } from '../../app/app';
++import { db } from '../../app/lib/db';
++
++const solucion = {
++    id_solucion: 3,
++    description: 'Análisis de Riesgos y Oportunidades',
++    subtitle: null,
++    uriIcon: 'fas fa-exclamation-triangle',
++    slug: 'analisis-de-riesgos-y-oportunidades',
++    slug_ambito: 'gestion-de-calidad',
++};
++
++describe('List Soluciones Route Integration Tests (GET /v1/store/listsoluciones)', () => {
++    let querySpy: jest.SpyInstance;
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        querySpy = jest.spyOn(db, 'query').mockResolvedValue([[solucion], []]);
++    });
++
++    test('con ámbito all y sin sector, la consulta pide slug_ambito y la respuesta lo devuelve', async () => {
++        const response = await request(app).get('/v1/store/listsoluciones?ambito=all');
++
++        expect(response.status).toBe(200);
++        expect(response.body).toEqual([solucion]);
++        expect(querySpy).toHaveBeenCalledTimes(1);
++        const [sql] = querySpy.mock.calls[0];
++        expect(sql).toContain('AS slug_ambito');
++        expect(sql).toContain('storeSolucionesAmbitos');
++        expect(sql).toContain('storeAmbitos');
++    });
++
++    test('sin parámetros, también pide slug_ambito', async () => {
++        await request(app).get('/v1/store/listsoluciones');
++
++        expect(querySpy.mock.calls[0][0]).toContain('AS slug_ambito');
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/editor-jwt-scope</code> · 3 ficheros</summary>
+
+- 1e8723f docs: especificación del scope del token del editor
+- d76936d fix(api): las rutas del editor rechazan con 401 los tokens sin el scope editor_admin
+- 88e6d03 test: el middleware del editor rechaza con 401 los tokens sin el scope editor_admin
+
+````diff
+diff --git a/app/middlewares/editorJwt.ts b/app/middlewares/editorJwt.ts
+index 2b4f84e..0e0b863 100644
+--- a/app/middlewares/editorJwt.ts
++++ b/app/middlewares/editorJwt.ts
+@@ -3,6 +3,9 @@ import jwt, { JwtPayload } from 'jsonwebtoken';
+ import { Config } from '../types/config';
+ import { getConfig } from '../lib/config';
  
-   return (
-@@ -72,7 +73,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?:
-           >
-             <Image
-               src={consultoria.uriIcon ? `/main/${consultoria.uriIcon}` : "/main/default-icon.png"} 
--              alt={consultoria.description}
-+              alt=""
-               width={280}
-               height={199}
-               className="mx-auto object-contain mb-4 mt-4 h-[200px]"
-@@ -91,14 +92,14 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?:
-                 onClick={() => handleOpenContact(consultoria.id_consultoria)}
-                 className="bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] text-white px-4 py-2 rounded-lg text-center"
-               >
--                Contratar ahora
-+                Solicitar reunión
-               </button>
-             </div>
-           </div>
-         ))}
-       </div>
++// Scope con el que firma el token el login del editor (EditorAuthController.login)
++const EDITOR_JWT_SCOPE = 'editor_admin';
++
+ export interface EditorJwtUser {
+     id: number;
+     email: string;
+@@ -28,6 +31,10 @@ export class EditorJwtMiddleware {
  
--      {openModal && <Formulario onClose={handleCloseContact} />}
-+      {openModal && <Formulario onClose={handleCloseContact} interes={consultoriaElegida ? { tipo: "consultoria", texto: consultoriaElegida.description } : undefined} />}
-     </section>
+         try {
+             const decoded = jwt.verify(token, jwtSecret) as JwtPayload;
++            if (decoded.scope !== EDITOR_JWT_SCOPE) {
++                res.status(401).json({ message: 'token sin permisos de editor' });
++                return;
++            }
+             req.body.editorUser = {
+                 id: Number(decoded.sub),
+                 email: String(decoded.email ?? ''),
+diff --git a/docs/editor/specs/editor_jwt_scope_spec.md b/docs/editor/specs/editor_jwt_scope_spec.md
+new file mode 100644
+index 0000000..64b9254
+--- /dev/null
++++ b/docs/editor/specs/editor_jwt_scope_spec.md
+@@ -0,0 +1,51 @@
++# Especificación Técnica: scope del token del editor
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Autenticación del editor (`EditorJwtMiddleware`, todas las rutas protegidas del editor)  
++**Ruta del documento:** `docs/editor/specs/editor_jwt_scope_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++`EditorJwtMiddleware.verify` comprueba la firma y la caducidad del token, pero no su `scope`. El login del editor (`POST /v1/editor-auth/login`, `EditorAuthController.login`) firma siempre los tokens con `scope: 'editor_admin'` y es el único sitio de la API que emite tokens; cualquier otro token firmado con el mismo secreto entraba en las rutas del editor.
++
++## 2. Reglas
++
++1. El middleware solo deja pasar los tokens con `scope` igual a `editor_admin`.
++2. Un token bien firmado sin `scope` o con otro `scope` → `401` «token sin permisos de editor», sin llegar al controlador.
++3. Sin cabecera `Bearer`, firma inválida o token caducado: sin cambios (`401` «token requerido» / «token invalido o expirado»).
++4. Las sesiones abiertas no se invalidan: el login emite `editor_admin` desde que existe el JWT del editor.
++
++## 3. Capas tocadas
++
++- **Tipos:** sin cambios.
++- **Modelo:** sin cambios.
++- **Facade:** sin cambios.
++- **Controlador:** sin cambios.
++- **Middleware:** `app/middlewares/editorJwt.ts` (comprobación del `scope` tras `jwt.verify`).
++- **Rutas:** sin cambios.
++
++## 4. Tests
++
++`tests/integration/editorJwtScope.test.ts` (con `db.query` simulado, sobre `GET /v1/editor/store/clientes/sectores/:idCliente`):
++- con `scope: 'editor_admin'` responde `200`;
++- sin `scope` responde `401` y no toca la base de datos;
++- con otro `scope` responde `401` y no toca la base de datos;
++- firmado con otro secreto sigue respondiendo `401` «token invalido o expirado».
++
++Los tests que firman tokens del editor a mano deben incluir `scope: 'editor_admin'`, como el login.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 36 tests en verde (32 anteriores + 4 nuevos), sin aserciones relajadas.
++- Swagger: sin cambios en los bloques `@openapi`; sin avisos YAML nuevos (los 8 que ya existían en `packscategoria` y `beneficios/{idBeneficio}/packs` no cambian).
++
++## 6. Orden de despliegue
++
++1. API. El editor no necesita cambios.
+diff --git a/tests/integration/editorJwtScope.test.ts b/tests/integration/editorJwtScope.test.ts
+new file mode 100644
+index 0000000..ce03740
+--- /dev/null
++++ b/tests/integration/editorJwtScope.test.ts
+@@ -0,0 +1,76 @@
++import request from 'supertest';
++import jwt from 'jsonwebtoken';
++import { app } from '../../app/app';
++import { db } from '../../app/lib/db';
++
++const JWT_SECRET = 'secreto-de-pruebas';
++const editor = { sub: 1, email: 'editor@example.com', nombre: 'Editor' };
++
++describe('Editor JWT Middleware: scope del token (GET /v1/editor/store/clientes/sectores/:idCliente)', () => {
++    let querySpy: jest.SpyInstance;
++    const secretoOriginal = process.env.EDITOR_JWT_SECRET;
++
++    beforeAll(() => {
++        process.env.EDITOR_JWT_SECRET = JWT_SECRET;
++    });
++
++    afterAll(() => {
++        if (secretoOriginal === undefined) {
++            delete process.env.EDITOR_JWT_SECRET;
++        } else {
++            process.env.EDITOR_JWT_SECRET = secretoOriginal;
++        }
++    });
++
++    beforeEach(() => {
++        jest.restoreAllMocks();
++        querySpy = jest.spyOn(db, 'query').mockResolvedValue([[{ id_sector: 4 }], []]);
++    });
++
++    test('con el scope del login del editor (editor_admin) deja pasar', async () => {
++        const token = jwt.sign({ ...editor, scope: 'editor_admin' }, JWT_SECRET);
++
++        const response = await request(app)
++            .get('/v1/editor/store/clientes/sectores/5')
++            .set('Authorization', `Bearer ${token}`);
++
++        expect(response.status).toBe(200);
++        expect(querySpy).toHaveBeenCalledTimes(1);
++    });
++
++    test('un token bien firmado sin scope responde 401 y no toca la base de datos', async () => {
++        const token = jwt.sign(editor, JWT_SECRET);
++
++        const response = await request(app)
++            .get('/v1/editor/store/clientes/sectores/5')
++            .set('Authorization', `Bearer ${token}`);
++
++        expect(response.status).toBe(401);
++        expect(response.body).toEqual({ message: 'token sin permisos de editor' });
++        expect(querySpy).not.toHaveBeenCalled();
++    });
++
++    test('un token bien firmado con otro scope responde 401', async () => {
++        const token = jwt.sign({ ...editor, scope: 'store_user' }, JWT_SECRET);
++
++        const response = await request(app)
++            .get('/v1/editor/store/clientes/sectores/5')
++            .set('Authorization', `Bearer ${token}`);
++
++        expect(response.status).toBe(401);
++        expect(response.body).toEqual({ message: 'token sin permisos de editor' });
++        expect(querySpy).not.toHaveBeenCalled();
++    });
++
++    test('un token firmado con otro secreto sigue respondiendo 401 por firma', async () => {
++        const token = jwt.sign({ ...editor, scope: 'editor_admin' }, 'otro-secreto');
++
++        const response = await request(app)
++            .get('/v1/editor/store/clientes/sectores/5')
++            .set('Authorization', `Bearer ${token}`);
++
++        expect(response.status).toBe(401);
++        expect(response.body).toEqual({ message: 'token invalido o expirado' });
++        expect(querySpy).not.toHaveBeenCalled();
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/e5-cors-api-docs</code> · 3 ficheros</summary>
+
+- 3c07b6e docs: spec de CORS y /api-docs según el entorno
+- faaf48c fix(api): separa los orígenes CORS de desarrollo y no monta /api-docs en producción
+- 0d6f7b1 test: CORS y /api-docs según NODE_ENV (producción no admite orígenes de desarrollo ni sirve /api-docs)
+
+````diff
+diff --git a/app/app.ts b/app/app.ts
+index 4491831..22de680 100644
+--- a/app/app.ts
++++ b/app/app.ts
+@@ -17,16 +17,13 @@ const sessionMiddleware = new SessionMiddleware();
+ 
+ const app: express.Application = express();
+ 
+-const allowedOrigins = [
+-    'http://localhost:3000',
+-    'http://localhost:5174',
++const isProduction = process.env.NODE_ENV === 'production';
++
++const productionOrigins = [
+     'https://store.normapro.app',
+-    'http://192.168.2.10:3000',
+     'https://store.normapro.es',
+     'https://www.store.normapro.es',
+-    'http://192.168.2.10:5174',
+     'https://editor.store.normapro.es',
+-    'http://normapro.local:3000', 'http://instituto.local:3000',
+     'https://inicie.normapro.es',
+     'https://www.inicie.normapro.es',
+     'https://institutodeinnovacion.es',
+@@ -35,6 +32,17 @@ const allowedOrigins = [
+     'https://www.normapro.es'
+ ];
+ 
++// Solo se permiten fuera de producción (NODE_ENV !== 'production')
++const developmentOrigins = [
++    'http://localhost:3000',
++    'http://localhost:5174',
++    'http://192.168.2.10:3000',
++    'http://192.168.2.10:5174',
++    'http://normapro.local:3000', 'http://instituto.local:3000'
++];
++
++const allowedOrigins = isProduction ? productionOrigins : [...productionOrigins, ...developmentOrigins];
++
+ const options: cors.CorsOptions = {
+     origin: allowedOrigins,
+ };
+@@ -73,8 +81,11 @@ const swaggerOptions = {
+     apis: ['./app/routes/v1/*.ts', './app/controllers/*.ts'],
+ };
+ 
+-const swaggerSpec = swaggerJsdoc(swaggerOptions);
+-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
++// La documentación de la API no se expone en producción
++if (!isProduction) {
++    const swaggerSpec = swaggerJsdoc(swaggerOptions);
++    app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
++}
+ 
+ if (process.env.NODE_ENV !== 'test') {
+     app.listen(config.api_port, function () {
+diff --git a/docs/seguridad/specs/cors_api_docs_spec.md b/docs/seguridad/specs/cors_api_docs_spec.md
+new file mode 100644
+index 0000000..6d86daa
+--- /dev/null
++++ b/docs/seguridad/specs/cors_api_docs_spec.md
+@@ -0,0 +1,58 @@
++# Especificación Técnica: CORS y `/api-docs` según el entorno
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Seguridad (`app/app.ts`: CORS y Swagger UI)  
++**Ruta del documento:** `docs/seguridad/specs/cors_api_docs_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++En producción la API aceptaba peticiones desde orígenes de desarrollo (`localhost`, `192.168.2.10`, `*.local`) y exponía Swagger UI en `/api-docs`. Ambas cosas deben existir solo en desarrollo: la lista blanca de CORS de producción se limita a dominios https y la documentación interactiva no se publica.
++
++> **AVISO:** quien consulte `/api-docs` en producción dejará de verlo (responderá `404`). La documentación seguirá disponible en desarrollo (`npm run dev`) y en cualquier entorno con `NODE_ENV` distinto de `production`.
++
++## 2. Reglas
++
++1. Los orígenes se separan en dos listas en `app/app.ts`:
++   - `productionOrigins`: los dominios https (`store.normapro.app`, `store.normapro.es`, `www.store.normapro.es`, `editor.store.normapro.es`, `inicie.normapro.es`, `www.inicie.normapro.es`, `institutodeinnovacion.es`, `www.institutodeinnovacion.es`, `normapro.es`, `www.normapro.es`).
++   - `developmentOrigins`: `http://localhost:3000`, `http://localhost:5174`, `http://192.168.2.10:3000`, `http://192.168.2.10:5174`, `http://normapro.local:3000` y `http://instituto.local:3000`.
++2. Con `NODE_ENV=production` solo se permiten los `productionOrigins`. Con cualquier otro valor se permiten ambas listas.
++3. Un origen no permitido no recibe `Access-Control-Allow-Origin`.
++4. `/api-docs` (y la generación del documento con `swagger-jsdoc`) solo se monta si `NODE_ENV !== 'production'`. En producción responde `404`.
++5. Sin cambios en rutas, controladores, bloques `@openapi` ni en `config.json`.
++
++## 3. Capas tocadas
++
++- **Arranque:** `app/app.ts` (listas de orígenes y montaje condicional de Swagger UI).
++- Tipos, modelos, facades, controladores y rutas: sin cambios.
++
++## 4. Tests
++
++`tests/integration/corsApiDocs.test.ts`. `app.ts` lee `NODE_ENV` al cargarse, así que cada test carga una instancia aislada con `jest.isolateModules`. Fuera de `test`, `app.ts` llama a `listen`; se neutraliza con `jest.spyOn(express.application, 'listen')` para no abrir el puerto.
++
++Producción (`NODE_ENV=production`):
++- `Origin: http://localhost:3000` no recibe `Access-Control-Allow-Origin`;
++- tampoco `localhost:5174`, `192.168.2.10:3000`, `normapro.local:3000` ni `instituto.local:3000`;
++- los dominios de producción reciben `Access-Control-Allow-Origin` con su propio origen;
++- `/api-docs` responde `404`.
++
++Fuera de producción (`NODE_ENV=test`), para no perder el comportamiento de desarrollo:
++- `localhost:3000` y un dominio de producción reciben `Access-Control-Allow-Origin`;
++- un origen en ninguna lista no lo recibe;
++- `/api-docs` responde `200`.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 45 tests en verde (32 anteriores + 13 nuevos), sin aserciones relajadas.
++- Swagger: `swagger-jsdoc` parsea `./app/routes/v1/*.ts` y `./app/controllers/*.ts` igual que antes del cambio (122 rutas y los mismos avisos YAML que ya existían en `main`, sin ninguno nuevo).
++
++## 6. Despliegue
++
++1. Confirmar que ningún cliente usa en producción un origen de desarrollo ni `/api-docs`.
++2. Desplegar la API con `NODE_ENV=production`.
+diff --git a/tests/integration/corsApiDocs.test.ts b/tests/integration/corsApiDocs.test.ts
+new file mode 100644
+index 0000000..8c22b6e
+--- /dev/null
++++ b/tests/integration/corsApiDocs.test.ts
+@@ -0,0 +1,108 @@
++import request from 'supertest';
++import type { Application } from 'express';
++
++// app.ts lee NODE_ENV al cargarse (CORS y /api-docs), así que cada test carga una instancia aislada con el entorno que necesita.
++const originalNodeEnv = process.env.NODE_ENV;
++
++const loadApp = (nodeEnv: string): Application => {
++    process.env.NODE_ENV = nodeEnv;
++    let loadedApp: Application | undefined;
++
++    jest.isolateModules(() => {
++        // Fuera de 'test', app.ts hace listen al cargarse; se neutraliza para no abrir el puerto de producción.
++        const express: typeof import('express') = require('express');
++        jest.spyOn(express.application, 'listen').mockReturnThis();
++        loadedApp = require('../../app/app').app;
++    });
++
++    if (!loadedApp) {
++        throw new Error('No se pudo cargar app.ts');
++    }
++    return loadedApp;
++};
++
++describe('CORS y /api-docs según el entorno', () => {
++    afterEach(() => {
++        jest.restoreAllMocks();
++        process.env.NODE_ENV = originalNodeEnv;
++    });
++
++    describe('Producción (NODE_ENV=production)', () => {
++        test('no devuelve Access-Control-Allow-Origin para http://localhost:3000', async () => {
++            const app = loadApp('production');
++
++            const response = await request(app).get('/').set('Origin', 'http://localhost:3000');
++
++            expect(response.status).toBe(200);
++            expect(response.headers['access-control-allow-origin']).toBeUndefined();
++        });
++
++        test.each([
++            'http://localhost:5174',
++            'http://192.168.2.10:3000',
++            'http://normapro.local:3000',
++            'http://instituto.local:3000',
++        ])('no devuelve Access-Control-Allow-Origin para el origen de desarrollo %s', async (origin) => {
++            const app = loadApp('production');
++
++            const response = await request(app).get('/').set('Origin', origin);
++
++            expect(response.headers['access-control-allow-origin']).toBeUndefined();
++        });
++
++        test.each([
++            'https://store.normapro.es',
++            'https://editor.store.normapro.es',
++            'https://normapro.es',
++        ])('devuelve Access-Control-Allow-Origin para el dominio de producción %s', async (origin) => {
++            const app = loadApp('production');
++
++            const response = await request(app).get('/').set('Origin', origin);
++
++            expect(response.status).toBe(200);
++            expect(response.headers['access-control-allow-origin']).toBe(origin);
++        });
++
++        test('/api-docs responde 404', async () => {
++            const app = loadApp('production');
++
++            const response = await request(app).get('/api-docs/');
++
++            expect(response.status).toBe(404);
++        });
++    });
++
++    describe('Fuera de producción (NODE_ENV=test)', () => {
++        test('devuelve Access-Control-Allow-Origin para http://localhost:3000', async () => {
++            const app = loadApp('test');
++
++            const response = await request(app).get('/').set('Origin', 'http://localhost:3000');
++
++            expect(response.headers['access-control-allow-origin']).toBe('http://localhost:3000');
++        });
++
++        test('sigue devolviendo Access-Control-Allow-Origin para un dominio de producción', async () => {
++            const app = loadApp('test');
++
++            const response = await request(app).get('/').set('Origin', 'https://store.normapro.es');
++
++            expect(response.headers['access-control-allow-origin']).toBe('https://store.normapro.es');
++        });
++
++        test('no permite un origen que no está en ninguna lista', async () => {
++            const app = loadApp('test');
++
++            const response = await request(app).get('/').set('Origin', 'https://evil.example.com');
++
++            expect(response.headers['access-control-allow-origin']).toBeUndefined();
++        });
++
++        test('/api-docs responde 200', async () => {
++            const app = loadApp('test');
++
++            const response = await request(app).get('/api-docs/');
++
++            expect(response.status).toBe(200);
++        });
++    });
++});
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/swagger-yaml</code> · 2 ficheros</summary>
+
+- 3db2974 docs(swagger): corregir YAML inválido en los bloques @openapi de packs
+
+````diff
+diff --git a/app/controllers/editorStoreController.ts b/app/controllers/editorStoreController.ts
+index 35d98a8..29de89b 100644
+--- a/app/controllers/editorStoreController.ts
++++ b/app/controllers/editorStoreController.ts
+@@ -3456,12 +3456,12 @@ export class EditorStoreController {
+      *              type: number
+      *            description: ID único del beneficio.
+      *      responses:
+-     * 200:
+-     * description: Listado de IDs de packs recuperado con éxito.
+-     * 400:
+-     * description: ID de beneficio inválido.
+-     * 500:
+-     * description: Error interno del servidor.
++     *          200:
++     *              description: Listado de IDs de packs recuperado con éxito.
++     *          400:
++     *              description: ID de beneficio inválido.
++     *          500:
++     *              description: Error interno del servidor.
+      */
+     public getPacksByBeneficio = async (req: Request, res: Response) => {
+         const idBeneficio = Number(req.params.idBeneficio);
+diff --git a/app/controllers/storeController.ts b/app/controllers/storeController.ts
+index 5458da0..3bb799e 100644
+--- a/app/controllers/storeController.ts
++++ b/app/controllers/storeController.ts
+@@ -692,10 +692,10 @@ export class StoreController {
+      *      description: Devuelve el listado de packs comerciales filtrados por la categoría especificada.
+      *      parameters:
+      *          - name: categoria
+-     *          in: query
+-     *          required: false
+-     *          description: Categoría para filtrar los packs (por defecto 'all')
+-     *          schema:
++     *            in: query
++     *            required: false
++     *            description: Categoría para filtrar los packs (por defecto 'all')
++     *            schema:
+      *              type: string
+      *      responses:
+      *          200:
+````
+
+</details>
+
+<details><summary><b>editor.store.normapro.app</b> · <code>erratas</code> · 31 ficheros</summary>
+
+- b217a03 fix(textos): el título de cada módulo es el mismo que en el menú lateral
+- 890749e fix(textos): tildes que faltaban, «FAQ» en mayúsculas y la etiqueta Video URL en inglés como el resto del esquema
+- 9b0849c fix(textos): tildes y eñes en los textos del editor
+
+````diff
+diff --git a/src/components/campos/AutoresInformeEditor.tsx b/src/components/campos/AutoresInformeEditor.tsx
+index b54c78b..7c6de58 100644
+--- a/src/components/campos/AutoresInformeEditor.tsx
++++ b/src/components/campos/AutoresInformeEditor.tsx
+@@ -99,7 +99,7 @@ export function AutoresInformeEditor({ value, onChange }: AutoresInformeEditorPr
+         className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover"
+         onClick={addItem}
+       >
+-        Anadir autor
++        Añadir autor
+       </button>
      </div>
    );
-diff --git a/src/components/MainEventosSection.tsx b/src/components/MainEventosSection.tsx
-index 6d10f09..c62673d 100644
---- a/src/components/MainEventosSection.tsx
-+++ b/src/components/MainEventosSection.tsx
-@@ -33,8 +33,9 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean })
-         const date = new Date(dateString);
-         const day = date.getDate().toString().padStart(2, '0');
-         const month = date.toLocaleString('es-ES', { month: 'short' }).toUpperCase().replace('.', '');
-+        const year = date.getFullYear();
-         const time = date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
--        return { day, month, time };
-+        return { day, month, year, time };
-     };
- 
-     if (isLoading) return null;
-@@ -60,8 +61,8 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean })
-                 </p>
-             ) : (
-                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
--                    {eventos.map((evento) => {
--                        const { day, month, time } = formatEventDate(evento.fecha);
-+                    {eventos.slice(0, 2).map((evento) => {
-+                        const { day, month, year, time } = formatEventDate(evento.fecha);
- 
-                         return (
-                             <div key={evento.id_evento} className="flex flex-col md:flex-row gap-6 items-start">
-@@ -69,7 +70,7 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean })
-                                 {/* Tarjeta de Fecha */}
-                                 <div className={theme.card + " text-white w-full md:w-64 aspect-square rounded-2xl flex flex-col items-center justify-center shadow-lg shrink-0"}>
-                                     <span className="text-7xl font-black leading-none">{day}</span>
--                                    <span className="text-3xl font-bold text-gray-400 mt-1 uppercase">{month}</span>
-+                                    <span className="text-3xl font-bold text-gray-400 mt-1 uppercase">{month} {year}</span>
-                                     <div className="w-20 h-[2px] bg-gray-500 my-4 opacity-50"></div>
-                                     <span className="text-3xl font-bold text-gray-400">{time}</span>
-                                 </div>
-@@ -97,7 +98,7 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean })
-         </section>
- 
-         {eventoSeleccionado && (
--            <Formulario onClose={() => setEventoSeleccionado(null)} interes={{ tipo: "evento", texto: eventoSeleccionado.title }} />
-+            <Formulario onClose={() => setEventoSeleccionado(null)} interes={{ tipo: "evento", texto: `${eventoSeleccionado.title} (${eventoSeleccionado.fecha.slice(0, 10)})` }} />
-         )}
-     </div>
-     );
-diff --git a/src/components/MainFormacionSection.tsx b/src/components/MainFormacionSection.tsx
-index 683e133..d06bee5 100644
---- a/src/components/MainFormacionSection.tsx
-+++ b/src/components/MainFormacionSection.tsx
-@@ -30,9 +30,10 @@ const MainFormacionSection = ({ isInstituto = false}: { isInstituto?: boolean })
-     <div className={theme.general}>
-       <section className="max-w-7xl mx-auto px-6 py-12">
-         <div className={theme.card + " rounded-xl w-full md:h-[460px] mt-10 mb-10 relative overflow-hidden"}>
--          <h2 className="text-center text-[32px] font-black text-[#010D3D] mb-4 mt-6">Formación</h2>
-+          {!isInstituto && <p className="text-center text-sm font-bold text-[#010D3D] mt-6">Formación</p>}
-+          <h2 className={"text-center text-[32px] font-black text-[#010D3D] mb-4 " + (isInstituto ? "mt-6" : "")}>{isInstituto ? "Formación" : "Academia NormaPro"}</h2>
-           <p className="text-center text-[#010D3D] max-w-3xl mx-auto mb-6">
--            Navegamos contigo hacia una evolución tecnológica accesible, segura y sin barreras.
-+            {isInstituto ? "Navegamos contigo hacia una evolución tecnológica accesible, segura y sin barreras." : "Formación para comprender la normativa y aplicarla en tu empresa."}
-           </p>
- 
-           <div className="flex justify-center mb-10">
-@@ -40,7 +41,7 @@ const MainFormacionSection = ({ isInstituto = false}: { isInstituto?: boolean })
-               href="/formacion"
-               className="mt-4 bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] shadow-md text-white px-4 py-2 rounded-lg font-bold hover:opacity-90 transition"
-             >
--              Explora nuestros cursos <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-+              {isInstituto ? <>Explora nuestros cursos <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></> : "Ver todos los cursos"}
-             </Link>
-           </div>
- 
-@@ -55,7 +56,10 @@ const MainFormacionSection = ({ isInstituto = false}: { isInstituto?: boolean })
-         {/* Los usuarios de NormaPro ya tienen la formación normativa incluida: mismo destino que «Entrar» */}
-         {!isInstituto && (
-           <div className="flex flex-col md:flex-row items-center justify-between gap-4 rounded-xl bg-[#f9d7e3] px-6 py-5 text-[#010D3D]">
--            <p className="font-bold text-center md:text-left">Formación normativa incluida para usuarios de NormaPro</p>
-+            <div className="text-center md:text-left">
-+              <p className="font-bold">Formación normativa incluida para usuarios de NormaPro</p>
-+              <p className="text-sm">Accede a los cursos disponibles a través de FormaPro.</p>
-+            </div>
-             <a
-               href="https://danubio.normapro.es"
-               className="rounded-lg bg-[#010D3D] px-5 py-2 font-bold text-white hover:bg-[#04176f] transition whitespace-nowrap"
-diff --git a/src/components/MainHeroCarousel.tsx b/src/components/MainHeroCarousel.tsx
-index 5b9fd47..40d9ca5 100644
---- a/src/components/MainHeroCarousel.tsx
-+++ b/src/components/MainHeroCarousel.tsx
-@@ -21,7 +21,7 @@ const MainHeroCarousel = () => {
- 	const [openModal, setOpenModal] = useState(false);
- 
- 	return (
--		<section className="relative w-full md:h-[780px] flex flex-col items-center text-center text-[#010D3D] overflow-hidden bg-[#FFFFFF] pt-12 pb-8 md:pt-8 md:pb-0">
-+		<section className="relative w-full md:h-[800px] lg:h-[880px] flex flex-col items-center text-center text-[#010D3D] overflow-hidden bg-[#FFFFFF] pt-12 pb-8 md:pt-8 md:pb-0">
- 
- 			{/* Fondo decorativo izquierdo — Desktop */}
- 			<div
-@@ -46,18 +46,25 @@ const MainHeroCarousel = () => {
- 			/>
- 
- 			{/* Texto y CTA */}
--			<div className="relative z-30 px-4 max-w-4xl">
--				<h1 className="text-3xl md:text-5xl font-black">Digitalización sin límites</h1>
--				<p className="text-base md:text-lg mt-2">
--					Navegamos contigo hacia una evolución tecnológica accesible, segura y sin barreras.
-+			<div className="relative z-30 px-4 max-w-6xl">
-+				<h1 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight">Controla el cumplimiento normativo. <br className="hidden md:inline" />Automatiza tus procesos. <br className="hidden md:inline" />Mejora los resultados de tu empresa.</h1>
-+				<p className="text-base md:text-lg mt-2 max-w-3xl mx-auto">
-+					NormaPro combina tecnología propia y consultoría especializada para ayudarte a reducir riesgos, simplificar la gestión y mejorar la eficiencia de tu organización.
- 				</p>
--				<p className="mt-6 font-bold text-sm md:text-base">Descubre cómo podemos ayudar a tu empresa</p>
-+				<div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
- 				<button
- 					onClick={() => setOpenModal(true)}
--					className="mt-4 bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] shadow-md text-white text-base md:text-lg px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition"
-+					className="bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] shadow-md text-white text-base md:text-lg px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition"
- 				>
--					Solicita un diagnóstico gratuito
-+					Solicita asesoramiento personalizado
- 				</button>
-+				<a
-+					href="#soluciones"
-+					className="border-2 border-[#010D3D] text-[#010D3D] text-base md:text-lg px-6 py-3 rounded-lg font-semibold hover:bg-[#010D3D] hover:text-white transition"
-+				>
-+					Descubre nuestras soluciones
-+				</a>
-+				</div>
- 			</div>
- 
- 			{/* Composición de imágenes — Desktop */}
-diff --git a/src/components/MainPacksSection.tsx b/src/components/MainPacksSection.tsx
-index 696bb79..30de368 100644
---- a/src/components/MainPacksSection.tsx
-+++ b/src/components/MainPacksSection.tsx
-@@ -31,10 +31,10 @@ const MainPacksSection = () => {
-             : packs.filter((p) => p.categoria === selectedCategoria);
- 
-     return (
--        <section className="max-w-7xl mx-auto px-6 py-12">
--            <h2 className="text-center text-[32px] font-black text-[#010D3D] mb-4">Packs</h2>
-+        <section id="soluciones" className="max-w-7xl mx-auto px-6 py-12 scroll-mt-20">
-+            <h2 className="text-center text-[32px] font-black text-[#010D3D] mb-4">Soluciones NormaPro para tu empresa</h2>
-             <p className="text-center text-[#010D3D] max-w-3xl mx-auto mb-6">
--                Todo lo que necesitas para tener tu empresa o el área de la que eres responsable bajo control, agilizar procesos internos del negocio y cumplir con la normativa.
-+                Descubre nuestras soluciones para controlar el cumplimiento normativo, automatizar procesos y mejorar la eficiencia de tu organización.
-             </p>
- 
-             <div className="flex justify-center mb-10">
-@@ -73,7 +73,7 @@ const MainPacksSection = () => {
-                     <Link
-                         key={pack.id_pack}
-                         href={`/soluciones/${pack.slug_ambito}/packs/${pack.slug}`}
--                        className="group bg-[#EAF8FE] p-6 rounded-xl text-[#010D3D] shadow-sm flex items-center justify-between gap-4 transition"
-+                        className="group bg-[#EAF8FE] p-6 rounded-xl text-[#010D3D] shadow-sm flex items-center justify-between gap-4 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aae0]"
-                     >
-                         {/* Texto izquierda */}
-                         <div className="flex flex-col gap-3">
-@@ -87,7 +87,7 @@ const MainPacksSection = () => {
-                         <div className="shrink-0">
-                             <Image
-                                 src={pack.uriIcon ? `/main/${pack.uriIcon}` : "/main/default-icon.png"}
--                                alt={pack.description}
-+                                alt=""
-                                 width={120}
-                                 height={100}
-                                 className="object-contain"
-@@ -96,6 +96,12 @@ const MainPacksSection = () => {
-                     </Link>
-                 ))}
-             </div>
-+
-+            <div className="flex justify-center mt-8">
-+                <Link href="/soluciones/all" className="text-l font-bold text-[#010d3d] underline underline-offset-4">
-+                    Ver todas las soluciones
-+                </Link>
-+            </div>
-         </section>
-     );
- };
-diff --git a/src/components/SolutionsHero.tsx b/src/components/SolutionsHero.tsx
-index 2811a2c..963eb53 100644
---- a/src/components/SolutionsHero.tsx
-+++ b/src/components/SolutionsHero.tsx
-@@ -6,6 +6,7 @@ import Image from "next/image";
- import API_ENDPOINTS from "@/config/api";
- import { Cliente } from "@/types/cliente";
- import Formulario from "@/components/Formulario";
-+import { clienteTieneWeb } from "@/libs/clienteUrl";
- 
- 
- const SolutionsHero = () => {
-@@ -55,8 +56,8 @@ const SolutionsHero = () => {
-             <p className="text-center text-red-500">{error}</p>
-             ) : clientes.length > 0 ? (
-             <div className="grid grid-cols-5 justify-center gap-4">
--                {clientes.map((cliente) => (
--                <Link key={cliente.id_cliente} href={cliente.url} target="_blank" rel="noopener noreferrer">
-+                {clientes.map((cliente) => {
-+                const logo = (
-                     <Image
-                     src={"/logos/"+cliente.logo}
-                     alt={cliente.description}
-@@ -64,8 +65,17 @@ const SolutionsHero = () => {
-                     height={40}
-                     className="object-contain h-10"
-                     />
-+                );
-+                return clienteTieneWeb(cliente.url) ? (
-+                <Link key={cliente.id_cliente} href={cliente.url} target="_blank" rel="noopener noreferrer">
-+                    {logo}
-                 </Link>
--                ))}
-+                ) : (
-+                <div key={cliente.id_cliente}>
-+                    {logo}
-+                </div>
-+                );
-+                })}
-             </div>
-             ) : (
-             <p className="text-center text-gray-500">No hay clientes disponibles.</p>
-diff --git a/src/components/SolutionsHeroSector.tsx b/src/components/SolutionsHeroSector.tsx
-index 6eb028b..ef543cc 100644
---- a/src/components/SolutionsHeroSector.tsx
-+++ b/src/components/SolutionsHeroSector.tsx
-@@ -7,6 +7,7 @@ import API_ENDPOINTS from "@/config/api";
- import { Cliente } from "@/types/cliente";
- import { Sector } from "@/types/sector";
- import Formulario from "@/components/Formulario";
-+import { clienteTieneWeb } from "@/libs/clienteUrl";
- 
- interface SolutionsHeroSectorProps {
-   sectorSlug: string;
-@@ -90,8 +91,8 @@ const SolutionsHeroSector = ({ sectorSlug }: SolutionsHeroSectorProps) => {
-           
-           <div className="grid grid-cols-3 md:grid-cols-7 gap-2">
-           <h3 className="text-[#7F859D] font-bold mb-4 justify-left col-span-3 md:col-span-2">Ya confían en nosotros</h3>
--            {clientes.map((cliente) => (
--              <Link key={cliente.id_cliente} href={cliente.url} target="_blank" rel="noopener noreferrer">
-+            {clientes.map((cliente) => {
-+              const logo = (
-                 <Image
-                   src={`/logos/${cliente.logo}`}
-                   alt={cliente.description}
-@@ -99,9 +100,17 @@ const SolutionsHeroSector = ({ sectorSlug }: SolutionsHeroSectorProps) => {
-                   height={40}
-                   className="object-contain h-10"
-                 />
--              </Link>
--
--            ))}
-+              );
-+              return clienteTieneWeb(cliente.url) ? (
-+                <Link key={cliente.id_cliente} href={cliente.url} target="_blank" rel="noopener noreferrer">
-+                  {logo}
-+                </Link>
-+              ) : (
-+                <div key={cliente.id_cliente}>
-+                  {logo}
-+                </div>
-+              );
-+            })}
-           </div>
-           </>
-         ) : (
-diff --git a/src/components/formacionCard.tsx b/src/components/formacionCard.tsx
-index 6e49ee9..dba7742 100644
---- a/src/components/formacionCard.tsx
-+++ b/src/components/formacionCard.tsx
-@@ -15,7 +15,7 @@ const FormacionCard = ({ formacion }: Props) => {
-       {/* Imagen de fondo */}
-       <Image
-         src={formacion.public_url || "/main/default-icon.png"}
--        alt={formacion.description}
-+        alt={formacion.title}
-         fill
-         className="object-cover"
-       />
-diff --git a/src/components/home/HomeNormapro.tsx b/src/components/home/HomeNormapro.tsx
-index 4208987..eaedf6c 100644
---- a/src/components/home/HomeNormapro.tsx
-+++ b/src/components/home/HomeNormapro.tsx
-@@ -63,11 +63,11 @@ export default function HomeNormapro() {
-       </FadeInOnScroll>
- 
-       <FadeInOnScroll>
--        <MainAplicacionesSection />
-+        <MainConsultoriaSection />
-       </FadeInOnScroll>
- 
-       <FadeInOnScroll>
--        <MainConsultoriaSection />
-+        <MainAplicacionesSection />
-       </FadeInOnScroll>
- 
-       <FadeInOnScroll>
-@@ -93,7 +93,7 @@ export default function HomeNormapro() {
-                 href="/actualidad"
-                 className="text-l font-bold text-[#010d3d] underline underline-offset-4"
-               >
--                Ver todas las noticias
-+                Ver toda la actualidad
-               </Link>
-             </div>
-             <div className="mt-8">
-diff --git a/src/components/informes/InformesGridSection.tsx b/src/components/informes/InformesGridSection.tsx
-index 0b11604..3774024 100644
---- a/src/components/informes/InformesGridSection.tsx
-+++ b/src/components/informes/InformesGridSection.tsx
-@@ -81,7 +81,7 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
-                   {imagePath ? (
-                     <Image
-                       src={imagePath}
--                      alt={imagePath}
-+                      alt={titulo}
-                       fill
-                       className="object-cover"
-                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-@@ -99,25 +99,29 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
- 
-                 {informePath ? (
-                   isInstituto ? (
-+                    <h3 className="mt-3 min-h-[7.25rem]">
-                     <Link
-                       href={`https://www.normapro.es/informes/${informePath}?ref=instituto`}
-                       target="_blank" rel="noopener noreferrer"
--                      className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem] hover:underline underline-offset-4"
-+                      className="text-base font-bold text-[#010d3d] leading-tight hover:underline underline-offset-4"
-                     >
-                       {titulo}
-                     </Link>
-+                    </h3>
-                   ) : (
-+                    <h3 className="mt-3 min-h-[7.25rem]">
-                     <Link
-                       href={`/informes/${informePath}`}
--                      className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem] hover:underline underline-offset-4"
-+                      className="text-base font-bold text-[#010d3d] leading-tight hover:underline underline-offset-4"
-                     >
-                       {titulo}
-                     </Link>
-+                    </h3>
-                   )
-                 ) : (
--                  <h2 className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem]">
-+                  <h3 className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem]">
-                     {titulo}
--                  </h2>
-+                  </h3>
-                 )}
- 
-                 {informePath && !showOnlyLastThree ? (
-diff --git a/src/components/landings/ClientsMuralSection.tsx b/src/components/landings/ClientsMuralSection.tsx
-index ea16b0d..9be04a2 100644
---- a/src/components/landings/ClientsMuralSection.tsx
-+++ b/src/components/landings/ClientsMuralSection.tsx
-@@ -2,6 +2,7 @@
- 
- import React, { useEffect, useState } from "react";
- import ImageLogoCliente from "@/components/shared/ImageLogoCliente";
-+import { clienteTieneWeb } from "@/libs/clienteUrl";
- import { LogoType } from "@/libs/logovars";
- import { Cliente } from "@/types/cliente";
- import API_ENDPOINTS from "@/config/api";
-@@ -35,7 +36,15 @@ const ClientsMuralSection: React.FC<ClientsMuralProps> = ({ scope, claim }) => {
- 
-       <div className="relative w-full overflow-hidden">
-         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center p-10">
--          {clientes.map((cliente, idx) => (
-+          {clientes.map((cliente, idx) => {
-+            const logo = (
-+              <ImageLogoCliente
-+                logoName={cliente.logo}
-+                logoType={cliente.logoType}
-+                clienteName={cliente.description}
-+              />
-+            );
-+            return clienteTieneWeb(cliente.url) ? (
-             <a
-               key={`${cliente.id_cliente}-${idx}`}
-               href={cliente.url}
-@@ -43,13 +52,17 @@ const ClientsMuralSection: React.FC<ClientsMuralProps> = ({ scope, claim }) => {
-               rel="noopener noreferrer"
-               className="flex justify-center items-center px-[40px]"
-             >
--              <ImageLogoCliente
--                logoName={cliente.logo}
--                logoType={cliente.logoType}
--                clienteName={cliente.description}
--              />
-+              {logo}
-             </a>
--          ))}
-+            ) : (
-+            <div
-+              key={`${cliente.id_cliente}-${idx}`}
-+              className="flex justify-center items-center px-[40px]"
-+            >
-+              {logo}
-+            </div>
-+            );
-+          })}
-         </div>
-       </div>
-     </section>
-diff --git a/src/components/landings/DescargaInformeModal.tsx b/src/components/landings/DescargaInformeModal.tsx
-index 8ad4437..ec96725 100644
---- a/src/components/landings/DescargaInformeModal.tsx
-+++ b/src/components/landings/DescargaInformeModal.tsx
-@@ -66,6 +66,13 @@ const DescargaInformeModal = ({
-         setSubmitMessage(null);
-     }, [isOpen, initialEmail]);
- 
-+    // Al cerrar, el foco vuelve al botón que abrió la ventana
-+    useEffect(() => {
-+        if (!isOpen) return;
-+        const anterior = document.activeElement as HTMLElement | null;
-+        return () => anterior?.focus();
-+    }, [isOpen]);
-+
-     // La ventana se cierra con Escape
-     useEffect(() => {
-         if (!isOpen) return;
-@@ -79,7 +86,7 @@ const DescargaInformeModal = ({
-     const validate = (data: FormValues): FormErrors => {
-         const nextErrors: FormErrors = {};
- 
--        if (!data.nombre.trim()) nextErrors.nombre = 'Este campo es obligatorio';
-+        if (!data.nombre.trim()) nextErrors.nombre = 'Introduce tu nombre.';
-         if (!data.apellidos.trim()) nextErrors.apellidos = 'Este campo es obligatorio';
-         if (!data.empresa.trim()) nextErrors.empresa = 'Este campo es obligatorio';
-         if (!data.cargo.trim()) nextErrors.cargo = 'Este campo es obligatorio';
-@@ -87,7 +94,7 @@ const DescargaInformeModal = ({
-         if (!data.empleados.trim()) nextErrors.empleados = 'Este campo es obligatorio';
-         if (!data.telefono.trim()) nextErrors.telefono = 'Este campo es obligatorio';
-         if (!data.email.trim()) nextErrors.email = 'Este campo es obligatorio';
--        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) nextErrors.email = 'Escribe un email válido';
-+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) nextErrors.email = 'Introduce una dirección de correo electrónico válida.';
-         if (!data.politica) nextErrors.politica = 'Debes aceptar la política de privacidad';
- 
-         return nextErrors;
-@@ -144,18 +151,15 @@ const DescargaInformeModal = ({
-                     acepta_marketing: values.marketing,
-                     acepta_contacto: values.demo,
-                     acepta_politica: values.politica,
-+                    interes: tituloInforme,
-+                    interes_tipo: 'informe',
-                     origen_ruta,
-                     website,
-                 }),
-             });
- 
-             if (!response.ok) {
--                const errorBody = await response.json().catch(() => null);
--                const apiMessage =
--                    typeof errorBody?.error === 'string'
--                        ? errorBody.error
--                        : 'No se pudo enviar el formulario';
--                throw new Error(apiMessage);
-+                throw new Error('No hemos podido tramitar tu solicitud. Se ha producido un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.');
-             }
- 
-             onClose();
-@@ -164,7 +168,7 @@ const DescargaInformeModal = ({
-             const message =
-                 error instanceof Error
-                     ? error.message
--                    : 'No se pudo enviar. Intentalo de nuevo en unos minutos.';
-+                    : 'No hemos podido tramitar tu solicitud. Se ha producido un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.';
-             setSubmitMessage(message);
-         } finally {
-             setIsSubmitting(false);
-@@ -232,6 +236,7 @@ const DescargaInformeModal = ({
-                                     Nombre
-                                     <input
-                                         name="nombre"
-+                                        aria-invalid={!!errors.nombre}
-                                         value={values.nombre}
-                                         onChange={handleFieldChange}
-                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-@@ -244,6 +249,7 @@ const DescargaInformeModal = ({
-                                     Apellidos
-                                     <input
-                                         name="apellidos"
-+                                        aria-invalid={!!errors.apellidos}
-                                         value={values.apellidos}
-                                         onChange={handleFieldChange}
-                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-@@ -256,6 +262,7 @@ const DescargaInformeModal = ({
-                                     Empresa
-                                     <input
-                                         name="empresa"
-+                                        aria-invalid={!!errors.empresa}
-                                         value={values.empresa}
-                                         onChange={handleFieldChange}
-                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-@@ -268,6 +275,7 @@ const DescargaInformeModal = ({
-                                     Cargo en la empresa
-                                     <input
-                                         name="cargo"
-+                                        aria-invalid={!!errors.cargo}
-                                         value={values.cargo}
-                                         onChange={handleFieldChange}
-                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-@@ -280,6 +288,7 @@ const DescargaInformeModal = ({
-                                     País
-                                     <input
-                                         name="pais"
-+                                        aria-invalid={!!errors.pais}
-                                         value={values.pais}
-                                         onChange={handleFieldChange}
-                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-@@ -309,6 +318,7 @@ const DescargaInformeModal = ({
-                                     Teléfono
-                                     <input
-                                         name="telefono"
-+                                        aria-invalid={!!errors.telefono}
-                                         value={values.telefono}
-                                         onChange={handleFieldChange}
-                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-@@ -321,6 +331,8 @@ const DescargaInformeModal = ({
-                                     Email
-                                     <input
-                                         name="email"
-+                                        aria-invalid={!!errors.email}
-+                                        type="email"
-                                         value={values.email}
-                                         onChange={handleFieldChange}
-                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-@@ -331,7 +343,7 @@ const DescargaInformeModal = ({
-                             </div>
- 
-                             {submitMessage && (
--                                <p className="text-left text-sm text-[#b42318]">{submitMessage}</p>
-+                                <p role="alert" className="text-left text-sm text-[#b42318]">{submitMessage}</p>
-                             )}
- 
-                             <label className="flex items-start gap-2 text-left text-sm sm:text-base text-[#1b2a53]">
-diff --git a/src/components/menu/AplicationsDropDown.tsx b/src/components/menu/AplicationsDropDown.tsx
-index 80ef7a1..0a7a4a0 100644
---- a/src/components/menu/AplicationsDropDown.tsx
-+++ b/src/components/menu/AplicationsDropDown.tsx
-@@ -33,7 +33,7 @@ const AplicacionesDropdown = () => {
- 
-       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-         <h3 className="mb-4 pb-2 border-b border-[#CCCED7] text-[14px] text-[#010D3D] opacity-50 font-mulish leading-[20px]">
--          Tecnología
-+          Aplicaciones NormaPro
-           </h3>
-         
- 
-diff --git a/src/components/menu/ModalDescubrir.tsx b/src/components/menu/ModalDescubrir.tsx
-index cd28cc0..5ffebd4 100644
---- a/src/components/menu/ModalDescubrir.tsx
-+++ b/src/components/menu/ModalDescubrir.tsx
-@@ -67,7 +67,7 @@ const ModalDescubrir = ({ isOpen, onClose }: ModalDescubrirProps) => {
-             {step === 1 && (
-                 <div className="relative bg-[#020a31] w-full max-w-md rounded-[24px] p-6 md:p-10 shadow-2xl text-center border border-white/5 animate-in fade-in zoom-in duration-200">
-                     <h2 className="text-white text-lg md:text-xl font-bold leading-tight mb-8 px-2">
--                        Encuentra los productos específicos para tu empresa en 60 segundos
-+                        Encuentra soluciones para tu empresa en 60 segundos
-                     </h2>
-                     <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-                         <button
-@@ -148,14 +148,14 @@ const ModalDescubrir = ({ isOpen, onClose }: ModalDescubrirProps) => {
-                                 onClick={onClose} // Cerramos el modal al navegar
-                                 className="inline-block bg-[#010d3d] text-white font-bold py-3.5 px-10 rounded-xl hover:bg-[#011640] transition-colors mt-4 text-center"
-                             >
--                                Ver productos
-+                                Ver soluciones
-                             </Link>
-                         ) : (
-                             <button
-                                 disabled
-                                 className="bg-slate-300 text-white font-bold py-3.5 px-10 rounded-xl mt-4 cursor-not-allowed"
-                             >
--                                Ver productos
-+                                Ver soluciones
-                             </button>
-                         )}
-                     </div>
-diff --git a/src/components/menu/Navbar.tsx b/src/components/menu/Navbar.tsx
-index 9025e6f..977834d 100644
---- a/src/components/menu/Navbar.tsx
-+++ b/src/components/menu/Navbar.tsx
-@@ -32,6 +32,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-     setIsSolutionsOpen(false);
-     setIsAplicacionesOpen(false);
-     setIsConsultoriaOpen(false);
-+    setIsSearchOpen(false);
+diff --git a/src/components/campos/ComponentesJsonEditor.tsx b/src/components/campos/ComponentesJsonEditor.tsx
+index ee0040c..85e50b8 100644
+--- a/src/components/campos/ComponentesJsonEditor.tsx
++++ b/src/components/campos/ComponentesJsonEditor.tsx
+@@ -311,7 +311,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+       );
+       setFormError(null);
+     } catch {
+-      setFormError("JSON invalido. Revisa llaves, comas y comillas.");
++      setFormError("JSON inválido. Revisa llaves, comas y comillas.");
+     }
    };
-   const [isModalOpen, setIsModalOpen] = useState(false);
-   const [isSearchOpen, setIsSearchOpen] = useState(false);
-@@ -53,8 +54,15 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-   // Al cambiar de página se cierran los desplegables y el buscador
-   useEffect(() => {
-     setAllDropdownsToFalse();
--    setIsSearchOpen(false);
-+    setIsMobileMenuOpen(false);
-   }, [pathname]);
-+
-+  // Escape cierra los desplegables y el buscador
-+  useEffect(() => {
-+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") setAllDropdownsToFalse(); };
-+    window.addEventListener("keydown", onKeyDown);
-+    return () => window.removeEventListener("keydown", onKeyDown);
-+  }, []);
-   const tabOrder = ["Resultados", "Aplicaciones", "Soluciones"];
  
-   const fetchResults = useCallback(async (query: string) => {
-@@ -136,7 +144,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-       <div className="hidden md:block bg-gradient-to-r from-[#b2e8f7] via-[#ede3f5] to-[#d0f3f0] relative">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <div className="text-center py-2 text-sm text-gray-700">
--            Encuentra productos específicos para tu empresa en 60 segundos.{" "}
-+            Encuentra soluciones para tu empresa en 60 segundos.{" "}
-             <button type="button" onClick={() => setIsModalOpen(true)} className="hover:underline"><b>Descubrir →</b></button>
-           </div>
-         </div>
-@@ -175,7 +183,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-                 </button>
-               </div>
-               <Link href="/formacion" className="text-[14px] text-[#010d3d]">Formación</Link>
--              <Link href="/historias" className="text-[14px] text-[#010d3d]">Historias con clientes</Link>
-+              <Link href="/historias" className="text-[14px] text-[#010d3d]">Historias de clientes</Link>
-             </div>
+@@ -326,7 +326,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
  
-             <div className="hidden md:flex items-center space-x-4">
-@@ -184,7 +192,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-                   <FontAwesomeIcon icon={faMessageSmile} />
-                 </button>
-               )}
--              <button onClick={() => setIsSearchOpen(!isSearchOpen)} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`}>
-+              <button onClick={() => { const abrir = !isSearchOpen; setAllDropdownsToFalse(); setIsSearchOpen(abrir); }} aria-label="Abrir buscador" aria-expanded={isSearchOpen} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`}>
-                 <FontAwesomeIcon icon={faMagnifyingGlass} />
-               </button>
-               <NormaProAccessButton />
-@@ -194,7 +202,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-               <button onClick={() => { setIsSearchOpen((prev) => !prev); setIsMobileMenuOpen(false); }} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`} aria-label="Abrir buscador">
-                 <FontAwesomeIcon icon={faMagnifyingGlass} className="text-[#010d3d]" />
-               </button>
--              <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menu movil">
-+              <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menú" aria-expanded={isMobileMenuOpen}>
-                 <FontAwesomeIcon icon={isMobileMenuOpen ? faXmark : faBars} className="text-[#010d3d]" />
-               </button>
-             </div>
-@@ -214,7 +222,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-               <div className="px-4 py-4 flex flex-col gap-1 text-[#010d3d]">
- 
-                 {/* Soluciones */}
--                <button onClick={() => { setIsMobileSolutionsOpen((prev) => !prev); setIsMobileAppsOpen(false); setIsMobileConsultoriaOpen(false); }} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
-+                <button onClick={() => { setIsMobileSolutionsOpen((prev) => !prev); setIsMobileAppsOpen(false); setIsMobileConsultoriaOpen(false); }} aria-expanded={isMobileSolutionsOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
-                   Soluciones
-                   <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileSolutionsOpen ? "rotate-180" : ""}`} />
-                 </button>
-@@ -227,7 +235,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-                 </AnimatePresence>
- 
-                 {/* Aplicaciones */}
--                <button onClick={() => { setIsMobileAppsOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileConsultoriaOpen(false); }} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
-+                <button onClick={() => { setIsMobileAppsOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileConsultoriaOpen(false); }} aria-expanded={isMobileAppsOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
-                   Aplicaciones
-                   <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileAppsOpen ? "rotate-180" : ""}`} />
-                 </button>
-@@ -244,7 +252,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-                 </AnimatePresence>
- 
-                 {/* Consultoría */}
--                <button onClick={() => { setIsMobileConsultoriaOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileAppsOpen(false); }} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
-+                <button onClick={() => { setIsMobileConsultoriaOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileAppsOpen(false); }} aria-expanded={isMobileConsultoriaOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
-                   Consultoría
-                   <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileConsultoriaOpen ? "rotate-180" : ""}`} />
-                 </button>
-@@ -261,9 +269,9 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
-                 </AnimatePresence>
- 
-                 <Link href="/formacion" onClick={() => setIsMobileMenuOpen(false)} className="py-4 font-medium border-b border-gray-200">Formación</Link>
--                <Link href="/historias" onClick={() => setIsMobileMenuOpen(false)} className="py-4 font-medium border-b border-gray-200">Historias con clientes</Link>
-+                <Link href="/historias" onClick={() => setIsMobileMenuOpen(false)} className="py-4 font-medium border-b border-gray-200">Historias de clientes</Link>
-                 <div className="mt-4 rounded-lg bg-gradient-to-r from-[#b2e8f7] via-[#ede3f5] to-[#d0f3f0] p-4 text-center text-sm text-gray-700">
--                  Encuentra productos específicos para tu empresa en 60 segundos.
-+                  Encuentra soluciones para tu empresa en 60 segundos.
-                   <button type="button" onClick={() => { setIsMobileMenuOpen(false); setIsModalOpen(true); }} className="mt-3 w-full rounded-lg px-4 py-2 text-white font-bold bg-gradient-to-r from-[#00B2E3] to-[#CCA1DD]">
-                     Descubrir →
-                   </button>
-diff --git a/src/components/menu/SolutionsDropdown.tsx b/src/components/menu/SolutionsDropdown.tsx
-index a8eba2f..b400d0b 100644
---- a/src/components/menu/SolutionsDropdown.tsx
-+++ b/src/components/menu/SolutionsDropdown.tsx
-@@ -94,15 +94,16 @@ const SolutionsDropdown = ({ mobile = false, onNavigate }: Props) => {
-             <ul className="flex flex-col gap-1">
-               {sectores.map((sector) => (
-                 <li key={sector.id_sector}>
--                  <span
-+                  <button
-+                    type="button"
-                     onClick={() => {
-                       setSelectedSector(sector.slug);
-                       setModalOpen(true);
-                     }}
--                    className="block py-1 text-[14px] font-bold text-[#010D3D] font-mulish hover:underline cursor-pointer"
-+                    className="block text-left py-1 text-[14px] font-bold text-[#010D3D] font-mulish hover:underline cursor-pointer"
-                   >
-                     {sector.description}
--                  </span>
-+                  </button>
-                 </li>
-               ))}
-             </ul>
-@@ -184,12 +185,13 @@ const SolutionsDropdown = ({ mobile = false, onNavigate }: Props) => {
-               <ul className="space-y-[6px] ml-[10px]">
-                 {sectores.map((sector) => (
-                   <li key={sector.id_sector}>
--                    <span
-+                    <button
-+                      type="button"
-                       onClick={() => { setSelectedSector(sector.slug); setModalOpen(true); }}
--                      className="hover:underline font-mulish text-[14px] text-[#010D3D] font-bold leading-[18px] cursor-pointer"
-+                      className="text-left hover:underline font-mulish text-[14px] text-[#010D3D] font-bold leading-[18px] cursor-pointer"
+           <div className="h-[36rem] space-y-2 overflow-auto rounded-md border border-border bg-surface-alt p-2">
+             {bloques.length === 0 ? (
+-              <p className="px-2 py-3 text-sm text-text-muted">No hay componentes anadidos aun.</p>
++              <p className="px-2 py-3 text-sm text-text-muted">No hay componentes añadidos aún.</p>
+             ) : (
+               bloques.map((bloque, index) => (
+                 <div
+@@ -372,7 +372,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+           <div className="max-h-[36rem] overflow-auto pr-1">
+             {filteredLibrary.length === 0 ? (
+               <p className="rounded-md border border-border bg-surface-alt px-3 py-4 text-sm text-text-muted">
+-                No hay componentes que coincidan con tu busqueda.
++                No hay componentes que coincidan con tu búsqueda.
+               </p>
+             ) : (
+               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+@@ -383,7 +383,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+                         type="button"
+                         className="mb-2 block w-full cursor-zoom-in"
+                         onClick={() => setPreviewItem(item)}
+-                        aria-label={`Ver previsualizacion ampliada de ${item.label}`}
++                        aria-label={`Ver previsualización ampliada de ${item.label}`}
+                       >
+                         <img
+                           src={item.image}
+@@ -406,7 +406,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+                       className="mt-2 w-full rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:opacity-90"
+                       onClick={() => addFromLibrary(item)}
                      >
-                       {sector.description}
--                    </span>
-+                    </button>
-                   </li>
+-                      Anadir
++                      Añadir
+                     </button>
+                   </div>
                  ))}
-               </ul>
-diff --git a/src/components/shared/ClientCarousel.tsx b/src/components/shared/ClientCarousel.tsx
-index db3180c..45b05f0 100644
---- a/src/components/shared/ClientCarousel.tsx
-+++ b/src/components/shared/ClientCarousel.tsx
-@@ -2,6 +2,7 @@
+@@ -491,14 +491,14 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+             </p>
+           ) : (
+             <p className="text-xs text-text-muted">
+-              Este componente aun no tiene esquema fijo. Recomendado: definir propsSchema en componentLibraries.
++              Este componente aún no tiene esquema fijo. Recomendado: definir propsSchema en componentLibraries.
+             </p>
+           )}
  
- import React, { useEffect, useState } from "react";
- import ImageLogoCliente from "@/components/shared/ImageLogoCliente";
-+import { clienteTieneWeb } from "@/libs/clienteUrl";
- import { LogoType } from "@/libs/logovars";
- import API_ENDPOINTS from "@/config/api";
+           {!advancedMode ? (
+             <div className="space-y-3">
+               {fields.length === 0 ? (
+-                <p className="text-sm text-text-muted">Este componente no tiene campos todavia.</p>
++                <p className="text-sm text-text-muted">Este componente no tiene campos todavía.</p>
+               ) : (
+                 fields.map((field, fieldIndex) => {
+                   const listEditorKey = `${selected?.tipo}.${field.key}`;
+@@ -544,7 +544,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+                           setFields(next);
+                           commitFieldsToSelected(next);
+                         }}
+-                        placeholder="Un valor por linea"
++                        placeholder="Un valor por línea"
+                       />
+                     ) : field.type === "json" ? (
+                       selected?.tipo === "DesgraneSection" && field.key === "list" ? (
+@@ -586,7 +586,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+                               updateField(fieldIndex, parsed, true);
+                               setFormError(null);
+                             } catch {
+-                              setFormError("JSON invalido. Revisa llaves, comas y comillas.");
++                              setFormError("JSON inválido. Revisa llaves, comas y comillas.");
+                             }
+                           }}
+                         />
+@@ -598,9 +598,9 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+   "id_data": 3,
+   "title": "Biblioteca de componentes",
+   "icon": "fa-grid-2-plus",
+-  "mainTitle": "Acelera la creacion de flujos utilizando componentes predefinidos",
++  "mainTitle": "Acelera la creación de flujos utilizando componentes predefinidos",
+   "subtitle": "Biblioteca de componentes",
+-  "description": "Crear flujos desde cero puede ser lento y complejo. NormaPro BPM ofrece una biblioteca de componentes predefinidos, como formularios, aprobaciones y notificaciones, que agilizan la creacion de flujos.\n\nAhorro de tiempo, flujos consistentes y capacidad de implementar rapidamente nuevas iniciativas.",
++  "description": "Crear flujos desde cero puede ser lento y complejo. NormaPro BPM ofrece una biblioteca de componentes predefinidos, como formularios, aprobaciones y notificaciones, que agilizan la creación de flujos.\n\nAhorro de tiempo, flujos consistentes y capacidad de implementar rápidamente nuevas iniciativas.",
+   "img": "bibliotecacomponentes.png"
+ }`}
+                           </p>
+diff --git a/src/components/campos/IndiceInformeEditor.tsx b/src/components/campos/IndiceInformeEditor.tsx
+index f95af4a..de0fc69 100644
+--- a/src/components/campos/IndiceInformeEditor.tsx
++++ b/src/components/campos/IndiceInformeEditor.tsx
+@@ -65,7 +65,7 @@ export function IndiceInformeEditor({ value, onChange }: IndiceInformeEditorProp
+       {items.map((item, index) => (
+         <div key={`indice-item-${index}`} className="space-y-2 rounded-md border border-border p-3">
+           <div className="grid gap-2">
+-            <label className="text-xs font-bold uppercase text-text-muted">Titulo del bloque</label>
++            <label className="text-xs font-bold uppercase text-text-muted">Título del bloque</label>
+             <input
+               type="text"
+               className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
+@@ -75,7 +75,7 @@ export function IndiceInformeEditor({ value, onChange }: IndiceInformeEditorProp
+           </div>
  
-@@ -59,11 +60,20 @@ const ClientCarousel: React.FC<ClientCarouselProps> = ({ scope, claim, theme="li
+           <div className="grid gap-2">
+-            <label className="text-xs font-bold uppercase text-text-muted">Puntos (uno por linea)</label>
++            <label className="text-xs font-bold uppercase text-text-muted">Puntos (uno por línea)</label>
+             <textarea
+               className="min-h-24 rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
+               value={item.ul.join('\n')}
+@@ -106,7 +106,7 @@ export function IndiceInformeEditor({ value, onChange }: IndiceInformeEditorProp
+         className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover"
+         onClick={addItem}
+       >
+-        Anadir bloque del indice
++        Añadir bloque del índice
+       </button>
+     </div>
+   );
+diff --git a/src/components/campos/RemoteRelationMultiSelector.tsx b/src/components/campos/RemoteRelationMultiSelector.tsx
+index 9e4913c..d691ba5 100644
+--- a/src/components/campos/RemoteRelationMultiSelector.tsx
++++ b/src/components/campos/RemoteRelationMultiSelector.tsx
+@@ -294,7 +294,7 @@ export function RemoteRelationMultiSelector({
+       console.error("Error guardando relaciones:", message);
+ 
+       if (message.includes("(401)") || message.includes("(403)")) {
+-        setError("No se pudieron guardar las relaciones: sesion expirada o sin permisos.");
++        setError("No se pudieron guardar las relaciones: sesión expirada o sin permisos.");
+       } else {
+         setError("No se pudieron guardar las relaciones.");
+       }
+diff --git a/src/components/campos/listEditors/DesgraneListEditor.tsx b/src/components/campos/listEditors/DesgraneListEditor.tsx
+index 31ae049..bb0f546 100644
+--- a/src/components/campos/listEditors/DesgraneListEditor.tsx
++++ b/src/components/campos/listEditors/DesgraneListEditor.tsx
+@@ -38,7 +38,7 @@ export function DesgraneListEditor({ value, onChange }: DesgraneListEditorProps)
+   return (
+     <div className="space-y-3">
+       {list.length === 0 ? (
+-        <p className="text-xs text-text-muted">No hay elementos todavia. Pulsa "Anadir elemento".</p>
++        <p className="text-xs text-text-muted">No hay elementos todavía. Pulsa "Añadir elemento".</p>
+       ) : (
+         list.map((item, itemIndex) => (
+           <div key={`desgrane-item-${itemIndex}`} className="rounded-md border border-border bg-surface p-3">
+@@ -110,7 +110,7 @@ export function DesgraneListEditor({ value, onChange }: DesgraneListEditorProps)
+           onChange(nextList);
+         }}
+       >
+-        Anadir elemento
++        Añadir elemento
+       </button>
+     </div>
+   );
+diff --git a/src/components/campos/listEditors/JsonCollectionEditor.tsx b/src/components/campos/listEditors/JsonCollectionEditor.tsx
+index 5edae2b..e439fd3 100644
+--- a/src/components/campos/listEditors/JsonCollectionEditor.tsx
++++ b/src/components/campos/listEditors/JsonCollectionEditor.tsx
+@@ -77,7 +77,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
+     return (
+       <div className="space-y-3">
+         {objectItems.length === 0 ? (
+-          <p className="text-xs text-text-muted">No hay elementos todavia. Pulsa "Anadir elemento".</p>
++          <p className="text-xs text-text-muted">No hay elementos todavía. Pulsa "Añadir elemento".</p>
+         ) : (
+           objectItems.map((item, itemIndex) => (
+             <div key={`json-obj-item-${itemIndex}`} className="rounded-md border border-border bg-surface p-3">
+@@ -212,7 +212,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
+           className="rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary hover:bg-surface-hover"
+           onClick={addObjectItem}
+         >
+-          Anadir elemento
++          Añadir elemento
+         </button>
+       </div>
+     );
+@@ -223,7 +223,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
+   return (
+     <div className="space-y-3">
+       {primitiveList.length === 0 ? (
+-        <p className="text-xs text-text-muted">No hay valores todavia. Pulsa "Anadir valor".</p>
++        <p className="text-xs text-text-muted">No hay valores todavía. Pulsa "Añadir valor".</p>
+       ) : (
+         primitiveList.map((item, itemIndex) => (
+           <div key={`json-primitive-item-${itemIndex}`} className="flex items-center gap-2">
+@@ -264,7 +264,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
+         className="rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary hover:bg-surface-hover"
+         onClick={addPrimitiveItem}
+       >
+-        Anadir valor
++        Añadir valor
+       </button>
+     </div>
+   );
+diff --git a/src/components/shared/Editor.tsx b/src/components/shared/Editor.tsx
+index 824f72e..b2cffb5 100644
+--- a/src/components/shared/Editor.tsx
++++ b/src/components/shared/Editor.tsx
+@@ -321,7 +321,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+                 value={safeString}
+                 onChange={(e) => handleChange(campo.name, e.target.value)}
+               >
+-                <option value="">Selecciona una opcion</option>
++                <option value="">Selecciona una opción</option>
+                 {(campo.options ?? []).map((option: any, index: number) => {
+                   const valor = typeof option === 'object' ? option.value : option;
+                   const etiqueta = typeof option === 'object' ? option.label : option;
+diff --git a/src/config/componentLibraries.ts b/src/config/componentLibraries.ts
+index 20b9c88..5c82aa4 100644
+--- a/src/config/componentLibraries.ts
++++ b/src/config/componentLibraries.ts
+@@ -407,17 +407,17 @@ const LANDING_COMPONENT_LIBRARY_BASE: ComponentLibraryItem[] = [
+   { type: "HeroSection2", label: "Hero 2", image: "/previews/heroSection2.png" },
+   { type: "ClientCarouselWrapper", label: "Carrusel de clientes", image: "/previews/clientCarouselWrapper.png" },
+   { type: "TextSection", label: "Bloque de texto" , image: "/previews/textSection.png"},
+-  { type: "VideoSection", label: "Video" , image: "/previews/videoSection.png" },
+-  { type: "ClientPerceptionSection", label: "Percepcion cliente", image: "/previews/clientPerceptionSection.png" },
++  { type: "VideoSection", label: "Vídeo" , image: "/previews/videoSection.png" },
++  { type: "ClientPerceptionSection", label: "Percepción cliente", image: "/previews/clientPerceptionSection.png" },
+   { type: "CarouselPerceptionsSection", label: "Carrusel percepciones", image: "/previews/carouselPerceptionsSection.png" },
+-  { type: "SimpleClientPerceptionSection", label: "Percepcion simple" , image: "/previews/simpleClientPerceptionSection.png" },
+-  { type: "CaracteristicasIncorporadas", label: "Caracteristicas incorporadas", image: "/previews/caracteristicasIncorporadas.png" },
+-  { type: "ObstaculosYSolucionesSection", label: "Obstaculos y soluciones",  image: "/previews/obstaculosYSolucionesSection.png" },
+-  { type: "MovilPortalSection", label: "Seccion movil" , image: "/previews/movilPortalSection.png" },
++  { type: "SimpleClientPerceptionSection", label: "Percepción simple" , image: "/previews/simpleClientPerceptionSection.png" },
++  { type: "CaracteristicasIncorporadas", label: "Características incorporadas", image: "/previews/caracteristicasIncorporadas.png" },
++  { type: "ObstaculosYSolucionesSection", label: "Obstáculos y soluciones",  image: "/previews/obstaculosYSolucionesSection.png" },
++  { type: "MovilPortalSection", label: "Sección móvil" , image: "/previews/movilPortalSection.png" },
+   { type: "CertificacionesSection", label: "Certificaciones" , image: "/previews/certificacionesSection.png" },
+   { type: "ResumenSection", label: "Resumen"  , image: "/previews/resumenSection.png" },
+-  { type: "PresentacionSection", label: "Presentacion"  , image: "/previews/presentacionSection.png" },
+-  { type: "PresentacionSection2", label: "Presentacion 2" , image: "/previews/presentacionSection2.png" },
++  { type: "PresentacionSection", label: "Presentación"  , image: "/previews/presentacionSection.png" },
++  { type: "PresentacionSection2", label: "Presentación 2" , image: "/previews/presentacionSection2.png" },
+   { type: "ImgTextSection", label: "Imagen + texto"   , image: "/previews/imgTextSection.png" },
+   { type: "SideImgTextSection", label: "Imagen lateral derecha" , image: "/previews/sideImgTextSection.png" },
+   { type: "SideLeftImgTextSection", label: "Imagen lateral izquierda"   , image: "/previews/sideLeftImgTextSection.png" },
+@@ -429,7 +429,7 @@ const LANDING_COMPONENT_LIBRARY_BASE: ComponentLibraryItem[] = [
+   { type: "ServiciosSection", label: "Servicios" , image: "/previews/serviciosSection.png" },
+   { type: "VentajasSection", label: "Ventajas" , image: "/previews/ventajasSection.png" },
+   { type: "EtapasSection", label: "Etapas" , image: "/previews/etapasSection.png" },
+-  { type: "MultipleEtapasSection", label: "Multiples etapas", image: "/previews/multipleEtapasSection.png" },
++  { type: "MultipleEtapasSection", label: "Múltiples etapas", image: "/previews/multipleEtapasSection.png" },
+   { type: "QuestionsSection", label: "Preguntas", image: "/previews/questionsSection.png" },
+   { type: "ClavesSection", label: "Claves", image: "/previews/clavesSection.png" },
+   { type: "PorcentajesSection", label: "Porcentajes" , image: "/previews/porcentajesSection.png" },
+diff --git a/src/pages/InicioSesionPage.tsx b/src/pages/InicioSesionPage.tsx
+index 07ad9dc..06024aa 100644
+--- a/src/pages/InicioSesionPage.tsx
++++ b/src/pages/InicioSesionPage.tsx
+@@ -65,7 +65,7 @@ export default function InicioSesionPage() {
+             <form className="space-y-4" onSubmit={handleSubmit}>
+               {hasError && (
+                 <div className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">
+-                  No se pudo iniciar sesion.
++                  No se pudo iniciar sesión.
+                 </div>
+               )}
+ 
+diff --git a/src/pages/modules/ActualidadPage.tsx b/src/pages/modules/ActualidadPage.tsx
+index 871706a..d7de492 100644
+--- a/src/pages/modules/ActualidadPage.tsx
++++ b/src/pages/modules/ActualidadPage.tsx
+@@ -8,10 +8,10 @@ import type { Actualidad } from "../../types/actualidad";
+ import type { CampoEsquema } from "../../types/editor";
+ 
+ const ACTUALIDAD_FIELDS: CampoEsquema<Actualidad>[] = [
+-  { name: "title", label: "Titulo", type: "text" },
++  { name: "title", label: "Título", type: "text" },
+   { name: "slug", label: "Slug", type: "text" },
+   { name: "fecha", label: "Fecha", type: "date" },
+-  { name: "categoria", label: "Categoria", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Mediambiente', 'Digitalizacion', 'Formación', 'Industria', 'Seguridad alimentaria'] },
++  { name: "categoria", label: "Categoría", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Mediambiente', 'Digitalizacion', 'Formación', 'Industria', 'Seguridad alimentaria'] },
+   { name: "id_pack", label: "Pack", type: "select" },
+   { name: "id_soluciones", label: "Id soluciones", type: "text" },
+   { name: "imagen", label: "Imagen", type: "text" },
+@@ -72,7 +72,7 @@ export default function ActualidadPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar esta noticia. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta noticia. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -103,7 +103,7 @@ export default function ActualidadPage() {
+     <>
+       <Header 
+         title="Actualidad" 
+-        subtitle={modo === "listado" ? "Gestion de noticias" : "Editor de noticia"}
++        subtitle={modo === "listado" ? "Gestión de noticias" : "Editor de noticia"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/AmbitosPage.tsx b/src/pages/modules/AmbitosPage.tsx
+index 75725b8..912d062 100644
+--- a/src/pages/modules/AmbitosPage.tsx
++++ b/src/pages/modules/AmbitosPage.tsx
+@@ -38,7 +38,7 @@ export default function AmbitosPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este ambito. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este ámbito. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -61,15 +61,15 @@ export default function AmbitosPage() {
+ 
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar el ambito.");
++      window.alert("No se pudo eliminar el ámbito.");
+     }
+   };
  
    return (
-     <section className={`w-full mx-auto py-12 text-center overflow-hidden ${isDark ? "bg-[#010D3D]" : "bg-white"}`}>
--      <h3 className={`${isDark ? "text-gray-300" : "text-gray-500"} mb-6 font-semibold text-lg`}>{claim}</h3>
-+      {claim ? <h3 className={`${isDark ? "text-gray-300" : "text-gray-500"} mb-6 font-semibold text-lg`}>{claim}</h3> : <div className="mb-6" />}
+     <>
+       <Header 
+-        title="Ambitos" 
+-        subtitle={modo === "listado" ? "Gestion de ambitos" : "Editor de ambito"}
++        title="Ámbitos" 
++        subtitle={modo === "listado" ? "Gestión de ámbitos" : "Editor de ámbito"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/AplicacionContenidoPage.tsx b/src/pages/modules/AplicacionContenidoPage.tsx
+index 274d527..a742485 100644
+--- a/src/pages/modules/AplicacionContenidoPage.tsx
++++ b/src/pages/modules/AplicacionContenidoPage.tsx
+@@ -9,8 +9,8 @@ export default function AplicacionContenidoPage() {
+     <LandingContenidoEditor
+       id={id ?? null}
+       title="Editor de contenido"
+-      subtitle="Edicion visual de bloques de la aplicacion"
+-      itemLabel="Aplicacion"
++      subtitle="Edición visual de bloques de la aplicación"
++      itemLabel="Aplicación"
+       backTo="/aplicaciones"
+       backLabel="Volver a aplicaciones"
+       endpoint={API_ENDPOINTS.APLICACIONES}
+diff --git a/src/pages/modules/AplicacionesPage.tsx b/src/pages/modules/AplicacionesPage.tsx
+index 9ff8015..e8cac6a 100644
+--- a/src/pages/modules/AplicacionesPage.tsx
++++ b/src/pages/modules/AplicacionesPage.tsx
+@@ -41,7 +41,7 @@ export default function AplicacionesPage() {
  
-       <div className="relative w-full overflow-hidden">
-         <div className="flex w-[200%] animate-slide">
--          {logos.map((cliente, idx) => (
-+          {logos.map((cliente, idx) => {
-+            const logo = (
-+              <ImageLogoCliente
-+                logoName={cliente.logo}
-+                logoType={cliente.logoType}
-+                clienteName={cliente.description}
-+                theme = {theme}
-+              />
-+            );
-+            return clienteTieneWeb(cliente.url) ? (
-             <a
-               key={`${cliente.id_cliente}-${idx}`}
-               href={cliente.url}
-@@ -71,14 +81,17 @@ const ClientCarousel: React.FC<ClientCarouselProps> = ({ scope, claim, theme="li
-               rel="noopener noreferrer"
-               className="flex justify-center items-center px-[40px]"
-             >
--              <ImageLogoCliente
--                logoName={cliente.logo}
--                logoType={cliente.logoType}
--                clienteName={cliente.description}
--                theme = {theme}
--              />
-+              {logo}
-             </a>
--          ))}
-+            ) : (
-+            <div
-+              key={`${cliente.id_cliente}-${idx}`}
-+              className="flex justify-center items-center px-[40px]"
-+            >
-+              {logo}
-+            </div>
-+            );
-+          })}
-         </div>
+   const abrirEditorContenido = () => {
+     if (idEdicion === null) {
+-      window.alert("Primero crea y guarda la aplicacion. Luego podras editar su contenido.");
++      window.alert("Primero crea y guarda la aplicación. Luego podrás editar su contenido.");
+       return;
+     }
+ 
+@@ -49,7 +49,7 @@ export default function AplicacionesPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar esta aplicacion. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta aplicación. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -72,7 +72,7 @@ export default function AplicacionesPage() {
+ 
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar la aplicacion.");
++      window.alert("No se pudo eliminar la aplicación.");
+     }
+   };
+ 
+@@ -80,7 +80,7 @@ export default function AplicacionesPage() {
+     <>
+       <Header 
+         title="Aplicaciones" 
+-        subtitle={modo === "listado" ? "Gestion de aplicaciones" : "Editor de aplicación"}
++        subtitle={modo === "listado" ? "Gestión de aplicaciones" : "Editor de aplicación"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/BeneficiosPage.tsx b/src/pages/modules/BeneficiosPage.tsx
+index 2721662..a8849f3 100644
+--- a/src/pages/modules/BeneficiosPage.tsx
++++ b/src/pages/modules/BeneficiosPage.tsx
+@@ -46,7 +46,7 @@ export default function BeneficiosPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este beneficio. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este beneficio. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -69,7 +69,7 @@ export default function BeneficiosPage() {
+ 
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar el ambito.");
++      window.alert("No se pudo eliminar el ámbito.");
+     }
+   };
+ 
+@@ -77,7 +77,7 @@ export default function BeneficiosPage() {
+     <>
+       <Header
+         title="Beneficios"
+-        subtitle={modo === "listado" ? "Gestion de beneficios" : "Editor de beneficio"}
++        subtitle={modo === "listado" ? "Gestión de beneficios" : "Editor de beneficio"}
+       />
+ 
+       <main className="p-8">
+diff --git a/src/pages/modules/CaracteristicaPage.tsx b/src/pages/modules/CaracteristicaPage.tsx
+index 606b27b..8c58cf1 100644
+--- a/src/pages/modules/CaracteristicaPage.tsx
++++ b/src/pages/modules/CaracteristicaPage.tsx
+@@ -9,7 +9,7 @@ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+ const CARACTERISTICA_FIELDS: CampoEsquema<Caracteristica>[] = [
+-  { name: "description", label: "Caracteristica", type: "textarea" },
++  { name: "description", label: "Característica", type: "textarea" },
+ ];
+ 
+ export default function ProblemasPage() {
+@@ -45,7 +45,7 @@ export default function ProblemasPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar esta caracteristica. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta característica. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -68,15 +68,15 @@ export default function ProblemasPage() {
+ 
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar el caracteristica.");
++      window.alert("No se pudo eliminar la característica.");
+     }
+   };
+ 
+   return (
+     <>
+       <Header
+-        title="Caracteristica"
+-        subtitle={modo === "listado" ? "Gestion de caracteristica" : "Editor de caracteristica"}
++        title="Características"
++        subtitle={modo === "listado" ? "Gestión de características" : "Editor de característica"}
+       />
+ 
+       <main className="p-8">
+@@ -103,7 +103,7 @@ export default function ProblemasPage() {
+                   <RemoteRelationMultiSelector
+                     title="Packs relacionados"
+                     description="Selecciona los packs que quieras asociar a esta característica."
+-                    createModeMessage="Guarda la característica primero para poder relacionarlo con packs."
++                    createModeMessage="Guarda la característica primero para poder relacionarla con packs."
+                     entityId={idCaracteristicaActual}
+                     catalogEndpoint={`${API_ENDPOINTS.PACKS_EDITOR_READ}`}
+                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/packs`}
+@@ -118,7 +118,7 @@ export default function ProblemasPage() {
+                   <RemoteRelationMultiSelector
+                     title="Soluciones-Ámbitos asociadas"
+                     description="Selecciona las soluciones por ámbito que aplican a esta característica."
+-                    createModeMessage="Guarda la característica primero para poder relacionarlo con soluciones-ámbitos."
++                    createModeMessage="Guarda la característica primero para poder relacionarla con soluciones-ámbitos."
+                     entityId={idCaracteristicaActual}
+                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos`}
+                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/soluciones-ambitos`}
+@@ -146,7 +146,7 @@ export default function ProblemasPage() {
+                   <RemoteRelationMultiSelector
+                     title="Soluciones-Ámbitos-Sectores asociadas"
+                     description="Selecciona las soluciones por ámbito y sector que aplican a esta característica."
+-                    createModeMessage="Guarda la característica primero para poder relacionarlo con soluciones-ámbitos-sectores."
++                    createModeMessage="Guarda la característica primero para poder relacionarla con soluciones-ámbitos-sectores."
+                     entityId={idCaracteristicaActual}
+                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos-sectores`}
+                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/soluciones-ambitos-sectores`}
+diff --git a/src/pages/modules/CasosDeUsoPage.tsx b/src/pages/modules/CasosDeUsoPage.tsx
+index 0550244..c0dff87 100644
+--- a/src/pages/modules/CasosDeUsoPage.tsx
++++ b/src/pages/modules/CasosDeUsoPage.tsx
+@@ -44,7 +44,7 @@ export default function CasosDeUsoPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este caso de uso. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este caso de uso. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -74,8 +74,8 @@ export default function CasosDeUsoPage() {
+   return (
+     <>
+       <Header 
+-        title="Casos de usos" 
+-        subtitle={modo === "listado" ? "Gestion de casos de uso" : "Editor de caso de uso"}
++        title="Casos de uso" 
++        subtitle={modo === "listado" ? "Gestión de casos de uso" : "Editor de caso de uso"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/ClientePage.tsx b/src/pages/modules/ClientePage.tsx
+index 6ccd0ab..717b40e 100644
+--- a/src/pages/modules/ClientePage.tsx
++++ b/src/pages/modules/ClientePage.tsx
+@@ -41,7 +41,7 @@ export default function ClientesPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este cliente. Esta accion no se puede deshacer y afectara a los recursos relacionados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este cliente. Esta acción no se puede deshacer y afectará a los recursos relacionados. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -72,7 +72,7 @@ export default function ClientesPage() {
+     <>
+       <Header 
+         title="Clientes" 
+-        subtitle={modo === "listado" ? "Gestion de clientes" : "Editor de cliente"}
++        subtitle={modo === "listado" ? "Gestión de clientes" : "Editor de cliente"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/ConsultoriaContenidoPage.tsx b/src/pages/modules/ConsultoriaContenidoPage.tsx
+index 025af26..a5bb716 100644
+--- a/src/pages/modules/ConsultoriaContenidoPage.tsx
++++ b/src/pages/modules/ConsultoriaContenidoPage.tsx
+@@ -9,10 +9,10 @@ export default function ConsultoriaContenidoPage() {
+     <LandingContenidoEditor
+       id={id ?? null}
+       title="Editor de contenido"
+-      subtitle="Edicion visual de bloques de la consultoria"
+-      itemLabel="Consultoria"
++      subtitle="Edición visual de bloques de la consultoría"
++      itemLabel="Consultoría"
+       backTo="/consultorias"
+-      backLabel="Volver a consultorias"
++      backLabel="Volver a consultorías"
+       endpoint={API_ENDPOINTS.CONSULTORIA_EDITOR_READ}
+       saveEndpoint={API_ENDPOINTS.CONSULTORIA_EDITOR}
+       contentField="contenidos"
+diff --git a/src/pages/modules/ConsultoriasPage.tsx b/src/pages/modules/ConsultoriasPage.tsx
+index b921bc7..5ef4ffa 100644
+--- a/src/pages/modules/ConsultoriasPage.tsx
++++ b/src/pages/modules/ConsultoriasPage.tsx
+@@ -41,7 +41,7 @@ export default function ConsultoriasPage() {
+ 
+   const abrirEditorContenido = () => {
+     if (idEdicion === null) {
+-      window.alert("Primero crea y guarda la consultoria. Luego podras editar su contenido.");
++      window.alert("Primero crea y guarda la consultoría. Luego podrás editar su contenido.");
+       return;
+     }
+ 
+@@ -49,7 +49,7 @@ export default function ConsultoriasPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar esta consultoria. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta consultoría. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -72,15 +72,15 @@ export default function ConsultoriasPage() {
+ 
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar la consultoria.");
++      window.alert("No se pudo eliminar la consultoría.");
+     }
+   };
+ 
+   return (
+     <>
+       <Header 
+-        title="Consultoria" 
+-        subtitle={modo === "listado" ? "Gestion de consultorias" : "Editor de consultoria"}
++        title="Consultorías" 
++        subtitle={modo === "listado" ? "Gestión de consultorías" : "Editor de consultoría"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/EventosPage.tsx b/src/pages/modules/EventosPage.tsx
+index 9ad20e3..f723c33 100644
+--- a/src/pages/modules/EventosPage.tsx
++++ b/src/pages/modules/EventosPage.tsx
+@@ -38,7 +38,7 @@ export default function EventosPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este evento. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este evento. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -69,7 +69,7 @@ export default function EventosPage() {
+     <>
+       <Header 
+         title="Eventos" 
+-        subtitle={modo === "listado" ? "Gestion de eventos" : "Editor de evento"}
++        subtitle={modo === "listado" ? "Gestión de eventos" : "Editor de evento"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/FaqPage.tsx b/src/pages/modules/FaqPage.tsx
+index 66f7faa..96e6159 100644
+--- a/src/pages/modules/FaqPage.tsx
++++ b/src/pages/modules/FaqPage.tsx
+@@ -45,7 +45,7 @@ export default function FaqPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este faq. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta FAQ. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -68,15 +68,15 @@ export default function FaqPage() {
+ 
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar la faq.");
++      window.alert("No se pudo eliminar la FAQ.");
+     }
+   };
+ 
+   return (
+     <>
+       <Header 
+-        title="Faq" 
+-        subtitle={modo === "listado" ? "Gestion de faq" : "Editor de faq"}
++        title="FAQ" 
++        subtitle={modo === "listado" ? "Gestión de FAQ" : "Editor de FAQ"}
+       />
+       
+       <main className="p-8">
+@@ -102,8 +102,8 @@ export default function FaqPage() {
+                 <div className="space-y-4">
+                   <RemoteRelationMultiSelector
+                     title="Packs relacionados"
+-                    description="Selecciona los packs que quieras asociar a esta faq."
+-                    createModeMessage="Guarda la faq primero para poder relacionarlo con packs."
++                    description="Selecciona los packs que quieras asociar a esta FAQ."
++                    createModeMessage="Guarda la FAQ primero para poder relacionarla con packs."
+                     entityId={idFaqActual}
+                     catalogEndpoint={`${API_ENDPOINTS.PACKS_EDITOR_READ}`}
+                     relationEndpointBase={`${API_ENDPOINTS.FAQ_EDITOR}/packs`}
+@@ -117,8 +117,8 @@ export default function FaqPage() {
+ 
+                   <RemoteRelationMultiSelector
+                     title="Soluciones-Ámbitos asociadas"
+-                    description="Selecciona las soluciones por ámbito que aplican a esta faq."
+-                    createModeMessage="Guarda la faq primero para poder relacionarlo con soluciones-ámbitos."
++                    description="Selecciona las soluciones por ámbito que aplican a esta FAQ."
++                    createModeMessage="Guarda la FAQ primero para poder relacionarla con soluciones-ámbitos."
+                     entityId={idFaqActual}
+                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos`}
+                     relationEndpointBase={`${API_ENDPOINTS.FAQ_EDITOR}/soluciones-ambitos`}
+@@ -145,8 +145,8 @@ export default function FaqPage() {
+ 
+                   <RemoteRelationMultiSelector
+                     title="Soluciones-Ámbitos-Sectores asociadas"
+-                    description="Selecciona las soluciones por ámbito y sector que aplican a esta faq."
+-                    createModeMessage="Guarda la faq primero para poder relacionarlo con soluciones-ámbitos-sectores."
++                    description="Selecciona las soluciones por ámbito y sector que aplican a esta FAQ."
++                    createModeMessage="Guarda la FAQ primero para poder relacionarla con soluciones-ámbitos-sectores."
+                     entityId={idFaqActual}
+                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos-sectores`}
+                     relationEndpointBase={`${API_ENDPOINTS.FAQ_EDITOR}/soluciones-ambitos-sectores`}
+diff --git a/src/pages/modules/HistoriaContenidoPage.tsx b/src/pages/modules/HistoriaContenidoPage.tsx
+index 6d3f04d..e5ac678 100644
+--- a/src/pages/modules/HistoriaContenidoPage.tsx
++++ b/src/pages/modules/HistoriaContenidoPage.tsx
+@@ -9,7 +9,7 @@ export default function HistoriaContenidoPage() {
+     <LandingContenidoEditor
+       id={id ?? null}
+       title="Editor de contenido"
+-      subtitle="Edicion visual de bloques de la historia"
++      subtitle="Edición visual de bloques de la historia"
+       itemLabel="Historia"
+       backTo="/historias"
+       backLabel="Volver a historias"
+diff --git a/src/pages/modules/HistoriasPage.tsx b/src/pages/modules/HistoriasPage.tsx
+index 26ea079..ba695f7 100644
+--- a/src/pages/modules/HistoriasPage.tsx
++++ b/src/pages/modules/HistoriasPage.tsx
+@@ -73,7 +73,7 @@ export default function HistoriasClientesPage() {
+ 
+   const abrirEditorContenido = () => {
+     if (idEdicion === null) {
+-      window.alert("Primero crea y guarda la historia. Luego podras editar su contenido.");
++      window.alert("Primero crea y guarda la historia. Luego podrás editar su contenido.");
+       return;
+     }
+ 
+@@ -81,7 +81,7 @@ export default function HistoriasClientesPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar esta historia. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta historia. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -111,8 +111,8 @@ export default function HistoriasClientesPage() {
+   return (
+     <>
+       <Header 
+-        title="Historia con Clientes" 
+-        subtitle={modo === "listado" ? "Gestion de historias con clientes" : "Editor de historia con cliente"}
++        title="Historias" 
++        subtitle={modo === "listado" ? "Gestión de historias con clientes" : "Editor de historia con cliente"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/InformesPage.tsx b/src/pages/modules/InformesPage.tsx
+index d25a758..af6ce5f 100644
+--- a/src/pages/modules/InformesPage.tsx
++++ b/src/pages/modules/InformesPage.tsx
+@@ -8,14 +8,14 @@ import { Editor } from "../../components/shared/Editor";
+ import { getEditorToken } from "../../auth/session";
+ 
+ const INFORME_FIELDS: CampoEsquema<Informe>[] = [
+-  { name: "titulo", label: "Titulo", type: "text" },
++  { name: "titulo", label: "Título", type: "text" },
+   { name: "slug", label: "Slug", type: "text" },
+-  { name: "categoria", label: "Categoria", type: "text" },
++  { name: "categoria", label: "Categoría", type: "text" },
+   { name: "textoDescarga", label: "Texto descarga", type: "text" },
+   { name: "imgPortada", label: "Imagen portada", type: "text" },
+   { name: "imgInforme", label: "Imagen informe", type: "text" },
+   { name: "prologo", label: "Contenido del informe", type: "contenido_informe" },
+-  { name: "indice", label: "Indice", type: "indice_informe" },
++  { name: "indice", label: "Índice", type: "indice_informe" },
+   { name: "responsables", label: "Autores", type: "autores_informe" },
+ ];
+ 
+@@ -43,7 +43,7 @@ export default function InformesPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este informe. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este informe. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -73,8 +73,8 @@ export default function InformesPage() {
+   return (
+     <>
+       <Header 
+-        title="Informe" 
+-        subtitle={modo === "listado" ? "Gestion de informes" : "Editor de informe"}
++        title="Informes" 
++        subtitle={modo === "listado" ? "Gestión de informes" : "Editor de informe"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/PacksPage.tsx b/src/pages/modules/PacksPage.tsx
+index d01c91b..1a8d932 100644
+--- a/src/pages/modules/PacksPage.tsx
++++ b/src/pages/modules/PacksPage.tsx
+@@ -112,7 +112,7 @@ export default function PacksPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este pack. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este pack. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -143,7 +143,7 @@ export default function PacksPage() {
+     <>
+       <Header
+         title="Packs"
+-        subtitle={modo === "listado" ? "Gestion de packs" : "Editor de pack"}
++        subtitle={modo === "listado" ? "Gestión de packs" : "Editor de pack"}
+       />
+       <main className="p-8">
+         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+diff --git a/src/pages/modules/ProblemasPage.tsx b/src/pages/modules/ProblemasPage.tsx
+index 5c11be6..74a422b 100644
+--- a/src/pages/modules/ProblemasPage.tsx
++++ b/src/pages/modules/ProblemasPage.tsx
+@@ -44,7 +44,7 @@ export default function ProblemasPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este problema. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este problema. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -75,7 +75,7 @@ export default function ProblemasPage() {
+     <>
+       <Header 
+         title="Problemas" 
+-        subtitle={modo === "listado" ? "Gestion de problemas" : "Editor de problema"}
++        subtitle={modo === "listado" ? "Gestión de problemas" : "Editor de problema"}
+       />
+       
+       <main className="p-8">
+@@ -100,7 +100,7 @@ export default function ProblemasPage() {
+               extraBeforeActions={(
+                 <div className="space-y-4">
+                   <RemoteRelationMultiSelector
+-                  title="Soluciones relacionados"
++                  title="Soluciones relacionadas"
+                   description="Selecciona las soluciones que quieras asociar a este problema."
+                   createModeMessage="Guarda el problema primero para poder relacionarlo con soluciones."
+                   entityId={idProblemaActual}
+diff --git a/src/pages/modules/SectoresPage.tsx b/src/pages/modules/SectoresPage.tsx
+index 75b6442..55784c4 100644
+--- a/src/pages/modules/SectoresPage.tsx
++++ b/src/pages/modules/SectoresPage.tsx
+@@ -43,7 +43,7 @@ export default function SectoresPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este sector. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este sector. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -74,7 +74,7 @@ export default function SectoresPage() {
+     <>
+       <Header 
+         title="Sectores" 
+-        subtitle={modo === "listado" ? "Gestion de sectores" : "Editor de sector"}
++        subtitle={modo === "listado" ? "Gestión de sectores" : "Editor de sector"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/SolucionesAmbitosPage.tsx b/src/pages/modules/SolucionesAmbitosPage.tsx
+index 502311e..730475b 100644
+--- a/src/pages/modules/SolucionesAmbitosPage.tsx
++++ b/src/pages/modules/SolucionesAmbitosPage.tsx
+@@ -10,7 +10,7 @@ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelat
+ 
+ const SOLUCIONAMBITO_FIELDS: CampoEsquema<Solucion>[] = [
+   { name: "id_solucion", label: "Solución", type: "select", options: [] },
+-  { name: "id_ambito", label: "Ambito", type: "select", options: [] },
++  { name: "id_ambito", label: "Ámbito", type: "select", options: [] },
+   { name: "description", label: "Nombre", type: "text" },
+   { name: "title", label: "Título", type: "text" },
+   { name: "subtitle", label: "Subtítulo", type: "text" },
+@@ -114,7 +114,7 @@ export default function SolucionesPage() {
+     if (!item) return;
+ 
+     const compositeId = `${item.id_solucion}-${item.id_ambito}`;
+-    const confirmar = window.confirm("Vas a eliminar esta solución. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta solución. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+     if (!confirmar) return;
+ 
+     const token = getEditorToken();
+@@ -134,8 +134,8 @@ export default function SolucionesPage() {
+   return (
+     <>
+       <Header
+-        title="Soluciones-Ambitos"
+-        subtitle={modo === "listado" ? "Gestion de soluciones-ambitos" : "Editor de solución-ambito"}
++        title="Soluciones-Ámbitos"
++        subtitle={modo === "listado" ? "Gestión de soluciones-ámbitos" : "Editor de solución-ámbito"}
+       />
+ 
+       <main className="p-8">
+diff --git a/src/pages/modules/SolucionesAmbitosSectoresPage.tsx b/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
+index 97f132f..028ae9b 100644
+--- a/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
++++ b/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
+@@ -10,7 +10,7 @@ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelat
+ 
+ const SOLUCIONAMBITOSECTOR_FIELDS: CampoEsquema<Solucion>[] = [
+   { name: "id_solucion", label: "Solución", type: "select", options: [] },
+-  { name: "id_ambito", label: "Ambito", type: "select", options: [] },
++  { name: "id_ambito", label: "Ámbito", type: "select", options: [] },
+   { name: "id_sector", label: "Sector", type: "select", options: [] },
+   { name: "description", label: "Nombre", type: "text" },
+   { name: "title", label: "Título", type: "text" },
+@@ -127,7 +127,7 @@ export default function SolucionesPage() {
+     if (!item) return;
+ 
+     const compositeId = `${item.id_solucion}-${item.id_ambito}-${item.id_sector}`;
+-    const confirmar = window.confirm("Vas a eliminar esta solución. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta solución. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+     if (!confirmar) return;
+ 
+     const token = getEditorToken();
+@@ -147,8 +147,8 @@ export default function SolucionesPage() {
+   return (
+     <>
+       <Header
+-        title="Soluciones-Ambitos-Sectores"
+-        subtitle={modo === "listado" ? "Gestion de soluciones-ambitos-sectores" : "Editor de solución-ambito-sector"}
++        title="Soluciones-Ámbitos-Sectores"
++        subtitle={modo === "listado" ? "Gestión de soluciones-ámbitos-sectores" : "Editor de solución-ámbito-sector"}
+       />
+ 
+       <main className="p-8">
+diff --git a/src/pages/modules/SolucionesPage.tsx b/src/pages/modules/SolucionesPage.tsx
+index 16b6953..969ae36 100644
+--- a/src/pages/modules/SolucionesPage.tsx
++++ b/src/pages/modules/SolucionesPage.tsx
+@@ -66,7 +66,7 @@ export default function SolucionesPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar esta solución. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta solución. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -97,7 +97,7 @@ export default function SolucionesPage() {
+     <>
+       <Header 
+         title="Soluciones" 
+-        subtitle={modo === "listado" ? "Gestion de soluciones" : "Editor de solución"}
++        subtitle={modo === "listado" ? "Gestión de soluciones" : "Editor de solución"}
+       />
+       
+       <main className="p-8">
+diff --git a/src/pages/modules/TestimoniosPage.tsx b/src/pages/modules/TestimoniosPage.tsx
+index 84c7c6d..944a54f 100644
+--- a/src/pages/modules/TestimoniosPage.tsx
++++ b/src/pages/modules/TestimoniosPage.tsx
+@@ -68,7 +68,7 @@ export default function TestimoniosPage() {
+   };
+ 
+   const onDelete = async (id: number | string) => {
+-    const confirmar = window.confirm("Vas a eliminar este testimonio. Esta accion no se puede deshacer. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar este testimonio. Esta acción no se puede deshacer. ¿Continuar?");
+     if (!confirmar) {
+       return;
+     }
+@@ -99,7 +99,7 @@ export default function TestimoniosPage() {
+     <>
+       <Header 
+         title="Testimonios" 
+-        subtitle={modo === "listado" ? "Gestion de testimonios" : "Editor de testimonio"}
++        subtitle={modo === "listado" ? "Gestión de testimonios" : "Editor de testimonio"}
+       />
+       
+       <main className="p-8">
+````
+
+</details>
+
+<details><summary><b>editor.store.normapro.app</b> · <code>fix/editor-no-perder-datos</code> · 6 ficheros</summary>
+
+- d480fe9 fix(editor): tildes en el aviso de JSON inválido de los bloques
+- d8d7fe1 fix(editor): Guardar se bloquea con el estado saving, como en el resto de formularios del editor (sin useRef)
+- 7eef0ec fix(editor): los bloques de landing con esquema conservan sus claves extra y un JSON inválido se avisa en vez de guardarse como texto
+- c0fb539 fix(editor): editar el prólogo de un informe ya no borra los bloques a partir del segundo
+- a1d5549 fix(editor): el prólogo de los informes conserva sus espacios y saltos de línea al guardar (solo se sustituyen los &nbsp;)
+- 2d5c043 fix(editor): Guardar se desactiva mientras se envía y evita el doble envío (registros duplicados en el alta)
+- 2e31e00 fix(editor): si falla la carga del registro se avisa y no se deja guardar un formulario vacío
+- 6b0e536 fix(editor): guardar la ficha de aplicaciones, consultorías e historias ya no borra su landing (contenidos/componentes)
+
+````diff
+diff --git a/src/components/campos/ComponentesJsonEditor.tsx b/src/components/campos/ComponentesJsonEditor.tsx
+index 85e50b8..4393184 100644
+--- a/src/components/campos/ComponentesJsonEditor.tsx
++++ b/src/components/campos/ComponentesJsonEditor.tsx
+@@ -221,14 +221,38 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+     if (!selected) return;
+ 
+     const data: Record<string, unknown> = {};
++    let invalidJsonLabel: string | null = null;
+ 
+     for (const field of nextFields) {
+       const safeKey = field.key.trim();
+       if (!safeKey) continue;
++
++      // Un campo json con texto que no es JSON valido no se guarda como texto: se avisa y no se confirma nada.
++      // (Si es el valor ya guardado sin tocar, se deja como estaba.)
++      if (
++        field.type === "json" &&
++        typeof field.value === "string" &&
++        field.value.trim() !== "" &&
++        field.value !== selected.data[safeKey]
++      ) {
++        try {
++          data[safeKey] = JSON.parse(field.value);
++        } catch {
++          invalidJsonLabel = field.label;
++        }
++        continue;
++      }
++
+       data[safeKey] = normalizeFieldValue(field.type, field.value);
+     }
+ 
+-    updateBloque(selectedIndex, { data });
++    if (invalidJsonLabel !== null) {
++      setFormError(`JSON inválido en "${invalidJsonLabel}": corrígelo para que se guarden los cambios. Revisa llaves, comas y comillas.`);
++      return;
++    }
++
++    // Con esquema fijo se conservan las claves de data que no estan en el esquema.
++    updateBloque(selectedIndex, { data: hasFixedSchema ? { ...selected.data, ...data } : data });
+   };
+ 
+   const addFromLibrary = (item: ComponentLibraryItem) => {
+@@ -298,9 +322,10 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+         return;
+       }
+ 
++      // Con esquema se normalizan sus campos, pero se conservan las demas claves escritas en el JSON.
+       const safeData =
+         hasFixedSchema && selectedSchema
+-          ? pickDataBySchema(selectedSchema, parsed as Record<string, unknown>)
++          ? { ...(parsed as Record<string, unknown>), ...pickDataBySchema(selectedSchema, parsed as Record<string, unknown>) }
+           : (parsed as Record<string, unknown>);
+ 
+       updateBloque(selectedIndex, { data: safeData });
+diff --git a/src/components/campos/ContenidoInforme.tsx b/src/components/campos/ContenidoInforme.tsx
+index 7610dfc..c3e3f22 100644
+--- a/src/components/campos/ContenidoInforme.tsx
++++ b/src/components/campos/ContenidoInforme.tsx
+@@ -29,7 +29,8 @@ export function ContenidoInforme({ value, onChange }: ContenidoInformeProps) {
+   const displayHtml = isHtmlMode ? rawHtml.replace(/&nbsp;/g, ' ') : rawHtml;
+ 
+   const handleContentChange = (content: string) => {
+-    const updatedArray = [{ ...data[0], content: content }];
++    // Solo se edita el primer bloque; el resto se conserva tal cual.
++    const updatedArray = [{ ...data[0], content: content }, ...(Array.isArray(data) ? data.slice(1) : [])];
+     onChange(updatedArray);
+   };
+ 
+diff --git a/src/components/shared/Editor.tsx b/src/components/shared/Editor.tsx
+index b2cffb5..533334f 100644
+--- a/src/components/shared/Editor.tsx
++++ b/src/components/shared/Editor.tsx
+@@ -16,11 +16,17 @@ interface EditorProps<T extends object> {
+   onCerrar: () => void;
+   onGuardado?: () => void;
+   extraBeforeActions?: ReactNode;
++  // Claves leidas en el GET que no estan en el formulario pero se reenvian en el PUT
++  // porque la API hace un UPDATE completo y, si faltan, las pone a null (p. ej. contenidos/componentes).
++  preserveFields?: string[];
+ }
+ 
+-export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions }: EditorProps<T>) {
++export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions, preserveFields }: EditorProps<T>) {
+   const [formData, setFormData] = useState<Partial<T>>({});
+   const [hasError, setHasError] = useState(false);
++  const [loadError, setLoadError] = useState(false);
++  const [loading, setLoading] = useState(false);
++  const [saving, setSaving] = useState(false);
+ 
+   const extractDateFromValue = (value: unknown): string | null => {
+     if (value === null || value === undefined) {
+@@ -84,10 +90,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+     if (idEdicion === null) {
+       setFormData({});
+       setHasError(false);
++      setLoadError(false);
++      setLoading(false);
+       return;
+     }
+ 
+     setHasError(false);
++    setLoadError(false);
++    setLoading(true);
+ 
+     fetch(`${endpoint}/${idEdicion}`, { headers: authHeaders() })
+       .then((res) => {
+@@ -116,9 +126,12 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+         }
+ 
+         setFormData(normalizedData as Partial<T>);
++        setLoading(false);
+       })
+       .catch(() => {
+-        setHasError(true);
++        // Sin datos cargados no se puede guardar: un PUT con el formulario vacio vaciaria el registro.
++        setLoadError(true);
++        setLoading(false);
+       });
+   }, [endpoint, idEdicion]);
+ 
+@@ -150,6 +163,8 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+     return undefined;
+   };
+ 
++  // Los espacios duros (&nbsp;) que mete el editor impiden que el texto del prologo haga saltos de linea en la web:
++  // se cambian por espacios normales. No se colapsan el resto de espacios ni saltos para no alterar el HTML.
+   const cleanContenidoInforme = (data: any) => {
+     if (!Array.isArray(data)) return data;
+ 
+@@ -158,12 +173,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+       content: item.content
+         ?.replace(/&nbsp;/g, ' ')
+         .replace(/\u00A0/g, ' ')
+-        .replace(/\s+/g, ' ')
+     }));
+   };
+ 
+   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+     e.preventDefault();
++    // Evita el doble envio (doble clic crearia dos registros en el alta).
++    if (loading || loadError || saving) return;
++    setSaving(true);
+     setHasError(false);
+ 
+     const metodo = idEdicion !== null ? 'PUT' : 'POST';
+@@ -185,6 +202,16 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+       return acc;
+     }, {});
+ 
++    // Al editar, reenviar las claves indicadas tal como llegaron en el GET para que el UPDATE completo no las vacie.
++    if (idEdicion !== null && preserveFields) {
++      const loaded = formData as Record<string, unknown>;
++      for (const key of preserveFields) {
++        if (!(key in cleanedFormData) && Object.prototype.hasOwnProperty.call(loaded, key)) {
++          cleanedFormData[key] = loaded[key];
++        }
++      }
++    }
++
+     const hasFechaField = fields.some((campo) => String(campo.name) === 'fecha');
+     const hasHoraField = fields.some((campo) => String(campo.name) === 'hora');
+ 
+@@ -224,6 +251,8 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+       onCerrar();
+     } catch {
+       setHasError(true);
++    } finally {
++      setSaving(false);
+     }
+   };
+ 
+@@ -231,6 +260,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-6">
+       <h3 className="text-lg font-bold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
+ 
++      {loadError && <div className="text-danger">No se pudo cargar el registro.</div>}
+       {hasError && <div className="text-danger">Error al guardar.</div>}
+ 
+       {fields.map((campo) => {
+@@ -380,7 +410,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+       {extraBeforeActions}
+ 
+       <div className="flex gap-2">
+-        <button type="submit" className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90">Guardar</button>
++        <button type="submit" disabled={loading || loadError || saving} className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60">{saving ? 'Guardando...' : 'Guardar'}</button>
+         <button type="button" onClick={onCerrar} className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover">Cancelar</button>
        </div>
-     </section>
-diff --git a/src/libs/clienteUrl.ts b/src/libs/clienteUrl.ts
+     </form>
+diff --git a/src/pages/modules/AplicacionesPage.tsx b/src/pages/modules/AplicacionesPage.tsx
+index e8cac6a..7512f2a 100644
+--- a/src/pages/modules/AplicacionesPage.tsx
++++ b/src/pages/modules/AplicacionesPage.tsx
+@@ -99,6 +99,7 @@ export default function AplicacionesPage() {
+               endpoint={API_ENDPOINTS.APLICACIONES}
+               saveEndpoint={API_ENDPOINTS.APLICACIONES_EDITOR}
+               fields={APLICACION_FIELDS}
++              preserveFields={["contenidos"]}
+               idEdicion={idEdicion}
+               onCerrar={cerrarEditor}
+               onGuardado={onGuardado}
+diff --git a/src/pages/modules/ConsultoriasPage.tsx b/src/pages/modules/ConsultoriasPage.tsx
+index 5ef4ffa..978ce1c 100644
+--- a/src/pages/modules/ConsultoriasPage.tsx
++++ b/src/pages/modules/ConsultoriasPage.tsx
+@@ -99,6 +99,7 @@ export default function ConsultoriasPage() {
+               endpoint={API_ENDPOINTS.CONSULTORIA_EDITOR_READ}
+               saveEndpoint={API_ENDPOINTS.CONSULTORIA_EDITOR}
+               fields={CONSULTORIA_FIELDS}
++              preserveFields={["contenidos"]}
+               idEdicion={idEdicion}
+               onCerrar={cerrarEditor}
+               onGuardado={onGuardado}
+diff --git a/src/pages/modules/HistoriasPage.tsx b/src/pages/modules/HistoriasPage.tsx
+index ba695f7..fb3eab1 100644
+--- a/src/pages/modules/HistoriasPage.tsx
++++ b/src/pages/modules/HistoriasPage.tsx
+@@ -131,6 +131,7 @@ export default function HistoriasClientesPage() {
+               endpoint={API_ENDPOINTS.HISTORIAS}
+               saveEndpoint={API_ENDPOINTS.HISTORIAS_EDITOR}
+               fields={HISTORIACLIENTE_FIELDS_OPTIONS}
++              preserveFields={["componentes"]}
+               idEdicion={idEdicion}
+               onCerrar={cerrarEditor}
+               onGuardado={onGuardado}
+````
+
+</details>
+
+<details><summary><b>editor.store.normapro.app</b> · <code>fix/editor-mensajes-y-listados</code> · 23 ficheros</summary>
+
+- 73a5588 fix(editor): los avisos de eliminar de soluciones por ámbito y por sector nombran el registro, y el listado sin resultados acaba en punto
+- dc43f64 fix(editor): tildes y «FAQ» en los avisos de eliminar con el error de la API
+- 24a44e6 fix(editor): se pide confirmación antes de eliminar un bloque de la landing
+- 22f5a65 fix(editor): un listado vacío sin búsqueda muestra «No hay registros.»
+- df223e8 fix(editor): los listados y selectores de clientes, testimonios, historias y packs muestran todos los registros (maxItems=1000)
+- 5cb68dc fix(editor): al guardar o eliminar se muestra el código y el mensaje de la API, y si la sesión caducó se pide volver a entrar
+
+````diff
+diff --git a/src/components/campos/ComponentesJsonEditor.tsx b/src/components/campos/ComponentesJsonEditor.tsx
+index 4393184..113303e 100644
+--- a/src/components/campos/ComponentesJsonEditor.tsx
++++ b/src/components/campos/ComponentesJsonEditor.tsx
+@@ -493,7 +493,11 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
+             <button
+               type="button"
+               className="rounded-md border border-border px-3 py-1.5 text-sm text-danger hover:bg-danger/10"
+-              onClick={() => removeBloque(selectedIndex)}
++              onClick={() => {
++                if (window.confirm(`Vas a eliminar el bloque "${selected.tipo || "Sin tipo"}". ¿Continuar?`)) {
++                  removeBloque(selectedIndex);
++                }
++              }}
+             >
+               Eliminar
+             </button>
+diff --git a/src/components/shared/Editor.tsx b/src/components/shared/Editor.tsx
+index 533334f..0234c0e 100644
+--- a/src/components/shared/Editor.tsx
++++ b/src/components/shared/Editor.tsx
+@@ -7,6 +7,7 @@ import { ContenidoInforme } from '../campos/ContenidoInforme';
+ import { IndiceInformeEditor } from '../campos/IndiceInformeEditor';
+ import { AutoresInformeEditor } from '../campos/AutoresInformeEditor';
+ import { ComponentesJsonEditor } from '../campos/ComponentesJsonEditor';
++import { describeApiError } from './apiError';
+ 
+ interface EditorProps<T extends object> {
+   endpoint: string;
+@@ -27,6 +28,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+   const [loadError, setLoadError] = useState(false);
+   const [loading, setLoading] = useState(false);
+   const [saving, setSaving] = useState(false);
++  const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
+ 
+   const extractDateFromValue = (value: unknown): string | null => {
+     if (value === null || value === undefined) {
+@@ -242,14 +244,15 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+       });
+ 
+       if (!res.ok) {
+-        const errorMsg = await res.text();
+-        console.error("ERROR DEL BACKEND:", errorMsg);
+-        throw new Error('save_failed');
++        setSaveErrorMsg(await describeApiError(res, 'Error al guardar'));
++        setHasError(true);
++        return;
+       }
+ 
+       onGuardado?.();
+       onCerrar();
+     } catch {
++      setSaveErrorMsg(null);
+       setHasError(true);
+     } finally {
+       setSaving(false);
+@@ -261,7 +264,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+       <h3 className="text-lg font-bold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
+ 
+       {loadError && <div className="text-danger">No se pudo cargar el registro.</div>}
+-      {hasError && <div className="text-danger">Error al guardar.</div>}
++      {hasError && <div className="text-danger">{saveErrorMsg ?? 'Error al guardar.'}</div>}
+ 
+       {fields.map((campo) => {
+         const valorActual = getFieldValue(campo.name);
+diff --git a/src/components/shared/ListaRecurso.tsx b/src/components/shared/ListaRecurso.tsx
+index 37cf27b..2a1e548 100644
+--- a/src/components/shared/ListaRecurso.tsx
++++ b/src/components/shared/ListaRecurso.tsx
+@@ -179,7 +179,7 @@ export function ListaRecurso<T extends object>({
+             ) : (
+               <tr>
+                 <td colSpan={3} className="px-6 py-10 text-center text-sm text-text-muted">
+-                  No se encontraron resultados para "{searchTerm}"
++                  {searchTerm.trim() ? `No se encontraron resultados para "${searchTerm}".` : 'No hay registros.'}
+                 </td>
+               </tr>
+             )}
+diff --git a/src/components/shared/apiError.ts b/src/components/shared/apiError.ts
 new file mode 100644
-index 0000000..6e2ba53
+index 0000000..79cfeae
 --- /dev/null
-+++ b/src/libs/clienteUrl.ts
-@@ -0,0 +1,7 @@
-+// Un cliente solo lleva enlace si tiene una web real. La API devuelve `url: ''`
-+// para los clientes sin web (y datos antiguos aún traen http://localhost:3000).
-+export const clienteTieneWeb = (url?: string | null): boolean => {
-+  const limpia = url?.trim();
-+  if (!limpia) return false;
-+  return !/^(https?:\/\/)?(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(limpia);
-+};
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/crear-solucion-id-vacio</code> · 0 ficheros</summary>
-
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/slug-ambito-sin-sector</code> · 0 ficheros</summary>
-
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/editor-jwt-scope</code> · 0 ficheros</summary>
-
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/e5-cors-api-docs</code> · 0 ficheros</summary>
-
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>api-store.normapro.app</b> · <code>fix/swagger-yaml</code> · 0 ficheros</summary>
-
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>editor.store.normapro.app</b> · <code>erratas</code> · 2 ficheros</summary>
-
-- b71ac03 fix(textos): «Informe sin título» y «Descripción demo» con tilde
-
-````diff
-diff --git a/src/app/sites/normapro/historias/[historia]/page.tsx b/src/app/sites/normapro/historias/[historia]/page.tsx
-index d7518d3..3db5ee4 100644
---- a/src/app/sites/normapro/historias/[historia]/page.tsx
-+++ b/src/app/sites/normapro/historias/[historia]/page.tsx
-@@ -30,7 +30,7 @@ type ClientePayload = {
- };
++++ b/src/components/shared/apiError.ts
+@@ -0,0 +1,29 @@
++// Construye el mensaje para el usuario a partir de una respuesta de error de la API.
++// La API responde { message } en 400/401/404 y { error } en 500.
++export async function describeApiError(res: Response, prefix: string): Promise<string> {
++  if (res.status === 401) {
++    return `${prefix}: la sesión ha caducado, vuelve a iniciar sesión.`;
++  }
++
++  let detail = '';
++  try {
++    const text = await res.text();
++    console.error('ERROR DEL BACKEND:', res.status, text);
++    try {
++      const body = JSON.parse(text) as Record<string, unknown>;
++      const error = body?.error as Record<string, unknown> | string | undefined;
++      const candidate =
++        body?.message ??
++        (typeof error === 'string' ? error : error?.message ?? error?.sqlMessage);
++      if (typeof candidate === 'string') {
++        detail = candidate.trim();
++      }
++    } catch {
++      // Respuesta sin JSON: solo se muestra el codigo.
++    }
++  } catch {
++    // Sin cuerpo legible.
++  }
++
++  return detail ? `${prefix} (${res.status}): ${detail}` : `${prefix} (${res.status}).`;
++}
+diff --git a/src/pages/modules/ActualidadPage.tsx b/src/pages/modules/ActualidadPage.tsx
+index d7de492..f71edf1 100644
+--- a/src/pages/modules/ActualidadPage.tsx
++++ b/src/pages/modules/ActualidadPage.tsx
+@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
+ import Header from "../../components/layout/Header";
+ import { ListaRecurso } from "../../components/shared/ListaRecurso";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import API_ENDPOINTS from "../../config/api";
+ import { getEditorToken } from "../../auth/session";
+ import type { Actualidad } from "../../types/actualidad";
+@@ -29,7 +30,7 @@ export default function ActualidadPage() {
  
- const FALLBACK_HISTORIA_NOMBRE = 'Historia demo';
--const FALLBACK_HISTORIA_DESCRIPCION = 'Descripcion demo';
-+const FALLBACK_HISTORIA_DESCRIPCION = 'Descripción demo';
- const FALLBACK_CLIENTE_NOMBRE = 'Cliente demo';
- const FALLBACK_CLIENTE_LOGO = 'NormaPro_Horizontal_Color@2x.png';
+     const cargarPacks = async () => {
+       try {
+-        const res = await fetch(`${API_ENDPOINTS.LISTPACKS}?maxItems=50`);
++        const res = await fetch(`${API_ENDPOINTS.LISTPACKS}?maxItems=1000`);
+         if (!res.ok) throw new Error("Error en red");
+         const packs = await res.json();
  
-diff --git a/src/app/sites/normapro/informes/[informe]/page.tsx b/src/app/sites/normapro/informes/[informe]/page.tsx
-index f2dd70d..dc2d4dc 100644
---- a/src/app/sites/normapro/informes/[informe]/page.tsx
-+++ b/src/app/sites/normapro/informes/[informe]/page.tsx
-@@ -231,7 +231,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
- 		);
- 	}
+@@ -90,7 +91,8 @@ export default function ActualidadPage() {
+       });
  
--	const titulo = data.titulo?.trim() || "Informe sin titulo";
-+	const titulo = data.titulo?.trim() || "Informe sin título";
- 	const prologoItems = data.prologoSafe;
- 	const prologoHtml = data.prologoHtmlSafe;
- 	const indiceItems = data.indiceSafe;
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar la noticia"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/AmbitosPage.tsx b/src/pages/modules/AmbitosPage.tsx
+index 912d062..a02162b 100644
+--- a/src/pages/modules/AmbitosPage.tsx
++++ b/src/pages/modules/AmbitosPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Ambito } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ 
+ const AMBITO_FIELDS: CampoEsquema<Ambito>[] = [
+@@ -56,7 +57,8 @@ export default function AmbitosPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el ámbito"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/AplicacionesPage.tsx b/src/pages/modules/AplicacionesPage.tsx
+index 7512f2a..b0d01bf 100644
+--- a/src/pages/modules/AplicacionesPage.tsx
++++ b/src/pages/modules/AplicacionesPage.tsx
+@@ -6,6 +6,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Aplicacion } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ 
+ const APLICACION_FIELDS: CampoEsquema<Aplicacion>[] = [
+@@ -67,7 +68,8 @@ export default function AplicacionesPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar la aplicación"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/BeneficiosPage.tsx b/src/pages/modules/BeneficiosPage.tsx
+index a8849f3..2d436df 100644
+--- a/src/pages/modules/BeneficiosPage.tsx
++++ b/src/pages/modules/BeneficiosPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Beneficio } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ import { getEditorToken } from "../../auth/session";
+ 
+@@ -64,12 +65,13 @@ export default function BeneficiosPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el beneficio"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar el ámbito.");
++      window.alert("No se pudo eliminar el beneficio.");
+     }
+   };
+ 
+diff --git a/src/pages/modules/CaracteristicaPage.tsx b/src/pages/modules/CaracteristicaPage.tsx
+index 8c58cf1..da5767c 100644
+--- a/src/pages/modules/CaracteristicaPage.tsx
++++ b/src/pages/modules/CaracteristicaPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Caracteristica } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+@@ -63,7 +64,8 @@ export default function ProblemasPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar la característica"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/CasosDeUsoPage.tsx b/src/pages/modules/CasosDeUsoPage.tsx
+index c0dff87..560962a 100644
+--- a/src/pages/modules/CasosDeUsoPage.tsx
++++ b/src/pages/modules/CasosDeUsoPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { CasosDeUso } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+@@ -62,7 +63,8 @@ export default function CasosDeUsoPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el caso de uso"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/ClientePage.tsx b/src/pages/modules/ClientePage.tsx
+index 717b40e..4a94dd8 100644
+--- a/src/pages/modules/ClientePage.tsx
++++ b/src/pages/modules/ClientePage.tsx
+@@ -2,6 +2,7 @@ import { useState } from "react";
+ import Header from "../../components/layout/Header";
+ import { ListaRecurso } from "../../components/shared/ListaRecurso";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import API_ENDPOINTS from "../../config/api";
+ import { getEditorToken } from "../../auth/session";
+ import type { Cliente } from "../../types/cliente";
+@@ -59,7 +60,8 @@ export default function ClientesPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el cliente"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+@@ -79,7 +81,7 @@ export default function ClientesPage() {
+         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+           {modo === "listado" ? (
+             <ListaRecurso<Cliente>
+-              endpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=50`}
++              endpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
+               titleField="description"
+               onAdd={abrirCrear}
+               onEdit={abrirEditar}
+diff --git a/src/pages/modules/ConsultoriasPage.tsx b/src/pages/modules/ConsultoriasPage.tsx
+index 978ce1c..e1e0976 100644
+--- a/src/pages/modules/ConsultoriasPage.tsx
++++ b/src/pages/modules/ConsultoriasPage.tsx
+@@ -6,6 +6,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Consultoria } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ 
+ const CONSULTORIA_FIELDS: CampoEsquema<Consultoria>[] = [
+@@ -67,7 +68,8 @@ export default function ConsultoriasPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar la consultoría"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/EventosPage.tsx b/src/pages/modules/EventosPage.tsx
+index f723c33..53e3dd1 100644
+--- a/src/pages/modules/EventosPage.tsx
++++ b/src/pages/modules/EventosPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Evento } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ 
+ const EVENTO_FIELDS: CampoEsquema<Evento>[] = [
+@@ -56,7 +57,8 @@ export default function EventosPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el evento"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/FaqPage.tsx b/src/pages/modules/FaqPage.tsx
+index 96e6159..9175a8d 100644
+--- a/src/pages/modules/FaqPage.tsx
++++ b/src/pages/modules/FaqPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Faq } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+@@ -63,7 +64,8 @@ export default function FaqPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar la FAQ"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/HistoriasPage.tsx b/src/pages/modules/HistoriasPage.tsx
+index fb3eab1..28691e4 100644
+--- a/src/pages/modules/HistoriasPage.tsx
++++ b/src/pages/modules/HistoriasPage.tsx
+@@ -6,6 +6,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { HistoriaCliente } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ 
+ const HISTORIACLIENTE_FIELDS: CampoEsquema<HistoriaCliente>[] = [
+@@ -29,7 +30,7 @@ export default function HistoriasClientesPage() {
+ 
+     const cargarPacks = async () => {
+       try {
+-        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=50`);
++        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=1000`);
+         if (!res.ok) throw new Error("Error en red");
+         const packs = await res.json();
+ 
+@@ -99,7 +100,8 @@ export default function HistoriasClientesPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar la historia"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+@@ -119,7 +121,7 @@ export default function HistoriasClientesPage() {
+         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+           {modo === "listado" ? (
+             <ListaRecurso<HistoriaCliente>
+-              endpoint={API_ENDPOINTS.HISTORIAS}
++              endpoint={`${API_ENDPOINTS.HISTORIAS}?maxItems=1000`}
+               titleField="nombre"
+               onAdd={abrirCrear}
+               onEdit={abrirEditar}
+diff --git a/src/pages/modules/InformesPage.tsx b/src/pages/modules/InformesPage.tsx
+index af6ce5f..cca5a9b 100644
+--- a/src/pages/modules/InformesPage.tsx
++++ b/src/pages/modules/InformesPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Informe } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ 
+ const INFORME_FIELDS: CampoEsquema<Informe>[] = [
+@@ -61,7 +62,8 @@ export default function InformesPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el informe"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/PacksPage.tsx b/src/pages/modules/PacksPage.tsx
+index 1a8d932..e291d86 100644
+--- a/src/pages/modules/PacksPage.tsx
++++ b/src/pages/modules/PacksPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Pack } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+@@ -130,7 +131,8 @@ export default function PacksPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el pack"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/ProblemasPage.tsx b/src/pages/modules/ProblemasPage.tsx
+index 74a422b..f7e6657 100644
+--- a/src/pages/modules/ProblemasPage.tsx
++++ b/src/pages/modules/ProblemasPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Problema } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+@@ -62,7 +63,8 @@ export default function ProblemasPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el problema"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/SectoresPage.tsx b/src/pages/modules/SectoresPage.tsx
+index 55784c4..6a9a6cf 100644
+--- a/src/pages/modules/SectoresPage.tsx
++++ b/src/pages/modules/SectoresPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Sector } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+@@ -61,7 +62,8 @@ export default function SectoresPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el sector"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+@@ -117,7 +119,7 @@ export default function SectoresPage() {
+                     description="Selecciona los clientes relacionados con este sector."
+                     createModeMessage="Guarda el sector primero para poder relacionarlo con clientes."
+                     entityId={idSectorActual}
+-                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=100`}
++                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
+                     relationEndpointBase={`${API_ENDPOINTS.SECTORES_EDITOR}/clientes`}
+                     token={getEditorToken()}
+                     optionIdField="id_cliente"
+diff --git a/src/pages/modules/SolucionesAmbitosPage.tsx b/src/pages/modules/SolucionesAmbitosPage.tsx
+index 730475b..0ccf9ce 100644
+--- a/src/pages/modules/SolucionesAmbitosPage.tsx
++++ b/src/pages/modules/SolucionesAmbitosPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Solucion } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+@@ -114,7 +115,7 @@ export default function SolucionesPage() {
+     if (!item) return;
+ 
+     const compositeId = `${item.id_solucion}-${item.id_ambito}`;
+-    const confirmar = window.confirm("Vas a eliminar esta solución. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta solución-ámbito. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+     if (!confirmar) return;
+ 
+     const token = getEditorToken();
+@@ -124,10 +125,13 @@ export default function SolucionesPage() {
+         headers: token ? { Authorization: `Bearer ${token}` } : {},
+       });
+ 
+-      if (!res.ok) throw new Error();
++      if (!res.ok) {
++        window.alert(await describeApiError(res, "No se pudo eliminar la solución-ámbito"));
++        return;
++      }
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar.");
++      window.alert("No se pudo eliminar la solución-ámbito.");
+     }
+   };
+ 
+@@ -209,7 +213,7 @@ export default function SolucionesPage() {
+                     description="Selecciona los clientes asociados a esta solución por ámbito."
+                     createModeMessage="Guarda la solución-ámbito primero para poder relacionarla con clientes."
+                     entityId={idSolucionAmbitoActual}
+-                    catalogEndpoint={API_ENDPOINTS.CLIENTES}
++                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
+                     relationEndpointBase={`${API_ENDPOINTS.SOLUCIONES_EDITOR}/soluciones-ambitos/relaciones/clientes`}
+                     token={getEditorToken()}
+                     optionIdField="id_cliente"
+diff --git a/src/pages/modules/SolucionesAmbitosSectoresPage.tsx b/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
+index 028ae9b..00dfea1 100644
+--- a/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
++++ b/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Solucion } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+@@ -127,7 +128,7 @@ export default function SolucionesPage() {
+     if (!item) return;
+ 
+     const compositeId = `${item.id_solucion}-${item.id_ambito}-${item.id_sector}`;
+-    const confirmar = window.confirm("Vas a eliminar esta solución. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
++    const confirmar = window.confirm("Vas a eliminar esta solución-ámbito-sector. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+     if (!confirmar) return;
+ 
+     const token = getEditorToken();
+@@ -137,10 +138,13 @@ export default function SolucionesPage() {
+         headers: token ? { Authorization: `Bearer ${token}` } : {},
+       });
+ 
+-      if (!res.ok) throw new Error();
++      if (!res.ok) {
++        window.alert(await describeApiError(res, "No se pudo eliminar la solución-ámbito-sector"));
++        return;
++      }
+       setReloadKey((prev) => prev + 1);
+     } catch {
+-      window.alert("No se pudo eliminar.");
++      window.alert("No se pudo eliminar la solución-ámbito-sector.");
+     }
+   };
+ 
+@@ -222,7 +226,7 @@ export default function SolucionesPage() {
+                     description="Selecciona los clientes asociados a esta solución por ámbito y sector."
+                     createModeMessage="Guarda la solución-ámbito-sector primero para poder relacionarla con clientes."
+                     entityId={idSolucionAmbitoSectorActual}
+-                    catalogEndpoint={API_ENDPOINTS.CLIENTES}
++                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
+                     relationEndpointBase={`${API_ENDPOINTS.SOLUCIONES_EDITOR}/soluciones-ambitos-sectores/relaciones/clientes`}
+                     token={getEditorToken()}
+                     optionIdField="id_cliente"
+diff --git a/src/pages/modules/SolucionesPage.tsx b/src/pages/modules/SolucionesPage.tsx
+index 969ae36..dbd4b0c 100644
+--- a/src/pages/modules/SolucionesPage.tsx
++++ b/src/pages/modules/SolucionesPage.tsx
+@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
+ import type { Solucion } from "../../types";
+ import type { CampoEsquema } from "../../types/editor";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ import { getEditorToken } from "../../auth/session";
+ 
+@@ -84,7 +85,8 @@ export default function SolucionesPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar la solución"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+diff --git a/src/pages/modules/TestimoniosPage.tsx b/src/pages/modules/TestimoniosPage.tsx
+index 944a54f..6430ef6 100644
+--- a/src/pages/modules/TestimoniosPage.tsx
++++ b/src/pages/modules/TestimoniosPage.tsx
+@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
+ import Header from "../../components/layout/Header";
+ import { ListaRecurso } from "../../components/shared/ListaRecurso";
+ import { Editor } from "../../components/shared/Editor";
++import { describeApiError } from "../../components/shared/apiError";
+ import API_ENDPOINTS from "../../config/api";
+ import { getEditorToken } from "../../auth/session";
+ import type { CampoEsquema } from "../../types/editor";
+@@ -25,7 +26,7 @@ export default function TestimoniosPage() {
+ 
+     const cargarClientes = async () => {
+       try {
+-        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=50`);
++        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=1000`);
+         if (!res.ok) throw new Error("Error en red");
+         const packs = await res.json();
+ 
+@@ -86,7 +87,8 @@ export default function TestimoniosPage() {
+       });
+ 
+       if (!res.ok) {
+-        throw new Error("delete_failed");
++        window.alert(await describeApiError(res, "No se pudo eliminar el testimonio"));
++        return;
+       }
+ 
+       setReloadKey((prev) => prev + 1);
+@@ -106,7 +108,7 @@ export default function TestimoniosPage() {
+         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+           {modo === "listado" ? (
+             <ListaRecurso<Testimonio>
+-              endpoint={`${API_ENDPOINTS.TESTIMONIOS}?maxItems=50`}
++              endpoint={`${API_ENDPOINTS.TESTIMONIOS}?maxItems=1000`}
+               titleField="persona"
+               onAdd={abrirCrear}
+               onEdit={abrirEditar}
 ````
 
 </details>
 
-<details><summary><b>editor.store.normapro.app</b> · <code>fix/editor-no-perder-datos</code> · 0 ficheros</summary>
+<details><summary><b>editor.store.normapro.app</b> · <code>fix/editor-formularios</code> · 5 ficheros</summary>
 
-
-
-````diff
-
-````
-
-</details>
-
-<details><summary><b>editor.store.normapro.app</b> · <code>fix/editor-mensajes-y-listados</code> · 0 ficheros</summary>
-
-
+- 66142a9 fix(editor): una fecha sin hora (noticias) se envía como fecha local aunque no se haya tocado, y el textarea bloqueado se ve atenuado como el resto
+- ad3535d fix(editor): tildes en los avisos de eliminar y de JSON inválido
+- cb51ccb fix(editor): las categorías de noticias se escriben «Medioambiente» y «Digitalización»
+- e91bb9d fix(editor): el slug de una noticia solo se indica al crearla (al editar la API no lo cambia)
+- 955f29d fix(editor): en soluciones por ámbito y por sector, la solución, el ámbito y el sector solo se eligen al crear
+- 0cd5942 fix(editor): las fechas se muestran y se guardan en hora local, sin perder un día al reabrir eventos y noticias
 
 ````diff
-
-````
-
-</details>
-
-<details><summary><b>editor.store.normapro.app</b> · <code>fix/editor-formularios</code> · 0 ficheros</summary>
-
-
-
-````diff
-
+diff --git a/src/components/shared/Editor.tsx b/src/components/shared/Editor.tsx
+index 0234c0e..f0683f4 100644
+--- a/src/components/shared/Editor.tsx
++++ b/src/components/shared/Editor.tsx
+@@ -30,6 +30,15 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+   const [saving, setSaving] = useState(false);
+   const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
+ 
++  // Fecha en hora local (como la hora, que se lee con getHours): si se cortara la cadena UTC,
++  // una fecha guardada a primera hora se mostraria (y se volveria a guardar) con un dia menos.
++  const toLocalDateString = (date: Date): string => {
++    const yyyy = date.getFullYear();
++    const mm = String(date.getMonth() + 1).padStart(2, '0');
++    const dd = String(date.getDate()).padStart(2, '0');
++    return `${yyyy}-${mm}-${dd}`;
++  };
++
+   const extractDateFromValue = (value: unknown): string | null => {
+     if (value === null || value === undefined) {
+       return null;
+@@ -37,6 +46,16 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+ 
+     if (typeof value === 'string') {
+       const trimmed = value.trim();
++
++      // Fecha con hora y zona (p. ej. "2026-05-09T22:00:00.000Z"): se pasa a la fecha local.
++      if (/\d{2}:\d{2}/.test(trimmed) && /(Z|[+-]\d{2}:?\d{2})$/i.test(trimmed)) {
++        const parsedWithZone = new Date(trimmed);
++        if (!Number.isNaN(parsedWithZone.getTime())) {
++          return toLocalDateString(parsedWithZone);
++        }
++      }
++
++      // Sin zona ("2026-05-10" o "2026-05-10 10:00:00"): ya es la fecha local, se toma tal cual.
+       const isoLike = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+       if (isoLike) {
+         return isoLike[1];
+@@ -44,14 +63,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+ 
+       const parsed = new Date(trimmed);
+       if (!Number.isNaN(parsed.getTime())) {
+-        return parsed.toISOString().slice(0, 10);
++        return toLocalDateString(parsed);
+       }
+ 
+       return null;
+     }
+ 
+     if (value instanceof Date && !Number.isNaN(value.getTime())) {
+-      return value.toISOString().slice(0, 10);
++      return toLocalDateString(value);
+     }
+ 
+     return null;
+@@ -217,6 +236,19 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+     const hasFechaField = fields.some((campo) => String(campo.name) === 'fecha');
+     const hasHoraField = fields.some((campo) => String(campo.name) === 'hora');
+ 
++    // Las fechas sin hora se envian como YYYY-MM-DD en hora local, no con la zona en la que llegaron del GET.
++    for (const campo of fields) {
++      const key = String(campo.name);
++      if (campo.type !== 'date' || (key === 'fecha' && hasHoraField)) {
++        continue;
++      }
++
++      const normalizedDate = extractDateFromValue(cleanedFormData[key]);
++      if (normalizedDate) {
++        cleanedFormData[key] = normalizedDate;
++      }
++    }
++
+     if (hasFechaField && hasHoraField) {
+       const fechaRaw = cleanedFormData.fecha;
+       const horaRaw = cleanedFormData.hora;
+@@ -279,26 +311,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+           }
+ 
+           if (campo.type === 'date') {
+-            if (typeof valorActual === 'string') {
+-              const trimmed = valorActual.trim();
+-              const isoLike = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+-              if (isoLike) {
+-                return isoLike[1];
+-              }
+-
+-              const parsed = new Date(trimmed);
+-              if (!Number.isNaN(parsed.getTime())) {
+-                return parsed.toISOString().slice(0, 10);
+-              }
+-
+-              return '';
+-            }
+-
+-            if (valorActual instanceof Date && !Number.isNaN(valorActual.getTime())) {
+-              return valorActual.toISOString().slice(0, 10);
+-            }
+-
+-            return '';
++            return extractDateFromValue(valorActual) ?? '';
+           }
+ 
+           if (campo.type === 'time') {
+@@ -339,19 +352,24 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+           }
+         })();
+ 
++        const bloqueado = Boolean(campo.soloAlCrear) && idEdicion !== null;
++
+         return (
+           <div key={String(campo.name)} className="flex flex-col gap-1">
+             <label className="text-sm font-bold text-text-secondary">{campo.label}</label>
++            {bloqueado && <span className="text-xs text-text-muted">Solo se puede indicar al crear el registro.</span>}
+             {campo.type === 'textarea' ? (
+               <textarea
+-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
++                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
+                 value={safeString}
++                disabled={bloqueado}
+                 onChange={(e) => handleChange(campo.name, e.target.value)}
+               />
+             ) : campo.type === 'select' ? (
+               <select
+-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
++                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
+                 value={safeString}
++                disabled={bloqueado}
+                 onChange={(e) => handleChange(campo.name, e.target.value)}
+               >
+                 <option value="">Selecciona una opción</option>
+@@ -401,8 +419,9 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
+             ) : (
+               <input
+                 type={campo.type}
+-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
++                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
+                 value={safeString}
++                disabled={bloqueado}
+                 onChange={(e) => handleChange(campo.name, e.target.value)}
+               />
+             )}
+diff --git a/src/pages/modules/ActualidadPage.tsx b/src/pages/modules/ActualidadPage.tsx
+index f71edf1..5ed199d 100644
+--- a/src/pages/modules/ActualidadPage.tsx
++++ b/src/pages/modules/ActualidadPage.tsx
+@@ -10,9 +10,9 @@ import type { CampoEsquema } from "../../types/editor";
+ 
+ const ACTUALIDAD_FIELDS: CampoEsquema<Actualidad>[] = [
+   { name: "title", label: "Título", type: "text" },
+-  { name: "slug", label: "Slug", type: "text" },
++  { name: "slug", label: "Slug", type: "text", soloAlCrear: true }, // La API no cambia el slug al editar
+   { name: "fecha", label: "Fecha", type: "date" },
+-  { name: "categoria", label: "Categoría", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Mediambiente', 'Digitalizacion', 'Formación', 'Industria', 'Seguridad alimentaria'] },
++  { name: "categoria", label: "Categoría", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Medioambiente', 'Digitalización', 'Formación', 'Industria', 'Seguridad alimentaria'] },
+   { name: "id_pack", label: "Pack", type: "select" },
+   { name: "id_soluciones", label: "Id soluciones", type: "text" },
+   { name: "imagen", label: "Imagen", type: "text" },
+diff --git a/src/pages/modules/SolucionesAmbitosPage.tsx b/src/pages/modules/SolucionesAmbitosPage.tsx
+index 0ccf9ce..794143d 100644
+--- a/src/pages/modules/SolucionesAmbitosPage.tsx
++++ b/src/pages/modules/SolucionesAmbitosPage.tsx
+@@ -10,8 +10,8 @@ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+ const SOLUCIONAMBITO_FIELDS: CampoEsquema<Solucion>[] = [
+-  { name: "id_solucion", label: "Solución", type: "select", options: [] },
+-  { name: "id_ambito", label: "Ámbito", type: "select", options: [] },
++  { name: "id_solucion", label: "Solución", type: "select", options: [], soloAlCrear: true },
++  { name: "id_ambito", label: "Ámbito", type: "select", options: [], soloAlCrear: true },
+   { name: "description", label: "Nombre", type: "text" },
+   { name: "title", label: "Título", type: "text" },
+   { name: "subtitle", label: "Subtítulo", type: "text" },
+diff --git a/src/pages/modules/SolucionesAmbitosSectoresPage.tsx b/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
+index 00dfea1..4c6d4f6 100644
+--- a/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
++++ b/src/pages/modules/SolucionesAmbitosSectoresPage.tsx
+@@ -10,9 +10,9 @@ import { getEditorToken } from "../../auth/session";
+ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+ 
+ const SOLUCIONAMBITOSECTOR_FIELDS: CampoEsquema<Solucion>[] = [
+-  { name: "id_solucion", label: "Solución", type: "select", options: [] },
+-  { name: "id_ambito", label: "Ámbito", type: "select", options: [] },
+-  { name: "id_sector", label: "Sector", type: "select", options: [] },
++  { name: "id_solucion", label: "Solución", type: "select", options: [], soloAlCrear: true },
++  { name: "id_ambito", label: "Ámbito", type: "select", options: [], soloAlCrear: true },
++  { name: "id_sector", label: "Sector", type: "select", options: [], soloAlCrear: true },
+   { name: "description", label: "Nombre", type: "text" },
+   { name: "title", label: "Título", type: "text" },
+   { name: "subtitle", label: "Subtítulo", type: "text" },
+diff --git a/src/types/editor.ts b/src/types/editor.ts
+index 3143d43..9238503 100644
+--- a/src/types/editor.ts
++++ b/src/types/editor.ts
+@@ -23,6 +23,7 @@ export interface CampoEsquema<T> {
+   type: "text" | "textarea" | "number" | "date" | "time" | "select" | "multiselect" | "paragraphs" | "contenido_informe" | "indice_informe" | "autores_informe" | "componentes_json";
+   options?: string[]; // Solo para selects y multiselects
+   componentLibrary?: ComponentLibraryItem[];
++  soloAlCrear?: boolean; // Editable solo en el alta; al editar se muestra deshabilitado
+ }
+ 
+ export interface RecursoConfig<T> {
 ````
 
 </details>
