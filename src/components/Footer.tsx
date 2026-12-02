@@ -243,7 +243,7 @@ acepta_politica: aceptaNewsletter,
 
 					{/* Texto legal */}
 					<div className="mt-6 pt-6 md:pt-0 flex flex-col md:flex-row text-center md:text-left justify-between items-center md:items-start gap-4 text-xs text-gray-500">
-						<p className="flex flex-row flex-wrap justify-center gap-x-6 gap-y-2 md:gap-10 order-1">
+						<p className="flex flex-row flex-wrap md:flex-nowrap justify-center gap-x-6 gap-y-2 md:gap-10 order-1">
 							<Link href="/aviso-legal" className="underline whitespace-nowrap">Aviso legal</Link>
 							<Link href="/politica-de-privacidad" className="underline whitespace-nowrap">Política de privacidad</Link>
 							<Link href="/politica-de-cookies-ue" className="underline whitespace-nowrap">Política de cookies</Link>

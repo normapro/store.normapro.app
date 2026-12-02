@@ -246,15 +246,15 @@ const Footer = () => {
                 {/* Certificaciones */}
                 <div className="grid grid-cols-2 place-items-center gap-6 md:flex md:flex-wrap md:items-center md:gap-15">
                     {[
-                        "Grupo 4494@2x.png",
-                        "Grupo 4506@2x.png",
-                        "Grupo 4502@2x.png",
-                        "Grupo 4498@2x.png"
-                    ].map((img, i) => (
+                        { img: "Grupo 4494@2x.png", alt: "AENOR Gestión de la calidad ISO 9001" },
+                        { img: "Grupo 4506@2x.png", alt: "AENOR Seguridad y salud en el trabajo ISO 45001" },
+                        { img: "Grupo 4502@2x.png", alt: "AENOR Seguridad de la información ISO/IEC 27001" },
+                        { img: "Grupo 4498@2x.png", alt: "IQNet Certified Management System" }
+                    ].map((sello) => (
                         <Image
-                            key={i}
-                            src={`/footer/${img}`}
-                            alt={`Certificación ${i}`}
+                            key={sello.img}
+                            src={`/footer/${sello.img}`}
+                            alt={sello.alt}
                             width={104}
                             height={87}
                         />
@@ -265,7 +265,7 @@ const Footer = () => {
                 <div className="hidden md:block w-[2px] h-[95px] bg-gray-300" />
 
                 {/* Miembros de */}
-                <div className="flex flex-col items-start">
+                <div className="flex flex-col items-center">
                     <span className="font-extralight text-[11px] text-gray-600 ">Somos miembros de</span><br />
                     <div className="flex items-center gap-10">
 
@@ -286,33 +286,33 @@ const Footer = () => {
             </div>
 
             {/* Texto legal */}
-            <div className="mt-6 flex flex-row text-center justify-between text-xs text-gray-500">
+            <div className="mt-6 flex flex-col md:flex-row text-center md:text-left justify-between items-center md:items-start gap-4 text-xs text-gray-500">
                 <p>
                     © Instituto de Innovación, Ciencia y Empresa
                 </p>
-                <p className="grid grid-cols-3 gap-10">
+                <p className="flex flex-row flex-wrap md:flex-nowrap justify-center gap-x-6 gap-y-2 md:gap-10">
                     <Link
                         href="https://www.normapro.es/aviso-legal?ref=instituto"
                         target="_blank" rel="noopener noreferrer"
-                        className="hover:underline"
+                        className="underline whitespace-nowrap"
                     >
                         Aviso Legal
                     </Link>
                     <Link
                         href="https://www.normapro.es/politica-de-privacidad?ref=instituto"
                         target="_blank" rel="noopener noreferrer"
-                        className="hover:underline"
+                        className="underline whitespace-nowrap"
                     >
                         Política de privacidad
                     </Link>
                     <Link
                         href="https://www.normapro.es/politica-de-cookies-ue?ref=instituto"
                         target="_blank" rel="noopener noreferrer"
-                        className="hover:underline"
+                        className="underline whitespace-nowrap"
                     >
                         Política de cookies
                     </Link>
-                    <CookieSettingsLink className="hover:underline" />
+                    <CookieSettingsLink className="underline whitespace-nowrap" />
                 </p>
             </div>
         </div>
