@@ -36,6 +36,7 @@ const ModalDescubrir = ({ isOpen, onClose }: ModalDescubrirProps) => {
         if (step === 2) {
             const fetchData = async () => {
                 setIsLoading(true);
+                setError(null);
                 try {
                     const [sectoresRes, ambitosRes] = await Promise.all([
                         fetch(API_ENDPOINTS.SECTORES).then((res) => { if (!res.ok) throw new Error("Error al obtener los sectores"); return res.json(); }),
