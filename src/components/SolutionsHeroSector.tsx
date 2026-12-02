@@ -7,7 +7,7 @@ import API_ENDPOINTS from "@/config/api";
 import { Cliente } from "@/types/cliente";
 import { Sector } from "@/types/sector";
 import Formulario from "@/components/Formulario";
-import { clienteTieneWeb } from "@/utils/clienteUrl";
+import { clienteTieneWeb } from "@/libs/clienteUrl";
 
 interface SolutionsHeroSectorProps {
   sectorSlug: string;

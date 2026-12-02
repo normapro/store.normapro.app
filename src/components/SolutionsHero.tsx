@@ -6,7 +6,7 @@ import Image from "next/image";
 import API_ENDPOINTS from "@/config/api";
 import { Cliente } from "@/types/cliente";
 import Formulario from "@/components/Formulario";
-import { clienteTieneWeb } from "@/utils/clienteUrl";
+import { clienteTieneWeb } from "@/libs/clienteUrl";
 
 
 const SolutionsHero = () => {

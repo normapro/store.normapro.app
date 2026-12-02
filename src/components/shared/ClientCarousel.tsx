@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import ImageLogoCliente from "@/components/shared/ImageLogoCliente";
-import { clienteTieneWeb } from "@/utils/clienteUrl";
+import { clienteTieneWeb } from "@/libs/clienteUrl";
 import { LogoType } from "@/libs/logovars";
 import API_ENDPOINTS from "@/config/api";
 
