@@ -8,6 +8,7 @@ import API_ENDPOINTS from "@/config/api";
 import InformeDescargaCtaSection from "@/components/landings/InformeDescargaCtaSection";
 import { IndiceInformeChild, IndiceInformeItem, Informe, PrologoInformeItem, ResponsableInforme } from "@/types/informe";
 import JsonLd from "@/components/seo/JsonLd";
+import { formatContentParagraphs } from "@/components/actualidad/actualidadUtils";
 import { breadcrumbJsonLd, pageMetadata } from "@/libs/seo";
 
 type InformeDetallePageProps = {
@@ -72,14 +73,6 @@ function normalizePrologoField(field: unknown): { items: PrologoInformeItem[]; h
 	}
 
 	return { items: [], html: null };
-}
-
-// Parte un texto plano en párrafos por sus saltos de línea.
-function splitParagraphs(text: string): string[] {
-	return text
-		.split(/\r?\n/)
-		.map((line) => line.trim())
-		.filter((line) => line.length > 0);
 }
 
 const HTML_TAG_PATTERN = /<\/?[a-z][\s\S]*>/i;
@@ -327,7 +320,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 									/>
 								) : prologoHtml ? (
 									<div className="space-y-4">
-										{splitParagraphs(prologoHtml).map((parrafo, parrafoIndex) => (
+										{formatContentParagraphs(prologoHtml).map((parrafo, parrafoIndex) => (
 											<p key={`prologo-p-${parrafoIndex}`} className="text-[#010d3d] text-[22px] leading-relaxed">{parrafo}</p>
 										))}
 									</div>
@@ -350,7 +343,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 														/>
 													) : content ? (
 														<div className="space-y-4">
-															{splitParagraphs(content).map((parrafo, parrafoIndex) => (
+															{formatContentParagraphs(content).map((parrafo, parrafoIndex) => (
 																<p key={`prologo-${index}-p-${parrafoIndex}`} className="text-[#010d3d] text-[22px] leading-relaxed">{parrafo}</p>
 															))}
 														</div>
