@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import ImageLogoCliente from "@/components/shared/ImageLogoCliente";
+import { clienteTieneWeb } from "@/utils/clienteUrl";
 import { LogoType } from "@/libs/logovars";
 import API_ENDPOINTS from "@/config/api";
 
@@ -63,7 +64,16 @@ const ClientCarousel: React.FC<ClientCarouselProps> = ({ scope, claim, theme="li
 
       <div className="relative w-full overflow-hidden">
         <div className="flex w-[200%] animate-slide">
-          {logos.map((cliente, idx) => (
+          {logos.map((cliente, idx) => {
+            const logo = (
+              <ImageLogoCliente
+                logoName={cliente.logo}
+                logoType={cliente.logoType}
+                clienteName={cliente.description}
+                theme = {theme}
+              />
+            );
+            return clienteTieneWeb(cliente.url) ? (
             <a
               key={`${cliente.id_cliente}-${idx}`}
               href={cliente.url}
@@ -71,14 +81,17 @@ const ClientCarousel: React.FC<ClientCarouselProps> = ({ scope, claim, theme="li
               rel="noopener noreferrer"
               className="flex justify-center items-center px-[40px]"
             >
-              <ImageLogoCliente
-                logoName={cliente.logo}
-                logoType={cliente.logoType}
-                clienteName={cliente.description}
-                theme = {theme}
-              />
+              {logo}
             </a>
-          ))}
+            ) : (
+            <div
+              key={`${cliente.id_cliente}-${idx}`}
+              className="flex justify-center items-center px-[40px]"
+            >
+              {logo}
+            </div>
+            );
+          })}
         </div>
       </div>
     </section>

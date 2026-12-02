@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import ImageLogoCliente from "@/components/shared/ImageLogoCliente";
+import { clienteTieneWeb } from "@/utils/clienteUrl";
 import { LogoType } from "@/libs/logovars";
 import { Cliente } from "@/types/cliente";
 import API_ENDPOINTS from "@/config/api";
@@ -35,7 +36,15 @@ const ClientsMuralSection: React.FC<ClientsMuralProps> = ({ scope, claim }) => {
 
       <div className="relative w-full overflow-hidden">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center p-10">
-          {clientes.map((cliente, idx) => (
+          {clientes.map((cliente, idx) => {
+            const logo = (
+              <ImageLogoCliente
+                logoName={cliente.logo}
+                logoType={cliente.logoType}
+                clienteName={cliente.description}
+              />
+            );
+            return clienteTieneWeb(cliente.url) ? (
             <a
               key={`${cliente.id_cliente}-${idx}`}
               href={cliente.url}
@@ -43,13 +52,17 @@ const ClientsMuralSection: React.FC<ClientsMuralProps> = ({ scope, claim }) => {
               rel="noopener noreferrer"
               className="flex justify-center items-center px-[40px]"
             >
-              <ImageLogoCliente
-                logoName={cliente.logo}
-                logoType={cliente.logoType}
-                clienteName={cliente.description}
-              />
+              {logo}
             </a>
-          ))}
+            ) : (
+            <div
+              key={`${cliente.id_cliente}-${idx}`}
+              className="flex justify-center items-center px-[40px]"
+            >
+              {logo}
+            </div>
+            );
+          })}
         </div>
       </div>
     </section>
