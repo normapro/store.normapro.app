@@ -78,6 +78,7 @@ export default async function SolucionPage({ params }: { params: SolucionRoutePa
 				breadcrumbData={toBreadcrumbItem(steps)}
 				testimonios={testimonios}
 				error={error}
+				sectorSlug={params.sector ? solucion.slug_sector || params.sector : undefined}
 			/>
 		</>
 	);

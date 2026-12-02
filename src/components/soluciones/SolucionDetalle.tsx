@@ -17,10 +17,11 @@ interface Props {
 	breadcrumbData: BreadcrumbItem;
 	testimonios: TestimonioConCliente[];
 	error: string | null;
+	sectorSlug?: string; // solo en la ficha de sector: «Otras soluciones» recomienda y enlaza dentro del sector
 }
 
 // Detalle de una solución (por ámbito o por ámbito y sector). Los datos llegan desde el servidor.
-const SolucionDetalle = ({ solucion, breadcrumbData, testimonios, error }: Props) => {
+const SolucionDetalle = ({ solucion, breadcrumbData, testimonios, error, sectorSlug }: Props) => {
 	const [openModal, setOpenModal] = useState(false);
 
 	const hasTestimonios = Array.isArray(testimonios) && testimonios.length > 0;
@@ -222,7 +223,7 @@ const SolucionDetalle = ({ solucion, breadcrumbData, testimonios, error }: Props
 
 
 				<section>
-					<SolutionsRefered ambitoSlug={solucion?.slug_ambito} excluirSoluciones={solucion ? [solucion.slug] : []} />
+					<SolutionsRefered ambitoSlug={solucion?.slug_ambito} sectorSlug={sectorSlug} excluirSoluciones={solucion ? [solucion.slug] : []} />
 				</section>
 
 				{openModal && <Formulario onClose={() => setOpenModal(false)} interes={solucion ? { tipo: "solucion", texto: solucion.description } : undefined} />}
