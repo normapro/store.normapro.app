@@ -1,6 +1,11 @@
+import Image from "next/image";
+
 const heroImages = [
     {
         src: "head_img1@2x.png",
+        w: 1274,
+        h: 718,
+        sizes: "(min-width: 1280px) 650px, (min-width: 1024px) 450px, (min-width: 768px) 300px, 250px",
         size: "w-[250px] md:w-[300px] lg:w-[450px] xl:w-[650px]",
         z: "z-[10]",
         offsetY: "translate-y-[20px]",
@@ -8,6 +13,9 @@ const heroImages = [
     },
     {
         src: "head_img2@2x.png",
+        w: 1382,
+        h: 826,
+        sizes: "(min-width: 1280px) 670px, (min-width: 1024px) 550px, (min-width: 768px) 400px, 350px",
         size: "w-[350px] md:w-[400px] lg:w-[550px] xl:w-[670px]",
         z: "z-[20]",
         offsetY: "translate-y-[10px]",
@@ -15,6 +23,9 @@ const heroImages = [
     },
     {
         src: "head_img3@2x.png",
+        w: 1382,
+        h: 826,
+        sizes: "(min-width: 1280px) 700px, (min-width: 1024px) 600px, (min-width: 768px) 550px, 500px",
         size: "w-[500px] md:w-[550px] lg:w-[600px] xl:w-[700px]",
         z: "z-[30]",
         offsetY: "translate-y-0", // imagen del centro
@@ -22,6 +33,9 @@ const heroImages = [
     },
     {
         src: "head_img4@2x.png",
+        w: 1274,
+        h: 718,
+        sizes: "(min-width: 1280px) 670px, (min-width: 1024px) 550px, (min-width: 768px) 400px, 350px",
         size: "w-[350px] md:w-[400px] lg:w-[550px] xl:w-[670px]",
         z: "z-[20]",
         offsetY: "translate-y-[10px]",
@@ -29,6 +43,9 @@ const heroImages = [
     },
     {
         src: "head_img5@2x.png",
+        w: 1274,
+        h: 718,
+        sizes: "(min-width: 1280px) 650px, (min-width: 1024px) 450px, (min-width: 768px) 300px, 250px",
         size: "w-[250px] md:w-[300px] lg:w-[450px] xl:w-[650px]",
         z: "z-[10]",
         offsetY: "translate-y-[20px]",
@@ -77,10 +94,13 @@ const MainTecnologiaInstituto = () => {
                 {/* Composición de imágenes */}
                 <div className="bottom-20 flex justify-center items-end gap-8 z-20">
                     {heroImages.map((img, i) => (
-                        <img
+                        <Image
                             key={img.src}
                             src={`/main/${img.src}`}
+                            width={img.w}
+                            height={img.h}
                             alt={`Hero ${i + 1}`}
+                            sizes={img.sizes}
                             className={`${img.size} ${img.z} ${img.offsetY} fade-in-up mx-[-280]`}
                             style={{
                                 animationDelay: `${img.fadeInOrder * 0.2}s`,

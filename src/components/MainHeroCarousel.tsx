@@ -1,14 +1,15 @@
 "use client";
 import HeroUserCount from "./HeroUserCount";
 import { useState } from "react";
+import Image from "next/image";
 import Formulario from "./Formulario";
 
 const heroImages = [
-	{ src: "head_img1@2x.png", w: 1274, h: 718, size: "w-[300px] md:w-[350px] lg:w-[500px] xl:w-[700px]", z: "z-[10]", offsetY: "translate-y-[20px]", fadeInOrder: 3 },
-	{ src: "head_img2@2x.png", w: 1382, h: 826, size: "w-[400px] md:w-[450px] lg:w-[600px] xl:w-[720px]", z: "z-[20]", offsetY: "translate-y-[10px]", fadeInOrder: 2 },
-	{ src: "head_img3@2x.png", w: 1382, h: 826, size: "w-[550px] md:w-[600px] lg:w-[650px] xl:w-[750px]", z: "z-[30]", offsetY: "translate-y-0", fadeInOrder: 1 },
-	{ src: "head_img4@2x.png", w: 1274, h: 718, size: "w-[400px] md:w-[450px] lg:w-[600px] xl:w-[720px]", z: "z-[20]", offsetY: "translate-y-[10px]", fadeInOrder: 2 },
-	{ src: "head_img5@2x.png", w: 1274, h: 718, size: "w-[300px] md:w-[350px] lg:w-[500px] xl:w-[700px]", z: "z-[10]", offsetY: "translate-y-[20px]", fadeInOrder: 3 },
+	{ src: "head_img1@2x.png", w: 1274, h: 718, size: "w-[300px] md:w-[350px] lg:w-[500px] xl:w-[700px]", sizes: "(min-width: 1280px) 700px, (min-width: 1024px) 500px, (min-width: 768px) 350px, 300px", z: "z-[10]", offsetY: "translate-y-[20px]", fadeInOrder: 3 },
+	{ src: "head_img2@2x.png", w: 1382, h: 826, size: "w-[400px] md:w-[450px] lg:w-[600px] xl:w-[720px]", sizes: "(min-width: 1280px) 720px, (min-width: 1024px) 600px, (min-width: 768px) 450px, 400px", z: "z-[20]", offsetY: "translate-y-[10px]", fadeInOrder: 2 },
+	{ src: "head_img3@2x.png", w: 1382, h: 826, size: "w-[550px] md:w-[600px] lg:w-[650px] xl:w-[750px]", sizes: "(min-width: 1280px) 750px, (min-width: 1024px) 650px, (min-width: 768px) 600px, 550px", z: "z-[30]", offsetY: "translate-y-0", fadeInOrder: 1 },
+	{ src: "head_img4@2x.png", w: 1274, h: 718, size: "w-[400px] md:w-[450px] lg:w-[600px] xl:w-[720px]", sizes: "(min-width: 1280px) 720px, (min-width: 1024px) 600px, (min-width: 768px) 450px, 400px", z: "z-[20]", offsetY: "translate-y-[10px]", fadeInOrder: 2 },
+	{ src: "head_img5@2x.png", w: 1274, h: 718, size: "w-[300px] md:w-[350px] lg:w-[500px] xl:w-[700px]", sizes: "(min-width: 1280px) 700px, (min-width: 1024px) 500px, (min-width: 768px) 350px, 300px", z: "z-[10]", offsetY: "translate-y-[20px]", fadeInOrder: 3 },
 ];
 
 const heroImagesMobile = [
@@ -70,12 +71,14 @@ const MainHeroCarousel = () => {
 			{/* Composición de imágenes — Desktop */}
 			<div className="hidden md:flex absolute bottom-20 w-full justify-center items-end gap-4 z-20 px-4">
 				{heroImages.map((img, i) => (
-					<img
+					<Image
 						key={img.src}
 						src={`/main/${img.src}`}
 						width={img.w}
 						height={img.h}
 						alt={`Pantalla ${i + 1} de la plataforma NormaPro`}
+						sizes={img.sizes}
+						priority={img.fadeInOrder === 1}
 						className={`${img.size} ${img.z} ${img.offsetY} fade-in-up mx-[-280]`}
 						style={{ animationDelay: `${img.fadeInOrder * 0.2}s` }}
 					/>
@@ -91,12 +94,14 @@ const MainHeroCarousel = () => {
 					{heroImagesMobile.map((img, i) => {
 						const marginLeft = i === 0 ? '10px' : i === 1 ? '0px' : '-10px';
 						return (
-							<img
+							<Image
 								key={img.src}
 								src={`/main/${img.src}`}
 								width={img.w}
 								height={img.h}
 								alt={`Pantalla ${i + 1} de la plataforma NormaPro`}
+								sizes="(min-width: 372px) 340px, 100vw"
+								priority={i === 0}
 								className="w-full fade-in-up shadow-lg"
 								style={{
 									animationDelay: `${img.fadeInOrder * 0.2}s`,
