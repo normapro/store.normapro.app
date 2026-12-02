@@ -114,7 +114,7 @@ const Footer = () => {
                                 <span>Acepto recibir comunicaciones comerciales de Instituto de Innovación, Ciencia y Empresa y la <Link href="https://www.normapro.es/politica-de-privacidad?ref=instituto" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</Link>.</span>
                             </label>
                             {newsletterMessage && (
-                                <p className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
+                                <p role="status" className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
                             )}
                         </div>
 
@@ -134,10 +134,10 @@ const Footer = () => {
                             <div className="flex flex-col mt-auto gap-3">
                                 <span className="text-sm">Síguenos en</span>
                                 <div className="flex items-center gap-4">
-                                    <Link href="https://www.linkedin.com/company/normapro" target="_blank">
+                                    <Link href="https://www.linkedin.com/company/normapro" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                                         <FontAwesomeIcon icon={faLinkedin} className="text-[30px]" />
                                     </Link>
-                                    <Link href="https://www.youtube.com/@normapro" target="_blank">
+                                    <Link href="https://www.youtube.com/@normapro" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                                         <FontAwesomeIcon icon={faYoutube} className="text-[30px]" />
                                     </Link>
                                 </div>
@@ -242,7 +242,7 @@ const Footer = () => {
     <div className="bg-white text-[#171717] text-sm">
         <div className="max-w-7xl mx-auto px-6 py-8">
             {/* Certificaciones + miembros */}
-            <div className="flex flex-wrap justify-between items-center gap-6 mx-17">
+            <div className="flex flex-wrap justify-between items-center gap-6 md:mx-17">
                 {/* Certificaciones */}
                 <div className="grid grid-cols-2 place-items-center gap-6 md:flex md:flex-wrap md:items-center md:gap-15">
                     {[
