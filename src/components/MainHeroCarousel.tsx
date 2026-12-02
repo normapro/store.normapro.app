@@ -89,8 +89,8 @@ const MainHeroCarousel = () => {
 			</div>
 
 			{/* Composición de imágenes — Móvil */}
-			<div className="flex md:hidden relative w-full flex-col items-center z-20 px-4 mt-10 overflow-visible">
-				<div className="relative w-full max-w-[340px] flex flex-col overflow-visible">
+			<div className="flex md:hidden relative w-full flex-col items-start z-20 px-4 mt-10 overflow-visible">
+				<div className="relative w-[115%] max-w-none flex flex-col overflow-visible">
 					{heroImagesMobile.map((img, i) => {
 						const marginLeft = i === 0 ? '10px' : i === 1 ? '0px' : '-10px';
 						return (
@@ -100,7 +100,7 @@ const MainHeroCarousel = () => {
 								width={img.w}
 								height={img.h}
 								alt={`Pantalla ${i + 1} de la plataforma NormaPro`}
-								sizes="(min-width: 372px) 340px, 100vw"
+								sizes="115vw"
 								priority={i === 0}
 								className="w-full fade-in-up shadow-lg"
 								style={{
