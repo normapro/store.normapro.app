@@ -231,7 +231,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 		);
 	}
 
-	const titulo = data.titulo?.trim() || "Informe sin titulo";
+	const titulo = data.titulo?.trim() || "Informe sin título";
 	const prologoItems = data.prologoSafe;
 	const prologoHtml = data.prologoHtmlSafe;
 	const indiceItems = data.indiceSafe;

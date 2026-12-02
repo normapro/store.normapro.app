@@ -30,7 +30,7 @@ type ClientePayload = {
 };
 
 const FALLBACK_HISTORIA_NOMBRE = 'Historia demo';
-const FALLBACK_HISTORIA_DESCRIPCION = 'Descripcion demo';
+const FALLBACK_HISTORIA_DESCRIPCION = 'Descripción demo';
 const FALLBACK_CLIENTE_NOMBRE = 'Cliente demo';
 const FALLBACK_CLIENTE_LOGO = 'NormaPro_Horizontal_Color@2x.png';
 
