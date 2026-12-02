@@ -110,7 +110,9 @@ const SolutionsHeroSector = ({ sectorSlug }: SolutionsHeroSectorProps) => {
       </div>
       <div className="h-[1px] bg-[#7F859D50] max-w-7xl mx-auto px-6 mt-8 mb-6"></div>
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-[#010D3D] font-bold mb-4 text-[20px] font-mulish mb-6">Productos para {sector?.prefijo} {sector?.titleweb?.toLowerCase()}</h2>
+        {sector?.titleweb && (
+          <h2 className="text-[#010D3D] font-bold mb-4 text-[20px] font-mulish mb-6">Productos para {sector.prefijo} {sector.titleweb.toLowerCase()}</h2>
+        )}
       </div>
       
     </>
