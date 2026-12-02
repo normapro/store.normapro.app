@@ -29,21 +29,20 @@ const SolutionsDropdown = ({ mobile = false, onNavigate }: Props) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // Si la respuesta falla o no es una lista, se usa una lista vacía
-        const leerLista = async (res: Response) => {
-          if (!res.ok) return [];
-          const data = await res.json();
-          return Array.isArray(data) ? data : [];
-        };
         const [ambitosRes, sectoresRes, solucionesRes] = await Promise.all([
-          fetch(API_ENDPOINTS.AMBITOS).then(leerLista),
-          fetch(API_ENDPOINTS.SECTORES).then(leerLista),
-          fetch(API_ENDPOINTS.HIGLIGHTEDPACKS).then(leerLista),
+          fetch(API_ENDPOINTS.AMBITOS),
+          fetch(API_ENDPOINTS.SECTORES),
+          fetch(API_ENDPOINTS.HIGLIGHTEDPACKS),
         ]);
 
-        setAmbitos(ambitosRes);
-        setSectores(sectoresRes);
-        setSoluciones(solucionesRes);
+        // Si la respuesta falla o no es una lista, se usa una lista vacía
+        const ambitosData = ambitosRes.ok ? await ambitosRes.json() : [];
+        const sectoresData = sectoresRes.ok ? await sectoresRes.json() : [];
+        const solucionesData = solucionesRes.ok ? await solucionesRes.json() : [];
+
+        setAmbitos(Array.isArray(ambitosData) ? ambitosData : []);
+        setSectores(Array.isArray(sectoresData) ? sectoresData : []);
+        setSoluciones(Array.isArray(solucionesData) ? solucionesData : []);
       } catch (err) {
         console.error("Error al cargar los datos:", err);
         setError("No se pudieron cargar los datos. Inténtalo de nuevo.");
