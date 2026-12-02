@@ -70,7 +70,7 @@ export default async function NoticiaPage({ params }: Props) {
 		return (
 			<main className="w-full py-12">
 				<section className="max-w-7xl mx-auto px-6">
-					<p className="text-red-600">No se encontro la noticia.</p>
+					<p className="text-red-600">No se encontró la noticia.</p>
 				</section>
 			</main>
 		);

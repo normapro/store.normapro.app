@@ -173,7 +173,7 @@ export default function NoticiaDetalle({ noticia }: Props) {
 
 						<div className="mt-8">
 							<img
-								src={noticia.imagen?.startsWith('/') ? noticia.imagen : `/${noticia.imagen}`}
+								src={/^(https?:)?\/\//.test(noticia.imagen ?? '') || noticia.imagen?.startsWith('/') ? noticia.imagen : `/${noticia.imagen}`}
 								alt={noticia.title}
 								className="w-full md:w-[85%]  max-h-[620px] object-cover"
 							/>
