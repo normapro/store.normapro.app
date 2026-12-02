@@ -237,12 +237,13 @@ const DescargaInformeModal = ({
                                     <input
                                         name="nombre"
                                         aria-invalid={!!errors.nombre}
+                                        aria-describedby={errors.nombre ? 'descarga-informe-error-nombre' : undefined}
                                         value={values.nombre}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
                                         placeholder="Introduce tu nombre"
                                     />
-                                    {errors.nombre && <span className="mt-1 block text-sm text-[#b42318]">{errors.nombre}</span>}
+                                    {errors.nombre && <span id="descarga-informe-error-nombre" className="mt-1 block text-sm text-[#b42318]">{errors.nombre}</span>}
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
@@ -250,12 +251,13 @@ const DescargaInformeModal = ({
                                     <input
                                         name="apellidos"
                                         aria-invalid={!!errors.apellidos}
+                                        aria-describedby={errors.apellidos ? 'descarga-informe-error-apellidos' : undefined}
                                         value={values.apellidos}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
                                         placeholder="Introduce tus apellidos"
                                     />
-                                    {errors.apellidos && <span className="mt-1 block text-sm text-[#b42318]">{errors.apellidos}</span>}
+                                    {errors.apellidos && <span id="descarga-informe-error-apellidos" className="mt-1 block text-sm text-[#b42318]">{errors.apellidos}</span>}
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
@@ -263,12 +265,13 @@ const DescargaInformeModal = ({
                                     <input
                                         name="empresa"
                                         aria-invalid={!!errors.empresa}
+                                        aria-describedby={errors.empresa ? 'descarga-informe-error-empresa' : undefined}
                                         value={values.empresa}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
                                         placeholder="Nombre de tu empresa"
                                     />
-                                    {errors.empresa && <span className="mt-1 block text-sm text-[#b42318]">{errors.empresa}</span>}
+                                    {errors.empresa && <span id="descarga-informe-error-empresa" className="mt-1 block text-sm text-[#b42318]">{errors.empresa}</span>}
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
@@ -276,12 +279,13 @@ const DescargaInformeModal = ({
                                     <input
                                         name="cargo"
                                         aria-invalid={!!errors.cargo}
+                                        aria-describedby={errors.cargo ? 'descarga-informe-error-cargo' : undefined}
                                         value={values.cargo}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
                                         placeholder="Introduce tu cargo"
                                     />
-                                    {errors.cargo && <span className="mt-1 block text-sm text-[#b42318]">{errors.cargo}</span>}
+                                    {errors.cargo && <span id="descarga-informe-error-cargo" className="mt-1 block text-sm text-[#b42318]">{errors.cargo}</span>}
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
@@ -289,18 +293,21 @@ const DescargaInformeModal = ({
                                     <input
                                         name="pais"
                                         aria-invalid={!!errors.pais}
+                                        aria-describedby={errors.pais ? 'descarga-informe-error-pais' : undefined}
                                         value={values.pais}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
                                         placeholder="Introduce tu país"
                                     />
-                                    {errors.pais && <span className="mt-1 block text-sm text-[#b42318]">{errors.pais}</span>}
+                                    {errors.pais && <span id="descarga-informe-error-pais" className="mt-1 block text-sm text-[#b42318]">{errors.pais}</span>}
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
                                     Número de empleados *
                                     <select
                                         name="empleados"
+                                        aria-invalid={!!errors.empleados}
+                                        aria-describedby={errors.empleados ? 'descarga-informe-error-empleados' : undefined}
                                         value={values.empleados}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base text-[#5e6786]"
@@ -311,7 +318,7 @@ const DescargaInformeModal = ({
                                         <option value="51-200">51 - 200</option>
                                         <option value="200+">Más de 200</option>
                                     </select>
-                                    {errors.empleados && <span className="mt-1 block text-sm text-[#b42318]">{errors.empleados}</span>}
+                                    {errors.empleados && <span id="descarga-informe-error-empleados" className="mt-1 block text-sm text-[#b42318]">{errors.empleados}</span>}
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
@@ -319,12 +326,13 @@ const DescargaInformeModal = ({
                                     <input
                                         name="telefono"
                                         aria-invalid={!!errors.telefono}
+                                        aria-describedby={errors.telefono ? 'descarga-informe-error-telefono' : undefined}
                                         value={values.telefono}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
                                         placeholder="Introduce tu teléfono"
                                     />
-                                    {errors.telefono && <span className="mt-1 block text-sm text-[#b42318]">{errors.telefono}</span>}
+                                    {errors.telefono && <span id="descarga-informe-error-telefono" className="mt-1 block text-sm text-[#b42318]">{errors.telefono}</span>}
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
@@ -332,13 +340,14 @@ const DescargaInformeModal = ({
                                     <input
                                         name="email"
                                         aria-invalid={!!errors.email}
+                                        aria-describedby={errors.email ? 'descarga-informe-error-email' : undefined}
                                         type="email"
                                         value={values.email}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
                                         placeholder="Introduce tu email"
                                     />
-                                    {errors.email && <span className="mt-1 block text-sm text-[#b42318]">{errors.email}</span>}
+                                    {errors.email && <span id="descarga-informe-error-email" className="mt-1 block text-sm text-[#b42318]">{errors.email}</span>}
                                 </label>
                             </div>
 
@@ -350,13 +359,15 @@ const DescargaInformeModal = ({
                                 <input
                                     type="checkbox"
                                     name="politica"
+                                    aria-invalid={!!errors.politica}
+                                    aria-describedby={errors.politica ? 'descarga-informe-error-politica' : undefined}
                                     checked={values.politica}
                                     onChange={handleFieldChange}
                                     className="mt-1 h-4 w-4 shrink-0 rounded border-[#ccd1df]"
                                 />
                                 <span>Acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>, términos y condiciones, y el tratamiento de mis datos personales. *</span>
                             </label>
-                            {errors.politica && <p className="text-left text-sm text-[#b42318]">{errors.politica}</p>}
+                            {errors.politica && <p id="descarga-informe-error-politica" className="text-left text-sm text-[#b42318]">{errors.politica}</p>}
 
                             <label className="flex items-start gap-2 text-left text-sm sm:text-base text-[#1b2a53]">
                                 <input
