@@ -179,7 +179,7 @@ const DescargaInformeModal = ({
 
     return (
         <div
-            className="fixed inset-0 z-[110] flex items-start justify-center overflow-y-auto bg-[#010d3d]/45 px-4 py-6 sm:items-center"
+            className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-[#010d3d]/45 px-4 py-6 sm:items-center"
             onClick={onClose}
         >
             <div
