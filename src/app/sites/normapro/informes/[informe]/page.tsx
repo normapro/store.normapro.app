@@ -298,7 +298,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 										className="w-full max-h-[240px] md:max-h-none object-contain"
 									/>
 								) : (
-									<div className="h-full w-full grid place-items-center px-6 text-center text-white text-lg font-semibold">
+									<div className="h-full w-full grid place-items-center px-6 text-center text-[#010d3d]/60 text-lg font-semibold">
 										Imagen del informe pendiente
 									</div>
 								)}
@@ -319,7 +319,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 						<div>
 							{/*  prologo */}
 							<section>
-								<h2 className="text-[42px] font-extrabold text-[#010d3d] mb-4">Resumen ejecutivo</h2>
+								<h2 className="text-[42px] font-extrabold text-[#010d3d] mb-4">Prólogo</h2>
 								{prologoHtml && HTML_TAG_PATTERN.test(prologoHtml) ? (
 									<div
 										className="text-[#010d3d] text-[22px] leading-relaxed [&_p]:mb-4 [&_p:empty]:hidden [&_br]:block [&_br]:my-1 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ul]:space-y-2 [&_li]:leading-relaxed"
@@ -332,7 +332,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 										))}
 									</div>
 								) : prologoItems.length === 0 ? (
-									<p className="text-[#010d3d] text-[22px] leading-relaxed">Resumen ejecutivo pendiente.</p>
+									<p className="text-[#010d3d] text-[22px] leading-relaxed">Contenido de prólogo pendiente.</p>
 								) : (
 									<div className="space-y-6">
 										{prologoItems.map((item, index) => {
