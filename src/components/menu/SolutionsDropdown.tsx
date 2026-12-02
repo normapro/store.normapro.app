@@ -29,10 +29,16 @@ const SolutionsDropdown = ({ mobile = false, onNavigate }: Props) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // Si la respuesta falla o no es una lista, se usa una lista vacía
+        const leerLista = async (res: Response) => {
+          if (!res.ok) return [];
+          const data = await res.json();
+          return Array.isArray(data) ? data : [];
+        };
         const [ambitosRes, sectoresRes, solucionesRes] = await Promise.all([
-          fetch(API_ENDPOINTS.AMBITOS).then((res) => res.json()),
-          fetch(API_ENDPOINTS.SECTORES).then((res) => res.json()),
-          fetch(API_ENDPOINTS.HIGLIGHTEDPACKS).then((res) => res.json()),
+          fetch(API_ENDPOINTS.AMBITOS).then(leerLista),
+          fetch(API_ENDPOINTS.SECTORES).then(leerLista),
+          fetch(API_ENDPOINTS.HIGLIGHTEDPACKS).then(leerLista),
         ]);
 
         setAmbitos(ambitosRes);
