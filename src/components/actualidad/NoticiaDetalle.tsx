@@ -11,7 +11,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import ActualidadGridSection from '@/components/ActualidadGridSection';
-import { formatContentParagraphs } from '@/components/actualidad/actualidadUtils';
+import { buildImageSrc, formatContentParagraphs } from '@/components/actualidad/actualidadUtils';
 
 type SolucionRelacionada = ItemListSolucion & {
 	href: string | null;
@@ -173,7 +173,7 @@ export default function NoticiaDetalle({ noticia }: Props) {
 
 						<div className="mt-8">
 							<img
-								src={/^(https?:)?\/\//.test(noticia.imagen ?? '') || noticia.imagen?.startsWith('/') ? noticia.imagen : `/${noticia.imagen}`}
+								src={buildImageSrc(noticia.imagen)}
 								alt={noticia.title}
 								className="w-full md:w-[85%]  max-h-[620px] object-cover"
 							/>

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight, faChevronLeft } from '@fortawesome/free-solid-svg-icons';
+import { buildImageSrc } from '@/components/actualidad/actualidadUtils';
 
 interface ActualidadGridSectionProps {
 	onlyLatest: boolean;
@@ -37,18 +38,6 @@ const getResumenFromContent = (content: unknown): string => {
 	}
 
 	return String(content);
-};
-
-const buildImageSrc = (imagen: string): string => {
-	if (!imagen) {
-		return '/main/no-image.png';
-	}
-
-	if (imagen.startsWith('http://') || imagen.startsWith('https://') || imagen.startsWith('/')) {
-		return imagen;
-	}
-
-	return `/${imagen}`;
 };
 
 const parseCategorias = (categoria: string | null): string[] => {
