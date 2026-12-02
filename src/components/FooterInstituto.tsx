@@ -296,7 +296,7 @@ const Footer = () => {
                         target="_blank" rel="noopener noreferrer"
                         className="underline whitespace-nowrap"
                     >
-                        Aviso Legal
+                        Aviso legal
                     </Link>
                     <Link
                         href="https://www.normapro.es/politica-de-privacidad?ref=instituto"
