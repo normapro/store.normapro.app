@@ -67,7 +67,7 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-12">
           {informes.map((informe, index) => {
-            const categoria = informe.categoria?.trim() || "SIN CATEGORIA";
+            const categoria = informe.categoria?.trim() || "SIN CATEGORÍA";
             const titulo = informe.titulo?.trim() || "Informe sin título";
             const imagePath = informe.resolvedImagePath;
             const informeId = typeof informe.id === "number" ? informe.id : null;
