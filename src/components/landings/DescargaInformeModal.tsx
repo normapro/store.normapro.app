@@ -224,9 +224,11 @@ const DescargaInformeModal = ({
                         <h3 className="mb-2 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
                             Recibe el informe gratuito
                         </h3>
-                        <p className="mb-2 text-sm font-bold uppercase text-[#1f2f67]">
-                            Informe seleccionado: {tituloInforme || 'completo'}
-                        </p>
+                        {tituloInforme && (
+                            <p className="mb-2 text-sm font-bold uppercase text-[#1f2f67]">
+                                Informe seleccionado: {tituloInforme}
+                            </p>
+                        )}
                         <p className="mb-5 sm:mb-6 text-base sm:text-lg text-[#5e6786]">
                             Rellena este formulario y recibe en tu email este informe de manera gratuita.
                         </p>
