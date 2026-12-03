@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFilePdf } from '@fortawesome/pro-regular-svg-icons';
 import DescargaInformeModal from './DescargaInformeModal';
 
 type Props = {
@@ -31,6 +33,7 @@ const InformeDescargaCtaSection = ({ textoDescarga, tituloInforme, imagenInforme
                             onClick={() => setIsModalOpen(true)}
                             className="h-12 rounded-xl bg-[#010d3d] px-8 text-white text-[16px] font-bold hover:bg-[#04176f] transition-colors"
                         >
+                            <FontAwesomeIcon icon={ faFilePdf } className="mr-2"/>
                             Descarga el informe
                         </button>
                     </div>
