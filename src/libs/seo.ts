@@ -20,7 +20,6 @@ export const INSTITUTO_HOSTS = [
 	"institutodeinnovacion.es",
 	"www.institutodeinnovacion.es",
 	"inicie.normapro.es",
-	"www.inicie.normapro.es",
 ];
 export const NORMAPRO_HOSTS = ["normapro.local", "normapro.es", "www.normapro.es", "store.normapro.es", "www.store.normapro.es"];
 
