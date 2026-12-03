@@ -52,6 +52,7 @@ Todas salen de `main` y ninguna choca con otra salvo lo indicado.
 4. `fix/d-27-orden-y-fecha`. **Choca con `fix/editor-updates-parciales`**; cómo resolverlo está en el traspaso, apartado 2. Antes hay que ejecutar el SQL `sqls/orden_y_fecha_informes.sql`.
 5. `fix/leads-listado-editor`: Contactos web, solo lectura.
 6. `fix/d-23-informe-por-correo`: va después de `fix/d-7-correos-diseno` (ver apartado 4).
+   - En la web, `fix/d-23-aviso-enviado` va después de esta, cuando la API ya esté desplegada.
 7. El resto, en cualquier orden:
    - `fix/38-9-noticias-fecha`
    - `fix/st-api-05-cliente-url`
@@ -150,9 +151,15 @@ Las ramas van encadenadas: `erratas` → `fix/editor-no-perder-datos` → `fix/e
 **Estado:**
 - `tsc` limpio y 99 de 99 tests en verde.
 - Solo toca los ficheros de los correos de leads y no choca con nada más.
-- Falta:
-  - la prueba de envío real a cmanager@normapro.es;
-  - en la web, que la ventana de descarga diga «Te lo hemos enviado a tu correo» en vez de cerrarse sin más. Sería una rama nueva sobre `fix/46-3-modal-descarga`; no está empezada.
+- **Hecho el 3/12 por la noche:**
+  - **Prueba de envío real:** Mandrill aceptó y envió los dos correos (aviso y acuse con la tarjeta del informe) a cmanager@normapro.es, con un informe público de la web.
+    - La base de datos no se podía abrir desde el PC de casa, así que se usó el informe que da la API pública. La búsqueda en la base de datos la cubren los tests.
+  - **Ventana de descarga en la web:** rama `store.normapro.app` · `fix/d-23-aviso-enviado` · `d0a4d05`, que sale de `fix/46-3-modal-descarga`.
+    - En la ficha del informe dice «Te lo hemos enviado a tu correo» con el email al que va.
+    - En las landings dice «Hemos recibido tus datos», sin prometer el envío.
+    - `tsc` sin errores nuevos.
+  - **Orden:** primero la API (`d-7` y `d-23`) y después esta rama de la web; si no, la ventana diría que se ha enviado algo que aún no se manda.
+- **Pendiente de decidir:** en las landings, el texto de la ventana sigue diciendo «recibe en tu email este informe», pero desde ahí no se manda ningún informe. Hay que cambiar ese texto o decidir de qué informe se trata.
 
 ### Blog y redes
 
