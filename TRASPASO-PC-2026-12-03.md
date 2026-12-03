@@ -73,6 +73,11 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
 | `fix/46-3-modal-descarga` | plan | 46.3, DOC.34 | ventana de descarga |
 | `fix/i0-7-kit-fontawesome` | plan | I0.7 | iconos `fa-duotone` en Características |
 | `fix/i0-11-hosts-instituto` | plan | I0.11 | — |
+| `fix/d-26-video-cookies` | plan | 3.b, 19.a | portada y pack con vídeo, con cookies rechazadas: miniatura con «Aceptar y ver» y «Configurar cookies» (componente `ConsentEmbed`; el mapa de Google conserva su aviso) |
+| `fix/4-a-filtros-packs` | plan | 4.a | portada en móvil: filtros de packs en una fila que se desliza |
+| `fix/13-a-pestana-soluciones` | plan | 13.a | `/soluciones`, `/soluciones/all` y `/soluciones/<ámbito>`: pestaña «Todos» al inicio, sin contador |
+| `fix/29-a-buscador-pestana` | plan | 29.a | buscador: una solución repetida sale una sola vez por pestaña (el contador «N resultados» puede seguir contando duplicados) |
+| `fix/47-a-opiniones-movil` | plan | 47.a | `/nosotros` y portada en móvil: 3 opiniones y «Ver más» |
 
 ### API (`api-store.normapro.app`)
 - Todas salen de `origin/main` (f9c51b4). Cada una lleva su test, que se escribió primero, y su spec en `docs/<módulo>/specs/`.
@@ -148,11 +153,13 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
 - **«Otras noticias relacionadas»:** hoy salen todas, sin filtrar.
 - **Buscador:** comprobar visualmente que se nota la negrita.
 - **Lupa del móvil:** le falta `aria-expanded`.
+- **D.26, decidida:** sí a 3.b, 4.a, 13.a, 19.a, 29.a, 47.a y 53.a; no a 3.a ni 18.a. Ramas en el apartado 2 (53.a no necesitó cambio: el menú del móvil ya tiene «Entrar» en `plan-optimizacion-home`, commit f27d597).
+- **ID.12, decidida:** a) todo dentro de Instituto. Rama `fix/id-12-todo-instituto` en curso. En el otro PC había una prueba local `instituto-todo`, sin subir: compararla con esta rama.
 
 ## 5. No hecho, a propósito
 
 - DDL de `leads` (F.26): hay que sacarlo de la BD real con `SHOW CREATE TABLE`.
-- Lo que necesita contenido, diseño o tus decisiones: D.30 (SEO: T.12, T.13 y 38.8), D.13, D.26, ID.10, D.3 y D.23.
+- Lo que necesita contenido, diseño o tus decisiones: D.30 (SEO: T.12, T.13 y 38.8), D.13, ID.10, D.3 y D.23.
 
 ## 6. Diffs completos
 
@@ -1892,6 +1899,258 @@ index 8d1c76f..c5617d0 100644
  
 ````
 
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/d-26-video-cookies</code> · 4 ficheros</summary>
+
+- 240657a fix(cookies): si se rechazan las cookies, los vídeos de YouTube muestran su portada con «Aceptar y ver», que acepta el contenido de terceros y lo reproduce
+
+``diff
+diff --git a/src/components/MultimediaPlayer.tsx b/src/components/MultimediaPlayer.tsx
+index ee54a14..905058c 100644
+--- a/src/components/MultimediaPlayer.tsx
++++ b/src/components/MultimediaPlayer.tsx
+@@ -17,7 +17,7 @@ interface Props {
+       <div className="w-full mt-6">
+         {typeId === 1 ? (
+           <div className="relative w-full h-0 pb-[56.25%]">
+-            <ConsentEmbed provider="YouTube" className="absolute top-0 left-0 w-full h-full rounded-lg">
++            <ConsentEmbed provider="YouTube" className="absolute top-0 left-0 w-full h-full rounded-lg" embedUrl={getYoutubeEmbedUrl(uri)}>
+             <iframe
+               className="absolute top-0 left-0 w-full h-full rounded-lg"
+               src={getYoutubeEmbedUrl(uri)}
+diff --git a/src/components/cookies/ConsentEmbed.tsx b/src/components/cookies/ConsentEmbed.tsx
+index 43d120c..e0c63bc 100644
+--- a/src/components/cookies/ConsentEmbed.tsx
++++ b/src/components/cookies/ConsentEmbed.tsx
+@@ -1,22 +1,71 @@
+ "use client";
+ 
+-import { ReactNode } from "react";
++import { cloneElement, isValidElement, ReactElement, ReactNode, useState } from "react";
+ import { getConsent, openCookieSettings, saveConsent, useCookieConsent } from "@/libs/cookieConsent";
+ 
+ interface Props {
+   provider: "YouTube" | "Google Maps";
+   // Clases del hueco que ocupa el iframe, para que el aviso tenga el mismo tamaño.
+   className?: string;
++  // Dirección del vídeo de YouTube: con ella se muestra su portada y se reproduce al aceptar.
++  embedUrl?: string;
+   children: ReactNode;
+ }
+ 
+ // Muestra un iframe de terceros solo si el usuario ha aceptado el contenido de terceros.
+-// Mientras tanto, ocupa su hueco con un aviso para cargarlo.
+-export default function ConsentEmbed({ provider, className = "", children }: Props) {
++// Mientras tanto, ocupa su hueco con un aviso para cargarlo (con la portada si es un vídeo).
++export default function ConsentEmbed({ provider, className = "", embedUrl, children }: Props) {
+   const consent = useCookieConsent();
+-  if (consent?.media) return <>{children}</>;
++  const [reproducir, setReproducir] = useState(false);
+ 
+-  const aceptar = () => saveConsent({ analytics: getConsent()?.analytics ?? false, media: true });
++  if (consent?.media) {
++    if (reproducir && embedUrl && isValidElement(children)) {
++      const separador = embedUrl.includes("?") ? "&" : "?";
++      return cloneElement(children as ReactElement<{ src: string }>, { src: `${embedUrl}${separador}autoplay=1` });
++    }
++    return <>{children}</>;
++  }
++
++  const aceptar = () => {
++    saveConsent({ analytics: getConsent()?.analytics ?? false, media: true });
++    setReproducir(true);
++  };
++
++  const idVideo = embedUrl?.match(/\/embed\/([\w-]+)/)?.[1];
++
++  if (idVideo) {
++    return (
++      <div className={`${className} relative bg-[#010d3d]`}>
++        <img
++          src={`https://i.ytimg.com/vi/${idVideo}/hqdefault.jpg`}
++          alt=""
++          aria-hidden="true"
++          className="absolute inset-0 w-full h-full object-cover"
++        />
++        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#010d3d]/60 text-white text-center p-4">
++          <p className="text-sm max-w-md">
++            Este vídeo se carga desde <span className="font-bold">{provider}</span>, que instala sus propias cookies.
++          </p>
++          <div className="flex flex-wrap justify-center gap-2">
++            <button
++              type="button"
++              onClick={aceptar}
++              className="px-4 py-2 rounded-lg bg-white text-[#010d3d] text-sm font-bold hover:opacity-90"
++            >
++              Aceptar y ver
++            </button>
++            <button
++              type="button"
++              onClick={openCookieSettings}
++              className="px-4 py-2 rounded-lg border-2 border-white text-sm font-bold hover:bg-white hover:text-[#010d3d]"
++            >
++              Configurar cookies
++            </button>
++          </div>
++        </div>
++      </div>
++    );
++  }
+ 
+   return (
+     <div className={`${className} flex flex-col items-center justify-center gap-3 bg-[#eef1f6] text-[#010d3d] text-center p-4`}>
+diff --git a/src/components/home/HomeNormapro.tsx b/src/components/home/HomeNormapro.tsx
+index eaedf6c..0420efc 100644
+--- a/src/components/home/HomeNormapro.tsx
++++ b/src/components/home/HomeNormapro.tsx
+@@ -42,7 +42,7 @@ export default function HomeNormapro() {
+             </h2>
+             <div className="w-full max-w-6xl mx-auto mt-20 md:mt-14 aspect-video rounded-xl overflow-hidden shadow-xl mb-20">
+               
+-              <ConsentEmbed provider="YouTube" className="w-full h-full">
++              <ConsentEmbed provider="YouTube" className="w-full h-full" embedUrl="https://www.youtube.com/embed/FfNU5vjTA8E?si=1ufDrZCyUSYRPSvX">
+               <iframe
+                 className="w-full h-full"
+                 src="https://www.youtube.com/embed/FfNU5vjTA8E?si=1ufDrZCyUSYRPSvX"
+diff --git a/src/components/landings/VideoSection.tsx b/src/components/landings/VideoSection.tsx
+index d348167..ea1087a 100644
+--- a/src/components/landings/VideoSection.tsx
++++ b/src/components/landings/VideoSection.tsx
+@@ -82,7 +82,7 @@ const VideoSection: React.FC<VideoSectionProps> = ({
+       
+       {url_video && (
+         <div className="w-full max-w-6xl mx-auto mt-20 md:mt-14 aspect-video rounded-xl overflow-hidden shadow-xl mb-20">
+-          <ConsentEmbed provider="YouTube" className="w-full h-full">
++          <ConsentEmbed provider="YouTube" className="w-full h-full" embedUrl={getEmbedUrl(url_video)}>
+           <iframe
+             className="w-full h-full"
+             src={getEmbedUrl(url_video)}
+``n
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/4-a-filtros-packs</code> · 1 ficheros</summary>
+
+- 4e17120 fix(packs): en móvil los filtros de categoría van en una sola fila que se desliza con el dedo
+
+``diff
+diff --git a/src/components/MainPacksSection.tsx b/src/components/MainPacksSection.tsx
+index 30de368..962681d 100644
+--- a/src/components/MainPacksSection.tsx
++++ b/src/components/MainPacksSection.tsx
+@@ -52,12 +52,12 @@ const MainPacksSection = () => {
+             </div>
+ 
+             {/* Tabs de categorías */}
+-            <div className="flex flex-wrap gap-2 mb-8 border-t border-gray-200 pt-6">
++            <div className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible gap-2 mb-8 border-t border-gray-200 pt-6">
+                 {categorias.map((cat) => (
+                     <button
+                         key={cat}
+                         onClick={() => setSelectedCategoria(cat)}
+-                        className={`px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
++                        className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
+                             ? "bg-[#010D3D] text-white"
+                             : "text-[#010D3D] hover:bg-[#f3f3f7]"
+                             }`}
+``n
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/13-a-pestana-soluciones</code> · 1 ficheros</summary>
+
+- 77d4b4e fix(soluciones): la página abre con la primera pestaña de ámbito activa y su contenido a la vista
+- 5000d4c fix(soluciones): pestaña «Todos» al inicio de los ámbitos, activa en /soluciones/all y cuando la URL no trae ámbito
+
+``diff
+diff --git a/src/components/AmbitosTabs.tsx b/src/components/AmbitosTabs.tsx
+index 5c85615..40145df 100644
+--- a/src/components/AmbitosTabs.tsx
++++ b/src/components/AmbitosTabs.tsx
+@@ -182,6 +182,15 @@ const AmbitosTabs = ({ sectorSlug, ambitoSlug }: Props) => {
+ 				{/* Barra de ámbitos en una fila, sin desplazamiento: lo que no cabe va a «Más ámbitos» */}
+ 				<div ref={menuMasRef} className="relative">
+ 					<div className="flex w-full overflow-x-auto lg:overflow-visible" style={{ scrollbarWidth: "none" }}>
++						<div className="flex flex-col items-center shrink-0">
++							<button
++								onClick={() => changeParams("all")}
++								className={`px-4 py-3 font-bold text-[14px] rounded-t-lg whitespace-nowrap transition ${selectedSlug === "all" ? "bg-[#f2f2f5] text-[#010D3D]" : "bg-white text-[#010D3D] hover:bg-[#f2f2f5]"}`}
++							>
++								Todos
++							</button>
++							<div className={`h-[3px] w-full ${selectedSlug === "all" ? "bg-[#010D3D]" : "bg-[#f2f2f5]"}`}></div>
++						</div>
+ 						{visibles.map(pestana)}
+ 						{resto.length > 0 && (
+ 							<div className="flex flex-col items-center shrink-0">
+``n
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/29-a-buscador-pestana</code> · 1 ficheros</summary>
+
+- 540d952 fix(buscador): una solución que llega repetida en los resultados se muestra una sola vez en su pestaña
+
+``diff
+diff --git a/src/components/menu/Navbar.tsx b/src/components/menu/Navbar.tsx
+index 977834d..91def27 100644
+--- a/src/components/menu/Navbar.tsx
++++ b/src/components/menu/Navbar.tsx
+@@ -90,7 +90,8 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
+   const groupedResults = results.reduce((acc: any, item: any) => {
+     const cat = item.category;
+     if (!acc[cat]) acc[cat] = [];
+-    acc[cat].push(item);
++    // Una solución que llega repetida se muestra una sola vez
++    if (!acc[cat].some((existente: { slug: string }) => existente.slug === item.slug)) acc[cat].push(item);
+     return acc;
+   }, {});
+ 
+``n
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/47-a-opiniones-movil</code> · 1 ficheros</summary>
+
+- 3946a4b fix(nosotros): en el móvil las opiniones muestran las 3 primeras y un botón «Ver más» despliega el resto
+
+``diff
+diff --git a/src/components/MainTestimoniosSection.tsx b/src/components/MainTestimoniosSection.tsx
+index 84c9bf5..23ea101 100644
+--- a/src/components/MainTestimoniosSection.tsx
++++ b/src/components/MainTestimoniosSection.tsx
+@@ -15,6 +15,7 @@ const MainTestimoniosSection = ({ soloOpiniones = false, titulo = "Opiniones de
+   const [testimonios, setTestimonios] = useState<TestimonioConCliente[]>([]);
+   const [isLoading, setIsLoading] = useState(true);
+   const [error, setError] = useState<string | null>(null);
++  const [verTodos, setVerTodos] = useState(false);
+ 
+   useEffect(() => {
+     const fetchTestimonios = async () => {
+@@ -63,13 +64,23 @@ const MainTestimoniosSection = ({ soloOpiniones = false, titulo = "Opiniones de
+           className="flex w-auto -ml-6"
+           columnClassName="pl-6 space-y-6"
+         >
+-          {testimoniosMostrados.map((testimonio) => (
+-            <TestimonioCard key={testimonio.id_testimonio} {...testimonio} />
++          {testimoniosMostrados.map((testimonio, index) => (
++            // En móvil solo se ven las 3 primeras hasta pulsar «Ver más»
++            <div key={testimonio.id_testimonio} className={index >= 3 && !verTodos ? "hidden md:block" : undefined}>
++              <TestimonioCard {...testimonio} />
++            </div>
+           ))}
+         </Masonry>
+       ) : (
+         <p className="text-center text-gray-400">Aún no hay testimonios disponibles.</p>
+       )}
++      {testimoniosMostrados.length > 3 && !verTodos && (
++        <div className="flex justify-center mt-8 md:hidden">
++          <button type="button" onClick={() => setVerTodos(true)} className="text-[#010D3D] border border-[#010D3D] font-bold py-2 px-4 rounded-xl">
++            Ver más
++          </button>
++        </div>
++      )}
+       {!soloOpiniones && (
+         <div className="flex justify-center mt-8">
+           <a href="/historias" className="text-white bg-[#010D3D] hover:bg-[#0B1F6D] font-bold py-2 px-4 rounded-xl">
+``n
 </details>
 
 <details><summary><b>api-store.normapro.app</b> · <code>fix/38-9-noticias-fecha</code> · 4 ficheros</summary>
