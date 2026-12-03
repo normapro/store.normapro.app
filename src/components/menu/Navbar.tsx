@@ -91,7 +91,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
     const cat = item.category;
     if (!acc[cat]) acc[cat] = [];
     // Una solución que llega repetida se muestra una sola vez
-    if (!acc[cat].some((existente: { slug: string }) => existente.slug === item.slug)) acc[cat].push(item);
+    if (!acc[cat].some((existente: { slug: string; name: string }) => existente.slug === item.slug && existente.name === item.name)) acc[cat].push(item);
     return acc;
   }, {});
 
