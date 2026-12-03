@@ -15,6 +15,7 @@ const MainTestimoniosSection = ({ soloOpiniones = false, titulo = "Opiniones de 
   const [testimonios, setTestimonios] = useState<TestimonioConCliente[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [verTodos, setVerTodos] = useState(false);
 
   useEffect(() => {
     const fetchTestimonios = async () => {
@@ -63,12 +64,22 @@ const MainTestimoniosSection = ({ soloOpiniones = false, titulo = "Opiniones de 
           className="flex w-auto -ml-6"
           columnClassName="pl-6 space-y-6"
         >
-          {testimoniosMostrados.map((testimonio) => (
-            <TestimonioCard key={testimonio.id_testimonio} {...testimonio} />
+          {testimoniosMostrados.map((testimonio, index) => (
+            // En móvil solo se ven las 3 primeras hasta pulsar «Ver más»
+            <div key={testimonio.id_testimonio} className={index >= 3 && !verTodos ? "hidden md:block" : undefined}>
+              <TestimonioCard {...testimonio} />
+            </div>
           ))}
         </Masonry>
       ) : (
         <p className="text-center text-gray-400">Aún no hay testimonios disponibles.</p>
+      )}
+      {testimoniosMostrados.length > 3 && !verTodos && (
+        <div className="flex justify-center mt-8 md:hidden">
+          <button type="button" onClick={() => setVerTodos(true)} className="text-[#010D3D] border border-[#010D3D] font-bold py-2 px-4 rounded-xl">
+            Ver más
+          </button>
+        </div>
       )}
       {!soloOpiniones && (
         <div className="flex justify-center mt-8">
