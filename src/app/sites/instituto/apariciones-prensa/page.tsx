@@ -7,10 +7,14 @@ import Link from "next/link";
 import { pageMetadata } from "@/libs/seo";
 import { STORE_REVALIDATE_SECONDS } from "@/services/storeService";
 
+// Las apariciones se dan de alta en el editor (Prensa) y la API las devuelve ordenadas por fecha.
+// id_prensa y fecha son opcionales para seguir funcionando con la API anterior, que no los enviaba.
 type Noticia = {
+    id_prensa?: number;
     title: string;
-    subtitle: string;
+    subtitle: string | null;
     link: string;
+    fecha?: string | null;
 }
 
 export const metadata: Metadata = pageMetadata({ title: "Apariciones en prensa", path: "/apariciones-prensa", site: "instituto" });
@@ -41,16 +45,18 @@ export default async function AparicionesPrensaPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3">
                     {noticias.map((noticia, index) => (
                         <div
-                            key={index}
+                            key={noticia.id_prensa ?? index}
                             className="flex flex-col justify-between py-10 px-8"
                         >
                             <div>
                                 <h3 className="text-[#010D3D] font-extrabold text-2xl leading-snug mb-4">
                                     {noticia.title}
                                 </h3>
-                                <p className="text-[#010D3D] text-base leading-relaxed">
-                                    {noticia.subtitle}
-                                </p>
+                                {noticia.subtitle && (
+                                    <p className="text-[#010D3D] text-base leading-relaxed">
+                                        {noticia.subtitle}
+                                    </p>
+                                )}
                             </div>
 
                             <div className="mt-8 pt-4 border-t border-gray-200 flex items-center justify-between">
