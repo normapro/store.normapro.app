@@ -82,7 +82,7 @@ const VideoSection: React.FC<VideoSectionProps> = ({
       
       {url_video && (
         <div className="w-full max-w-6xl mx-auto mt-20 md:mt-14 aspect-video rounded-xl overflow-hidden shadow-xl mb-20">
-          <ConsentEmbed provider="YouTube" className="w-full h-full">
+          <ConsentEmbed provider="YouTube" className="w-full h-full" embedUrl={getEmbedUrl(url_video)}>
           <iframe
             className="w-full h-full"
             src={getEmbedUrl(url_video)}
