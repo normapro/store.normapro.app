@@ -184,6 +184,8 @@ const AmbitosTabs = ({ sectorSlug, ambitoSlug }: Props) => {
 					<div className="flex w-full overflow-x-auto lg:overflow-visible" style={{ scrollbarWidth: "none" }}>
 						<div className="flex flex-col items-center shrink-0">
 							<button
+								type="button"
+								aria-pressed={selectedSlug === "all"}
 								onClick={() => changeParams("all")}
 								className={`px-4 py-3 font-bold text-[14px] rounded-t-lg whitespace-nowrap transition ${selectedSlug === "all" ? "bg-[#f2f2f5] text-[#010D3D]" : "bg-white text-[#010D3D] hover:bg-[#f2f2f5]"}`}
 							>
