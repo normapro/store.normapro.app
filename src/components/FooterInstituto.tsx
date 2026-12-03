@@ -189,9 +189,9 @@ const Footer = () => {
                                 <div className="flex flex-col gap-2">
                                     <span className="font-normal text-white/60">Tecnología</span>
                                     <Link href="/soluciones" className="font-bold">NormaPro Universe</Link>
-                                    <Link href="/canal-denuncias" className="font-bold">Canal interno de denuncias</Link>
-                                    <Link href="/portal-empleado" className="font-bold">Portal del empleado</Link>
-                                    <Link href="/formapro" className="font-bold">FormaPro</Link>
+                                    <Link href="/aplicaciones/canal-interno-comunicacion" className="font-bold">Canal interno de denuncias</Link>
+                                    <Link href="/aplicaciones/portal-del-empleado" className="font-bold">Portal del empleado</Link>
+                                    <Link href="/aplicaciones/formapro" className="font-bold">FormaPro</Link>
                                 </div>
                                 <div className="flex flex-col gap-2">
                                     <span className="font-normal text-white/60">Sala de prensa</span>
