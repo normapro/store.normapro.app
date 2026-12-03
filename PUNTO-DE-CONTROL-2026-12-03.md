@@ -1,0 +1,137 @@
+# Punto de control · 3 de diciembre de 2026, 3:00 de la madrugada
+
+Este documento dice dónde lo dejamos y qué hay que hacer mañana.
+- El detalle de cada rama más antigua (puntos de la revisión, pruebas, avisos) está en `TRASPASO-PC-2026-12-03.md`, en esta misma rama.
+- Los informes de correos están en `correos/`.
+- Lo del blog y las redes está en `blog-redes/`.
+
+**Regla de siempre: nada entra en `main` sin PR, y Antonio revisa cada PR.** Todo el trabajo está subido a GitHub en ramas `fix/*`. No se ha tocado `main` y no hay ningún PR abierto.
+
+---
+
+## 1. Lo primero mañana (por orden)
+
+### 1.1 Publicar los correos de la web (contactos) — URGENTE, ya decidido
+
+Así los contactos nuevos le llegan al comercial con el diseño nuevo.
+
+1. **PR en `api-store.normapro.app`:** `fix/d-7-correos-diseno` → `main`.
+   - Enlace para crearlo: https://github.com/normapro/api-store.normapro.app/compare/main...fix/d-7-correos-diseno?expand=1
+   - Esta rama ya incluye `fix/d-7-aviso-leads`, así que basta con un solo PR.
+   - El último commit es `9ae5e72`. Tiene 96 tests en verde y `tsc` limpio.
+   - En `TRASPASO-PC-2026-12-03.md` pone que D.7 estaba «APARCADA». Eso ya no vale: **el usuario decidió publicarlo el 3/12**.
+2. **Antonio despliega la API y pone en el servidor** (en el entorno de pm2 con `--update-env`, o en un `.env` que no se sube; **nunca** en `ecosystem.config.js` ni en `config.json`):
+   - `MANDRILL_API_KEY`: la clave «Avisos leads web» de Mandrill. Está en el `.env` local del PC de casa; si no, se crea otra en Mandrill → Settings → API Keys.
+   - `LEADS_AVISO_EMAIL=cmanager@normapro.es`
+   - `LEADS_REMITENTE_EMAIL=cmanager@normapro.es` (tiene que ser `@normapro.es`, el único dominio verificado).
+   - Opcional: `LEADS_EDITOR_CONTACTOS_URL`, la URL https de la pantalla «Contactos web» del editor, para que el aviso enlace a ella.
+3. **Prueba:** rellenar el formulario de asesoramiento de la web y comprobar que llegan el aviso a cmanager y el acuse a quien escribe.
+   - Hoy ya envían a la API los formularios de asesoramiento, el de descarga de informe y la newsletter (la newsletter no manda correos, a propósito).
+   - **El formulario de la página Contacto** todavía no envía. Necesita `fix/d-21-contacto-envia` de la web, que va encima de `plan-optimizacion-home` (ver 1.3).
+
+### 1.2 Seguridad — URGENTE, para Antonio
+
+1. **PR en `normapro-lab`:** `fix/api-mailing-sin-ruta-test` → `main`. Quita `GET /v1/mail/test`, que devolvía la clave de Mandrill de la plataforma en la respuesta y mandaba un correo a una dirección personal.
+   - Es un descuido, no algo hecho a propósito.
+   - No se pudo compilar porque no hay node_modules, pero el cambio solo borra código.
+2. **Cambiar la clave de Mandrill de la plataforma.** Está guardada en git (`apps/api-mailing/src/config/mandrill.json`) y esa ruta la enseñaba. Después, pasarla a una variable de entorno.
+3. **Comprobar si `api-mailing` se puede abrir desde internet.** Su middleware de sesión se crea pero nunca se aplica. Si se puede abrir, cualquiera podría usar `POST /v1/mail/send` para mandar correos como normapro.es.
+4. **Credenciales SMTP escritas en el código** de `api-ticketsupport`: pasarlas a variables de entorno y cambiarlas (detalle en `correos/inventario-correos-plataforma.md`).
+5. **Secretos de la API de la web en git** (`app/config/config.json`, con el mismo secreto JWT en todos los entornos). Sigue pendiente, como dice el traspaso.
+6. **Mandrill tiene 6 claves activas.** Hay que borrar las que no se usen; hay dos sin descripción, de 2014 y de 2019.
+
+### 1.3 Resto de PRs, en este orden
+
+**API (`api-store.normapro.app`)**
+
+Todas salen de `main` y ninguna choca con otra salvo lo indicado.
+
+1. `fix/swagger-yaml`
+2. `fix/api-errores-y-login`, y después `fix/login-tiempo-constante`, que va encadenada a ella.
+3. `fix/editor-updates-parciales`
+4. `fix/d-27-orden-y-fecha`. **Choca con `fix/editor-updates-parciales`**; cómo resolverlo está en el traspaso, apartado 2. Antes hay que ejecutar el SQL `sqls/orden_y_fecha_informes.sql`.
+5. `fix/leads-listado-editor`: Contactos web, solo lectura.
+6. El resto, en cualquier orden:
+   - `fix/38-9-noticias-fecha`
+   - `fix/st-api-05-cliente-url`
+   - `fix/clientes-sin-url`
+   - `fix/crear-solucion-id-vacio`
+   - `fix/slug-ambito-sin-sector`
+   - `fix/editor-jwt-scope`
+   - `fix/e5-cors-api-docs`
+   - `fix/id-9-prensa`
+
+**Web (`store.normapro.app`)**
+
+1. **`plan-optimizacion-home` primero.** Tiene 21 commits que no están en main y **todas las `fix/*` salen de ella**. Si no se une antes, cada PR arrastrará esos 21 commits.
+2. `erratas`, que sale de main.
+3. Las `fix/*`, en cualquier orden, con estas excepciones:
+   - `fix/descarga-informe-accesible` va después de `fix/46-2-descarga-casilla`.
+   - `fix/pie-instituto-accesible` va después de `fix/62-1-pie`.
+   - `fix/id-5-redes` (enlaces de LinkedIn, YouTube e Instagram) **choca con `fix/pie-instituto-accesible` en `FooterInstituto.tsx`**: hay que resolverlo a mano, conservando los enlaces nuevos y la accesibilidad.
+   - `fix/i2-19-portada-instituto` choca con `fix/id-12-todo-instituto` y `fix/id-3-enlaces-instituto` en `HomeInstituto.tsx` e `InformesGridSection.tsx`.
+4. Ramas que no están en la tabla del traspaso (se hicieron en otra sesión): `fix/id-9-prensa-web`, `fix/id-3-enlaces-instituto`, `fix/id-12-todo-instituto`, `fix/doc-47-nueve-packs`, `fix/d-13-textos-cta` y `fix/d-21-contacto-envia`.
+
+**Editor (`editor.store.normapro.app`)**
+
+Las ramas van encadenadas: `erratas` → `fix/editor-no-perder-datos` → `fix/editor-mensajes-y-listados` → `fix/editor-formularios` → `fix/leads-listado-pantalla`. Además están `fix/d-27-orden-editor` y `fix/id-9-prensa-editor`.
+
+**Plataforma (`normapro-lab`)**
+
+1. `fix/api-mailing-sin-ruta-test`: seguridad (ver 1.2).
+2. `fix/correos-textos-urgentes`: 5 commits.
+   - El asunto del código de verificación ya no lleva el número.
+   - El aviso «si no has pedido este código…» está mejorado.
+   - El remitente «NORMAPRO» pasa a «NormaPro» en 7 sitios.
+   - Son solo textos; no se pudieron pasar tests porque no hay node_modules.
+
+**Despliegue:**
+1. SQL de D.27.
+2. API.
+3. Editor.
+4. Web.
+
+---
+
+## 2. Qué se hizo el 3/12 (resumen)
+
+- **Correos de la web:**
+  - **Diseño aprobado:** aviso al comercial (nombre en grande, lo que pide, de dónde viene, sus datos y Llamar/Responder abajo), acuse con los pasos y las opiniones de Bosch, Pascual y EMACSA, y acuse de descarga de informe. Los tres se ven bien en móvil.
+  - **Programado** en `fix/d-7-correos-diseno`.
+  - **Textos cambiados a última hora:** «Lo que opinan nuestros clientes» y «Mientras tanto, descubre nuestras soluciones».
+- **Mandrill:**
+  - Se creó la clave «Avisos leads web» y se probó en local (2 correos aceptados).
+  - El informe de lo que se envía en 30 días (unos 22.900 correos) está en `correos/`. Las conclusiones y el orden para rediseñar están en `correos/README.md`.
+- **Correos de la plataforma:**
+  - Hay un inventario de los 29 correos y una revisión de sus textos (149 correcciones) en `correos/`.
+  - Los más urgentes ya están corregidos en `fix/correos-textos-urgentes`.
+- **Diseño de los correos de firma** (los 3 correos y una propuesta de pantalla de firma): está en un lienzo de Claude **de la cuenta anterior**, https://claude.ai/artifact/TZBifYKe8oUbeLzdpJ1EzY. El lienzo de los correos de la web es https://claude.ai/artifact/Tu9gXtLszWeYrJymay3dV3, también de esa cuenta. El usuario cambió de cuenta, así que puede que haya que abrirlos con la otra.
+- **Blog y redes:** borradores y notas en `blog-redes/`, hechos en la otra sesión.
+
+---
+
+## 3. Pendiente para seguir (no urgente)
+
+1. **Correos de firma en producción** («Firma pendiente: …», «Documento firmado: …», «Tu código para firmar: 123456»). **No están en ningún repo de este PC**; los manda otro proyecto, seguramente el de N5. Hay que pedir a Antonio el repo, o que lo cambie él siguiendo el diseño del lienzo. Lo más urgente: quitar el código del asunto.
+2. **Rediseño de los correos de la plataforma**, por este orden:
+   1. avisos de evidencias (unos 6.000 al mes);
+   2. acceso y contraseña;
+   3. firma;
+   4. novedades normativas;
+   5. permisos;
+   6. lo de Macrosad, que habría que decidir con ellos.
+
+   Para no romper lo que se usa: plantilla nueva al lado de la vieja, un interruptor por correo y pruebas primero en un buzón interno.
+3. **Cosas que salieron en Mandrill:**
+   - muchas direcciones rechazadas (hay que limpiar usuarios que ya no existen);
+   - «Notificación de alta en Portal Web» rebota al 100 %;
+   - el remitente `notificacionesy@normapro.es` lleva una «y» de más y no está en el código;
+   - la errata «Se asignado la petición» está en la base de datos (`MAIL_TemplatesTEM`, id 2).
+4. **Del traspaso siguen abiertas** las decisiones de su apartado 4 (permisoweb, slug, categoría de pack, noticias antiguas…).
+5. **Escritura de «NormaPro»:** en la API de la web y en la plantilla de la store quedan «NormaPRO» fuera de los correos. Falta confirmar con el usuario.
+
+---
+
+## 4. Trabajo de la otra sesión (blog, redes e informe por correo)
+
+_(Se completa abajo en cuanto esa sesión diga en qué estado lo deja.)_
