@@ -66,7 +66,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                                 )}
                             </div>
                             
-                            <Link href="/instituto/tecnologia" className="text-white text-[16px] hover:text-[#00b2e3]">Tecnología</Link>
+                            <Link href="/soluciones" className="text-white text-[16px] hover:text-[#00b2e3]">Tecnología</Link>
                             <Link href="/instituto/formacion" className="text-white text-[16px] hover:text-[#00b2e3]">Formación</Link>
                             <Link
                                 href="/historias"
@@ -121,7 +121,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                                         </motion.div>
                                     )}
                                 </AnimatePresence>
-                                <Link href="/instituto/tecnologia" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Tecnología</Link>
+                                <Link href="/soluciones" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Tecnología</Link>
                                 <Link href="/instituto/formacion" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Formación</Link>
                                 <Link href="/historias" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Historias con clientes</Link>
                                 <button onClick={() => setIsMobileSobreNosotrosOpen((prev) => !prev)} className="w-full py-2 flex items-center justify-between font-semibold">

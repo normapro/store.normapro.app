@@ -43,7 +43,7 @@ export default function MisionVisionValores() {
                         <p className="text-white/90 text-base">
                             Nuestra misión pasa por descubrir y aplicar metodologías que ayuden a alinear objetivos de cumplimiento con los de mejora continua, optimización de recursos y automatización de procesos internos de negocio.
                         </p>
-                        <Link href="/" className="text-white font-bold underline underline-offset-4 hover:text-white/70 transition w-fit">
+                        <Link href="/que-hacemos" className="text-white font-bold underline underline-offset-4 hover:text-white/70 transition w-fit">
                             Leer más
                         </Link>
                     </div>
