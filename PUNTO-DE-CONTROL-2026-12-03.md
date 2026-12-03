@@ -51,7 +51,8 @@ Todas salen de `main` y ninguna choca con otra salvo lo indicado.
 3. `fix/editor-updates-parciales`
 4. `fix/d-27-orden-y-fecha`. **Choca con `fix/editor-updates-parciales`**; cómo resolverlo está en el traspaso, apartado 2. Antes hay que ejecutar el SQL `sqls/orden_y_fecha_informes.sql`.
 5. `fix/leads-listado-editor`: Contactos web, solo lectura.
-6. El resto, en cualquier orden:
+6. `fix/d-23-informe-por-correo`: va después de `fix/d-7-correos-diseno` (ver apartado 4).
+7. El resto, en cualquier orden:
    - `fix/38-9-noticias-fecha`
    - `fix/st-api-05-cliente-url`
    - `fix/clientes-sin-url`
@@ -134,4 +135,38 @@ Las ramas van encadenadas: `erratas` → `fix/editor-no-perder-datos` → `fix/e
 
 ## 4. Trabajo de la otra sesión (blog, redes e informe por correo)
 
-_(Se completa abajo en cuanto esa sesión diga en qué estado lo deja.)_
+### Informe por correo (D.23)
+
+**Rama:** `api-store.normapro.app` · `fix/d-23-informe-por-correo` · `3735bb8`. **Sale de `fix/d-7-correos-diseno`, así que el PR va después del de d-7.**
+
+**Qué hace:**
+- Cuando alguien descarga un informe, el acuse busca ese informe por el slug de `origen_ruta` (`/informes/{slug}`).
+- Si lo encuentra:
+  - asunto «NormaPro: aquí tienes tu informe»;
+  - título «Hola, {nombre}: aquí lo tienes»;
+  - una tarjeta con el botón «Leer el informe», que lleva a la página del informe en la web.
+- Si no lo encuentra, sale el acuse de antes, sin prometer nada.
+
+**Estado:**
+- `tsc` limpio y 99 de 99 tests en verde.
+- Solo toca los ficheros de los correos de leads y no choca con nada más.
+- Falta:
+  - la prueba de envío real a cmanager@normapro.es;
+  - en la web, que la ventana de descarga diga «Te lo hemos enviado a tu correo» en vez de cerrarse sin más. Sería una rama nueva sobre `fix/46-3-modal-descarga`; no está empezada.
+
+### Blog y redes
+
+Está en la carpeta `blog-redes/` de esta rama (`traspaso`). Son solo documentos y no se unen a main:
+- los borradores del blog B1–B27 y C1–C6, con sus fichas para el editor;
+- el informe de erratas de la web;
+- 3 modelos de entrada para el blog;
+- notas de YouTube e Instagram.
+
+### Lo que tiene que decidir el usuario
+
+- **Modelo de entrada del blog:** A (foto), B (vídeo) o C (artículo).
+- **Iconos repetidos en la ficha de noticia** (`NoticiaDetalle.tsx`): si se arreglan. No está empezado.
+- **Las 34 fotos del blog:** si se suben al repo, porque salen personas.
+- **Las fotos donde sale su padre**, y los datos marcados [FALTA] en los borradores: revisarlos.
+- **PDF de los informes:** si algún día los habrá. Hoy el correo enlaza a la página.
+- **Erratas de la web:** 664 textos con citas de ChatGPT que se pueden limpiar de golpe (decidir si con un script o desde el editor, D.24), y 41 arreglos que se hacen desde el editor.
