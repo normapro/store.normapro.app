@@ -52,12 +52,12 @@ const MainPacksSection = () => {
             </div>
 
             {/* Tabs de categorías */}
-            <div className="flex flex-wrap gap-2 mb-8 border-t border-gray-200 pt-6">
+            <div className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible gap-2 mb-8 border-t border-gray-200 pt-6">
                 {categorias.map((cat) => (
                     <button
                         key={cat}
                         onClick={() => setSelectedCategoria(cat)}
-                        className={`px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
+                        className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
                             ? "bg-[#010D3D] text-white"
                             : "text-[#010D3D] hover:bg-[#f3f3f7]"
                             }`}
