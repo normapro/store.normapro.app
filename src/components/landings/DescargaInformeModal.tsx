@@ -216,15 +216,17 @@ const DescargaInformeModal = ({
                                     {tituloInforme || 'Informe completo'}
                                 </p>
                             </div>
-                            <div className="text-right text-xs font-bold text-[#1f2f67]">NormaPro</div>
                         </div>
                     </div>
 
                     <div className="flex-1 bg-white p-5 sm:p-6 md:p-8">
                         <div className="mb-5 h-16 w-full rounded-2xl bg-gradient-to-r from-[#47d7c5] to-[#1f9ed8] md:hidden" />
                         <h3 className="mb-2 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
-                            Descarga el informe {tituloInforme || 'completo'}
+                            Recibe el informe gratuito
                         </h3>
+                        <p className="mb-2 text-sm font-bold uppercase text-[#1f2f67]">
+                            Informe seleccionado: {tituloInforme || 'completo'}
+                        </p>
                         <p className="mb-5 sm:mb-6 text-base sm:text-lg text-[#5e6786]">
                             Rellena este formulario y recibe en tu email este informe de manera gratuita.
                         </p>
@@ -386,7 +388,7 @@ const DescargaInformeModal = ({
                                     disabled={isSubmitting}
                                     className="w-full sm:w-auto rounded-xl bg-[#010d3d] px-10 py-3 text-base sm:text-lg font-bold text-white transition-colors hover:bg-[#04176f]"
                                 >
-                                    {isSubmitting ? 'Enviando...' : 'Enviar'}
+                                    {isSubmitting ? 'Enviando...' : 'Recibir el informe'}
                                 </button>
                             </div>
                         </form>
