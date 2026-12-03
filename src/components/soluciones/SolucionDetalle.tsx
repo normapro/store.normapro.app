@@ -159,7 +159,7 @@ const SolucionDetalle = ({ solucion, breadcrumbData, testimonios, error }: Props
 									onClick={() => setOpenModal(true)}
 									className="mt-4 w-full bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] shadow-md text-white text-[16px] px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition"
 								>
-									{solucion?.firstCtaTitle ? solucion?.firstCtaTitle : "Solicita un diagnóstico gratuito"}
+									Solicita un diagnóstico gratuito
 								</button>
 							</div>
 

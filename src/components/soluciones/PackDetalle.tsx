@@ -134,7 +134,7 @@ const PackDetalle = ({ pack, ambito, breadcrumbData, testimonios, error }: Props
                   onClick={() => setOpenModal(true)}
                   className="mt-4 w-full bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition"
                 >
-                  {pack.firstCtaTitle ?? "Solicita un diagnóstico gratuito"}
+                  Solicita un diagnóstico gratuito
                 </button>
               </div>
 
