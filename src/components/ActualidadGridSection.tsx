@@ -12,7 +12,6 @@ interface ActualidadGridSectionProps {
 	temas?: string[];
 	hideDescriptionAndReadMore?: boolean;
 	temasDisponibles?: string[];
-	isInstituto?: boolean;
 	excluirId?: number;
 }
 
@@ -84,7 +83,6 @@ export default function ActualidadGridSection({
 	temas,
 	hideDescriptionAndReadMore = false,
 	temasDisponibles,
-	isInstituto = false,
 	excluirId
 }: ActualidadGridSectionProps) {
 	const [noticias, setNoticias] = useState<Actualidad[]>([]);
@@ -182,72 +180,33 @@ export default function ActualidadGridSection({
 				<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
 					{noticiasToShow.map((noticia) => {
 						const resumen = getResumenFromContent(noticia.content);
-						const noticiaPath = isInstituto
-							? `https://www.normapro.es/actualidad/${noticia.slug || noticia.id_noticia}?ref=instituto`
-							: `/actualidad/${noticia.slug || noticia.id_noticia}`;
+						const noticiaPath = `/actualidad/${noticia.slug || noticia.id_noticia}`;
 						return (
 							<article key={noticia.id_noticia} className="flex flex-col mb-10">
-								{isInstituto ? (
-									<a
-										href={noticiaPath}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="block"
-									>
-										<img
-											src={buildImageSrc(noticia.imagen)}
-											alt={noticia.title}
-											className="w-full h-auto object-cover"
-											loading="lazy"
-										/>
-									</a>
-								) : (
-									<Link href={noticiaPath} className="block">
-										<img
-											src={buildImageSrc(noticia.imagen)}
-											alt={noticia.title}
-											className="w-full h-auto object-cover"
-											loading="lazy"
-										/>
-									</Link>
-								)}
+								<Link href={noticiaPath} className="block">
+									<img
+										src={buildImageSrc(noticia.imagen)}
+										alt={noticia.title}
+										className="w-full h-auto object-cover"
+										loading="lazy"
+									/>
+								</Link>
 								{parseCategorias(noticia.categoria ?? null).filter((cat) => cat !== "destacado").length > 0 && (
 									<p className="mt-4 text-xs font-bold uppercase text-[#77809d]">{parseCategorias(noticia.categoria ?? null).filter((cat) => cat !== "destacado").join(" · ")}</p>
 								)}
 								<p className="mt-2 text-xs text-[#010D3D]">{noticia.fecha}</p>
 								<h3 className="mt-3 text-base font-bold text-[#010D3D] leading-tight w-[85%]">
-									{isInstituto ? (
-										<a
-											href={noticiaPath}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											{noticia.title}
-										</a>
-									) : (
-										<Link href={noticiaPath}>{noticia.title}</Link>
-									)}
+									<Link href={noticiaPath}>{noticia.title}</Link>
 								</h3>
 								{!hideDescriptionAndReadMore && (
 									<>
 										<p className="mt-3 text-sm text-[#010D3D] line-clamp-4">{resumen}</p>
-										{isInstituto ? (
-											<a
-												href={noticiaPath}
-												target="_blank"
-												rel="noopener noreferrer"
-												className="mt-4 inline-block text-md font-extrabold text-[#010D3D] underline underline-offset-2"
-											>
-												Seguir leyendo
-											</a>
-										) : (
-											<Link
-												href={noticiaPath}
-												className="mt-4 inline-block text-md font-extrabold text-[#010D3D] underline underline-offset-2"
-											>
-												Seguir leyendo
-											</Link>
-										)}
+										<Link
+											href={noticiaPath}
+											className="mt-4 inline-block text-md font-extrabold text-[#010D3D] underline underline-offset-2"
+										>
+											Seguir leyendo
+										</Link>
 									</>
 								)}
 							</article>

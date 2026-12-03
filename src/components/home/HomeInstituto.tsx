@@ -40,8 +40,7 @@ export default function HomeInstituto() {
                 Actualidad
               </h2>
               <Link
-                href="https://www.normapro.es/actualidad?ref=instituto"
-                target="_blank" rel="noopener noreferrer"
+                href="/actualidad"
                 className="text-l font-bold text-[#010d3d] underline underline-offset-4"
               >
                 Ver todas las noticias
@@ -51,7 +50,6 @@ export default function HomeInstituto() {
               <ActualidadGridSection
                 onlyLatest={true}
                 temasDisponibles={["Salud", "Medioambiente", "Digitalización", "Industria", "Formación", "Seguridad alimentaria"]}
-                isInstituto={true}
               />
             </div>
           </section>
@@ -63,15 +61,14 @@ export default function HomeInstituto() {
           <header className="pb-4 flex items-center justify-between gap-4">
             <h2 className="text-3xl font-extrabold text-[#010d3d]">Informes</h2>
             <Link
-              href="https://www.normapro.es/informes?ref=instituto"
-              target="_blank" rel="noopener noreferrer"
+              href="/informes"
               className="text-l font-bold text-[#010d3d] underline underline-offset-4"
             >
               Ver todos los informes
             </Link>
           </header>
 
-          <InformesGridSection showOnlyLastThree isInstituto/>
+          <InformesGridSection showOnlyLastThree />
         </div>
       </FadeInOnScroll>
 
