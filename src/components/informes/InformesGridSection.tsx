@@ -61,7 +61,7 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
     fetchInformes();
   }, []);
 
-  const informesVisibles = todosInformes.filter((informe) => informe.id !== excluirId);
+  const informesVisibles = todosInformes.filter((informe) => excluirId === undefined || informe.id !== excluirId);
   const informes = showOnlyLastThree ? informesVisibles.slice(0, 3) : informesVisibles;
 
   return (

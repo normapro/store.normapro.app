@@ -65,6 +65,7 @@ const MainHeroInstituto = ({ onCargado }: MainHeroInstitutoProps) => {
                 onCargado?.({ noticiaId, informeId });
             } catch (err) {
                 console.error('Error al cargar datos:', err);
+                onCargado?.({ noticiaId: undefined, informeId: undefined });
             } finally {
                 setIsLoading(false);
             }

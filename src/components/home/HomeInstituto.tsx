@@ -15,6 +15,7 @@ import MainHistoriasSection from "@/components/MainHistoriasSection";
 export default function HomeInstituto() {
   const [noticiaDestacadaId, setNoticiaDestacadaId] = useState<number | undefined>();
   const [informeDestacadoId, setInformeDestacadoId] = useState<number | undefined>();
+  const [heroCargado, setHeroCargado] = useState(false);
 
   return (
     <section>
@@ -22,6 +23,7 @@ export default function HomeInstituto() {
         onCargado={({ noticiaId, informeId }) => {
           setNoticiaDestacadaId(noticiaId);
           setInformeDestacadoId(informeId);
+          setHeroCargado(true);
         }}
       />
 
@@ -57,12 +59,12 @@ export default function HomeInstituto() {
               </Link>
             </div>
             <div className="mt-8">
-              <ActualidadGridSection
+              {heroCargado && <ActualidadGridSection
                 onlyLatest={true}
                 temasDisponibles={["Salud", "Medioambiente", "Digitalización", "Industria", "Formación", "Seguridad alimentaria"]}
                 isInstituto={true}
                 excluirId={noticiaDestacadaId}
-              />
+              />}
             </div>
           </section>
         </div>
@@ -81,7 +83,9 @@ export default function HomeInstituto() {
             </Link>
           </header>
 
-          <InformesGridSection showOnlyLastThree isInstituto excluirId={informeDestacadoId} />
+          {heroCargado && (
+            <InformesGridSection showOnlyLastThree isInstituto excluirId={informeDestacadoId} />
+          )}
         </div>
       </FadeInOnScroll>
 
