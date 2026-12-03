@@ -42,7 +42,7 @@ export default function HomeNormapro() {
             </h2>
             <div className="w-full max-w-6xl mx-auto mt-20 md:mt-14 aspect-video rounded-xl overflow-hidden shadow-xl mb-20">
               
-              <ConsentEmbed provider="YouTube" className="w-full h-full" embedUrl="https://www.youtube.com/embed/FfNU5vjTA8E?si=1ufDrZCyUSYRPSvX">
+              <ConsentEmbed provider="YouTube" className="w-full h-full">
               <iframe
                 className="w-full h-full"
                 src="https://www.youtube.com/embed/FfNU5vjTA8E?si=1ufDrZCyUSYRPSvX"

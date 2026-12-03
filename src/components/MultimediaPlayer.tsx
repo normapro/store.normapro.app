@@ -17,7 +17,7 @@ interface Props {
       <div className="w-full mt-6">
         {typeId === 1 ? (
           <div className="relative w-full h-0 pb-[56.25%]">
-            <ConsentEmbed provider="YouTube" className="absolute top-0 left-0 w-full h-full rounded-lg" embedUrl={getYoutubeEmbedUrl(uri)}>
+            <ConsentEmbed provider="YouTube" className="absolute top-0 left-0 w-full h-full rounded-lg">
             <iframe
               className="absolute top-0 left-0 w-full h-full rounded-lg"
               src={getYoutubeEmbedUrl(uri)}

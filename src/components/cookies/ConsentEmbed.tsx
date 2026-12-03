@@ -1,27 +1,29 @@
 "use client";
 
-import { cloneElement, isValidElement, ReactElement, ReactNode, useState } from "react";
+import Image from "next/image";
+import { cloneElement, isValidElement, ReactNode, useState } from "react";
 import { getConsent, openCookieSettings, saveConsent, useCookieConsent } from "@/libs/cookieConsent";
 
 interface Props {
   provider: "YouTube" | "Google Maps";
   // Clases del hueco que ocupa el iframe, para que el aviso tenga el mismo tamaño.
   className?: string;
-  // Dirección del vídeo de YouTube: con ella se muestra su portada y se reproduce al aceptar.
-  embedUrl?: string;
   children: ReactNode;
 }
 
 // Muestra un iframe de terceros solo si el usuario ha aceptado el contenido de terceros.
 // Mientras tanto, ocupa su hueco con un aviso para cargarlo (con la portada si es un vídeo).
-export default function ConsentEmbed({ provider, className = "", embedUrl, children }: Props) {
+export default function ConsentEmbed({ provider, className = "", children }: Props) {
   const consent = useCookieConsent();
   const [reproducir, setReproducir] = useState(false);
 
+  // La dirección del vídeo es el src del iframe hijo: así no hay que pasarla dos veces.
+  const embedUrl = isValidElement<{ src?: string }>(children) ? children.props.src : undefined;
+
   if (consent?.media) {
-    if (reproducir && embedUrl && isValidElement(children)) {
+    if (reproducir && embedUrl && isValidElement<{ src?: string }>(children)) {
       const separador = embedUrl.includes("?") ? "&" : "?";
-      return cloneElement(children as ReactElement<{ src: string }>, { src: `${embedUrl}${separador}autoplay=1` });
+      return cloneElement(children, { src: `${embedUrl}${separador}autoplay=1` });
     }
     return <>{children}</>;
   }
@@ -36,11 +38,14 @@ export default function ConsentEmbed({ provider, className = "", embedUrl, child
   if (idVideo) {
     return (
       <div className={`${className} relative bg-[#010d3d]`}>
-        <img
+        {/* Con next/image la descarga la hace el servidor de Next: el navegador no contacta con Google antes del consentimiento. */}
+        <Image
           src={`https://i.ytimg.com/vi/${idVideo}/hqdefault.jpg`}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
+          fill
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#010d3d]/60 text-white text-center p-4">
           <p className="text-sm max-w-md">
