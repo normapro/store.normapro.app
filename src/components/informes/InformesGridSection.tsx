@@ -13,6 +13,7 @@ type InformeWithResolvedImage = Informe & {
 type InformesGridSectionProps = {
   showOnlyLastThree?: boolean;
   isInstituto?: boolean;
+  excluirId?: number;
 };
 
 function resolveInformeImagePath(imagePath?: string): string | null {
@@ -31,15 +32,15 @@ function resolveInformeImagePath(imagePath?: string): string | null {
   return `/informes/${cleanPath}`;
 }
 
-export default function InformesGridSection({ showOnlyLastThree = false, isInstituto = false }: InformesGridSectionProps) {
-  const [informes, setInformes] = useState<InformeWithResolvedImage[]>([]);
+export default function InformesGridSection({ showOnlyLastThree = false, isInstituto = false, excluirId }: InformesGridSectionProps) {
+  const [todosInformes, setTodosInformes] = useState<InformeWithResolvedImage[]>([]);
 
   useEffect(() => {
     const fetchInformes = async () => {
       try {
         const response = await fetch(API_ENDPOINTS.INFORMES);
         if (!response.ok) {
-          setInformes([]);
+          setTodosInformes([]);
           return;
         }
 
@@ -51,14 +52,17 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
           resolvedImagePath: resolveInformeImagePath(informe.imgPortada || informe.img_portada),
         }));
 
-        setInformes(showOnlyLastThree ? normalizedInformes.slice(0, 3) : normalizedInformes);
+        setTodosInformes(normalizedInformes);
       } catch {
-        setInformes([]);
+        setTodosInformes([]);
       }
     };
 
     fetchInformes();
-  }, [showOnlyLastThree]);
+  }, []);
+
+  const informesVisibles = todosInformes.filter((informe) => informe.id !== excluirId);
+  const informes = showOnlyLastThree ? informesVisibles.slice(0, 3) : informesVisibles;
 
   return (
     <div className="pt-10">

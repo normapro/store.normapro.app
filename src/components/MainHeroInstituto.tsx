@@ -22,7 +22,11 @@ function resolveInformeImagePath(imagePath?: string): string | null {
     return `/informes/${cleanPath}`;
 }
 
-const MainHeroInstituto = () => {
+type MainHeroInstitutoProps = {
+    onCargado?: (ids: { noticiaId?: number; informeId?: number }) => void;
+};
+
+const MainHeroInstituto = ({ onCargado }: MainHeroInstitutoProps) => {
     const [informe, setInforme] = useState<InformeWithResolvedImage | null>(null);
     const [actualidad, setActualidad] = useState<Actualidad | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -35,11 +39,15 @@ const MainHeroInstituto = () => {
                     fetch(API_ENDPOINTS.ACTUALIDAD),
                 ]);
 
+                let informeId: number | undefined;
+                let noticiaId: number | undefined;
+
                 if (informeRes.ok) {
                     const data = await informeRes.json();
                     const parsed: Informe[] = Array.isArray(data) ? data : [];
                     const first = parsed[0];
                     if (first) {
+                        informeId = first.id;
                         setInforme({
                             ...first,
                             resolvedImagePath: resolveInformeImagePath(first.imgPortada || first.img_portada),
@@ -49,8 +57,12 @@ const MainHeroInstituto = () => {
 
                 if (actualidadRes.ok) {
                     const data: Actualidad[] = await actualidadRes.json();
-                    setActualidad(Array.isArray(data) ? data[0] ?? null : null);
+                    const primera = Array.isArray(data) ? data[0] ?? null : null;
+                    noticiaId = primera?.id_noticia;
+                    setActualidad(primera);
                 }
+
+                onCargado?.({ noticiaId, informeId });
             } catch (err) {
                 console.error('Error al cargar datos:', err);
             } finally {

@@ -7,14 +7,23 @@ import ClientCarousel from "@/components/shared/ClientCarousel";
 import FadeInOnScroll from "@/utils/FadeInOnScroll";
 import ActualidadGridSection from "@/components/ActualidadGridSection";
 import Link from "next/link";
+import { useState } from "react";
 import MainTecnologiaInstituto from "@/components/MainTecnologiaInstituto";
 import MainHeroInstituto from "@/components/MainHeroInstituto";
 import MainHistoriasSection from "@/components/MainHistoriasSection";
 
 export default function HomeInstituto() {
+  const [noticiaDestacadaId, setNoticiaDestacadaId] = useState<number | undefined>();
+  const [informeDestacadoId, setInformeDestacadoId] = useState<number | undefined>();
+
   return (
     <section>
-      <MainHeroInstituto />
+      <MainHeroInstituto
+        onCargado={({ noticiaId, informeId }) => {
+          setNoticiaDestacadaId(noticiaId);
+          setInformeDestacadoId(informeId);
+        }}
+      />
 
       <ClientCarousel scope="all" claim={"Estas empresas trabajan con nosotros"} theme="dark" />
 
@@ -52,6 +61,7 @@ export default function HomeInstituto() {
                 onlyLatest={true}
                 temasDisponibles={["Salud", "Medioambiente", "Digitalización", "Industria", "Formación", "Seguridad alimentaria"]}
                 isInstituto={true}
+                excluirId={noticiaDestacadaId}
               />
             </div>
           </section>
@@ -71,7 +81,7 @@ export default function HomeInstituto() {
             </Link>
           </header>
 
-          <InformesGridSection showOnlyLastThree isInstituto/>
+          <InformesGridSection showOnlyLastThree isInstituto excluirId={informeDestacadoId} />
         </div>
       </FadeInOnScroll>
 
