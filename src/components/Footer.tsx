@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedin, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faLinkedin, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { useState } from "react";
 import Formulario from "@/components/Formulario";
 import API_ENDPOINTS from "@/config/api";
@@ -117,11 +117,14 @@ acepta_politica: aceptaNewsletter,
 						</div>
 						<div className="flex items-center gap-8 text-base">
 							<span>Síguenos en</span>
-							<Link href="https://www.linkedin.com/company/normapro" target="_blank" aria-label="LinkedIn">
+							<Link href="https://www.linkedin.com/showcase/normapro" target="_blank" aria-label="LinkedIn">
 								<FontAwesomeIcon icon={faLinkedin} className="text-[30px]" />
 							</Link>
-							<Link href="https://www.youtube.com/@normapro" target="_blank" aria-label="YouTube">
+							<Link href="https://www.youtube.com/@NormaProYoutube" target="_blank" aria-label="YouTube">
 								<FontAwesomeIcon icon={faYoutube} className="text-[30px]" />
+							</Link>
+							<Link href="https://instagram.com/normapro.app" target="_blank" rel="noopener noreferrer" aria-label="Instagram de NormaPro">
+								<FontAwesomeIcon icon={faInstagram} className="text-[30px]" />
 							</Link>
 						</div>
 					</div>

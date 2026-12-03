@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedin, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faLinkedin, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { useState } from "react";
 import Formulario from "@/components/Formulario";
 import API_ENDPOINTS from "@/config/api";
@@ -134,11 +134,14 @@ const Footer = () => {
                             <div className="flex flex-col mt-auto gap-3">
                                 <span className="text-sm">Síguenos en</span>
                                 <div className="flex items-center gap-4">
-                                    <Link href="https://www.linkedin.com/company/normapro" target="_blank">
+                                    <Link href="https://www.linkedin.com/showcase/normapro" target="_blank">
                                         <FontAwesomeIcon icon={faLinkedin} className="text-[30px]" />
                                     </Link>
-                                    <Link href="https://www.youtube.com/@normapro" target="_blank">
+                                    <Link href="https://www.youtube.com/@NormaProYoutube" target="_blank">
                                         <FontAwesomeIcon icon={faYoutube} className="text-[30px]" />
+                                    </Link>
+                                    <Link href="https://instagram.com/normapro.app" target="_blank" rel="noopener noreferrer" aria-label="Instagram de NormaPro">
+                                        <FontAwesomeIcon icon={faInstagram} className="text-[30px]" />
                                     </Link>
                                 </div>
                             </div>

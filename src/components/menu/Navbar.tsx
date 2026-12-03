@@ -8,7 +8,7 @@ import SolutionsDropdown from "@/components/menu/SolutionsDropdown";
 import API_ENDPOINTS from "@/config/api";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown, faBars } from "@fortawesome/free-solid-svg-icons";
-import { faLinkedin, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faLinkedin, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import NormaProAccessButton from "@/components/NormaproAccessButton";
 import { faMagnifyingGlass, faXmark } from "@fortawesome/pro-duotone-svg-icons";
 import { faMessageSmile } from "@fortawesome/pro-regular-svg-icons";
@@ -281,11 +281,14 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 </div>
                 <div className="mt-6 flex items-center justify-center gap-8 text-base">
                   <span>Síguenos en</span>
-                  <Link href="https://www.linkedin.com/company/normapro" target="_blank" aria-label="LinkedIn">
+                  <Link href="https://www.linkedin.com/showcase/normapro" target="_blank" aria-label="LinkedIn">
                     <FontAwesomeIcon icon={faLinkedin} className="text-[30px]" />
                   </Link>
-                  <Link href="https://www.youtube.com/@normapro" target="_blank" aria-label="YouTube">
+                  <Link href="https://www.youtube.com/@NormaProYoutube" target="_blank" aria-label="YouTube">
                     <FontAwesomeIcon icon={faYoutube} className="text-[30px]" />
+                  </Link>
+                  <Link href="https://instagram.com/normapro.app" target="_blank" rel="noopener noreferrer" aria-label="Instagram de NormaPro">
+                    <FontAwesomeIcon icon={faInstagram} className="text-[30px]" />
                   </Link>
                 </div>
               </div>
