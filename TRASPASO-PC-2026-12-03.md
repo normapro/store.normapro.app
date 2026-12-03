@@ -68,6 +68,11 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
 | `fix/i0-9-pagina-404` | plan | I0.9 | `/xyz` en las dos webs: debe dar 404 con «Página no encontrada» |
 | `fix/po-14-portada-imagenes` | plan | PO.14, 53.3 | portada: carga con next/image; en móvil, capturas cortadas por la derecha (ajustar el 115 %) |
 | `fix/clientes-sin-url` | plan | 1.1 | logos de clientes sin web: sin enlace |
+| `fix/i2-19-portada-instituto` | plan | I2.19 | home de Instituto; puede verse un parpadeo mientras carga el bloque principal |
+| `fix/43-4-icono-descarga` | plan | 43.4 | — |
+| `fix/46-3-modal-descarga` | plan | 46.3, DOC.34 | ventana de descarga |
+| `fix/i0-7-kit-fontawesome` | plan | I0.7 | iconos `fa-duotone` en Características |
+| `fix/i0-11-hosts-instituto` | plan | I0.11 | — |
 
 ### API (`api-store.normapro.app`)
 - Todas salen de `origin/main` (f9c51b4). Cada una lleva su test, que se escribió primero, y su spec en `docs/<módulo>/specs/`.
@@ -85,6 +90,7 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
 | `fix/editor-jwt-scope` | el middleware exige `scope: 'editor_admin'` (el login ya lo firma así) | 36/36 |
 | `fix/e5-cors-api-docs` | en producción no se admiten orígenes de desarrollo y `/api-docs` no se monta | 45/45 |
 | `fix/swagger-yaml` | corrige los 8 errores YAML que ya había en `main` (0 después; 123 rutas) | 32/32 |
+| `fix/login-tiempo-constante` | sale de `fix/api-errores-y-login` (encadenada); el login compara con un hash bcrypt de relleno cuando el email no existe, para que el tiempo no revele qué emails existen (E5) | 42/42 |
 
 - Todas fusionadas juntas: 71/71 tests en verde, contando el arreglo de `scope` en los tests de `fix/st-api-05-cliente-url` y `fix/api-errores-y-login`.
 
@@ -105,8 +111,9 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
   1. `plan-optimizacion-home`;
   2. las `fix/*`;
   3. `fix/descarga-informe-accesible` después de `fix/46-2-descarga-casilla`, y `fix/pie-instituto-accesible` después de `fix/62-1-pie`.
+  - `fix/46-3-modal-descarga` toca el mismo fichero que `fix/46-2-descarga-casilla` y `fix/descarga-informe-accesible`; `merge-tree` dice que no chocan.
 - **API:**
-  - El orden da igual, salvo una cosa: después de fusionar `fix/editor-updates-parciales` y `fix/api-errores-y-login`, hay que pasar `sendControllerError` a los 15 `catch` de `editorStoreController` que quedan en la zona de los updates parciales.
+  - `fix/login-tiempo-constante` va después de `fix/api-errores-y-login`. después de fusionar `fix/editor-updates-parciales` y `fix/api-errores-y-login`, hay que pasar `sendControllerError` a los 15 `catch` de `editorStoreController` que quedan en la zona de los updates parciales.
   - `testController.ts` (no está montado) aún tiene 6 `e.status | 500`.
 - **Despliegue:**
   1. la web con `fix/clientes-sin-url`;
@@ -114,14 +121,13 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
   3. el editor.
   - El editor reenvía `contenidos`/`componentes` (`preserveFields`) para no perder datos con la API actual. Con la API nueva sobra y se puede quitar más adelante.
 - **Pendientes que se hacen después de fusionar:**
-  - Que el login no revele qué emails existen por el tiempo de respuesta: hacer un `bcrypt.compare` con un hash ficticio en `editorAuthFacade`.
-  - Que la portada de Instituto no repita la primera noticia ni el primer informe (I2.19).
   - Que la ficha de noticia muestre «Medioambiente» y «Digitalización» bien escritos.
 
 ## 4. Decisiones pendientes (usuario o Antonio)
 
 - **Seguridad, brecha abierta:** `app/config/config.json` de la API tiene secretos de producción en git, y el secreto JWT es el mismo en todos los entornos. Hay que cambiar todas las claves y sacar el fichero del repo. Se ha dejado sin tocar a propósito.
 - **La API pública devuelve errores de MySQL** (`storeController` responde `{ error: e }`). Si se le aplica `sendControllerError`, cambia lo que recibe la web.
+- **Coste del hash de relleno del login:** `fix/login-tiempo-constante` usa coste 10. En el repo no se crean hashes, así que Antonio tiene que confirmar con qué coste están los de los editores.
 - **Límite del login:**
   - lee la IP de `X-Forwarded-For`, que se puede falsear (configurar `trust proxy` según el despliegue);
   - ¿debe contar solo los intentos fallidos?
@@ -1580,6 +1586,310 @@ index 0000000..6e2ba53
 +  if (!limpia) return false;
 +  return !/^(https?:\/\/)?(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(limpia);
 +};
+````
+
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/i2-19-portada-instituto</code> · 3 ficheros</summary>
+
+- a4410fa fix(portada): las rejillas de Actualidad e Informes del Instituto no repiten la noticia y el informe que ya muestra el bloque principal
+
+````diff
+diff --git a/src/components/MainHeroInstituto.tsx b/src/components/MainHeroInstituto.tsx
+index 1c1c133..653e5c0 100644
+--- a/src/components/MainHeroInstituto.tsx
++++ b/src/components/MainHeroInstituto.tsx
+@@ -22,7 +22,11 @@ function resolveInformeImagePath(imagePath?: string): string | null {
+     return `/informes/${cleanPath}`;
+ }
+ 
+-const MainHeroInstituto = () => {
++type MainHeroInstitutoProps = {
++    onCargado?: (ids: { noticiaId?: number; informeId?: number }) => void;
++};
++
++const MainHeroInstituto = ({ onCargado }: MainHeroInstitutoProps) => {
+     const [informe, setInforme] = useState<InformeWithResolvedImage | null>(null);
+     const [actualidad, setActualidad] = useState<Actualidad | null>(null);
+     const [isLoading, setIsLoading] = useState(true);
+@@ -35,11 +39,15 @@ const MainHeroInstituto = () => {
+                     fetch(API_ENDPOINTS.ACTUALIDAD),
+                 ]);
+ 
++                let informeId: number | undefined;
++                let noticiaId: number | undefined;
++
+                 if (informeRes.ok) {
+                     const data = await informeRes.json();
+                     const parsed: Informe[] = Array.isArray(data) ? data : [];
+                     const first = parsed[0];
+                     if (first) {
++                        informeId = first.id;
+                         setInforme({
+                             ...first,
+                             resolvedImagePath: resolveInformeImagePath(first.imgPortada || first.img_portada),
+@@ -49,8 +57,12 @@ const MainHeroInstituto = () => {
+ 
+                 if (actualidadRes.ok) {
+                     const data: Actualidad[] = await actualidadRes.json();
+-                    setActualidad(Array.isArray(data) ? data[0] ?? null : null);
++                    const primera = Array.isArray(data) ? data[0] ?? null : null;
++                    noticiaId = primera?.id_noticia;
++                    setActualidad(primera);
+                 }
++
++                onCargado?.({ noticiaId, informeId });
+             } catch (err) {
+                 console.error('Error al cargar datos:', err);
+             } finally {
+diff --git a/src/components/home/HomeInstituto.tsx b/src/components/home/HomeInstituto.tsx
+index d2a7268..971f878 100644
+--- a/src/components/home/HomeInstituto.tsx
++++ b/src/components/home/HomeInstituto.tsx
+@@ -7,14 +7,23 @@ import ClientCarousel from "@/components/shared/ClientCarousel";
+ import FadeInOnScroll from "@/utils/FadeInOnScroll";
+ import ActualidadGridSection from "@/components/ActualidadGridSection";
+ import Link from "next/link";
++import { useState } from "react";
+ import MainTecnologiaInstituto from "@/components/MainTecnologiaInstituto";
+ import MainHeroInstituto from "@/components/MainHeroInstituto";
+ import MainHistoriasSection from "@/components/MainHistoriasSection";
+ 
+ export default function HomeInstituto() {
++  const [noticiaDestacadaId, setNoticiaDestacadaId] = useState<number | undefined>();
++  const [informeDestacadoId, setInformeDestacadoId] = useState<number | undefined>();
++
+   return (
+     <section>
+-      <MainHeroInstituto />
++      <MainHeroInstituto
++        onCargado={({ noticiaId, informeId }) => {
++          setNoticiaDestacadaId(noticiaId);
++          setInformeDestacadoId(informeId);
++        }}
++      />
+ 
+       <ClientCarousel scope="all" claim={"Estas empresas trabajan con nosotros"} theme="dark" />
+ 
+@@ -52,6 +61,7 @@ export default function HomeInstituto() {
+                 onlyLatest={true}
+                 temasDisponibles={["Salud", "Medioambiente", "Digitalización", "Industria", "Formación", "Seguridad alimentaria"]}
+                 isInstituto={true}
++                excluirId={noticiaDestacadaId}
+               />
+             </div>
+           </section>
+@@ -71,7 +81,7 @@ export default function HomeInstituto() {
+             </Link>
+           </header>
+ 
+-          <InformesGridSection showOnlyLastThree isInstituto/>
++          <InformesGridSection showOnlyLastThree isInstituto excluirId={informeDestacadoId} />
+         </div>
+       </FadeInOnScroll>
+ 
+diff --git a/src/components/informes/InformesGridSection.tsx b/src/components/informes/InformesGridSection.tsx
+index 3774024..2645555 100644
+--- a/src/components/informes/InformesGridSection.tsx
++++ b/src/components/informes/InformesGridSection.tsx
+@@ -13,6 +13,7 @@ type InformeWithResolvedImage = Informe & {
+ type InformesGridSectionProps = {
+   showOnlyLastThree?: boolean;
+   isInstituto?: boolean;
++  excluirId?: number;
+ };
+ 
+ function resolveInformeImagePath(imagePath?: string): string | null {
+@@ -31,15 +32,15 @@ function resolveInformeImagePath(imagePath?: string): string | null {
+   return `/informes/${cleanPath}`;
+ }
+ 
+-export default function InformesGridSection({ showOnlyLastThree = false, isInstituto = false }: InformesGridSectionProps) {
+-  const [informes, setInformes] = useState<InformeWithResolvedImage[]>([]);
++export default function InformesGridSection({ showOnlyLastThree = false, isInstituto = false, excluirId }: InformesGridSectionProps) {
++  const [todosInformes, setTodosInformes] = useState<InformeWithResolvedImage[]>([]);
+ 
+   useEffect(() => {
+     const fetchInformes = async () => {
+       try {
+         const response = await fetch(API_ENDPOINTS.INFORMES);
+         if (!response.ok) {
+-          setInformes([]);
++          setTodosInformes([]);
+           return;
+         }
+ 
+@@ -51,14 +52,17 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
+           resolvedImagePath: resolveInformeImagePath(informe.imgPortada || informe.img_portada),
+         }));
+ 
+-        setInformes(showOnlyLastThree ? normalizedInformes.slice(0, 3) : normalizedInformes);
++        setTodosInformes(normalizedInformes);
+       } catch {
+-        setInformes([]);
++        setTodosInformes([]);
+       }
+     };
+ 
+     fetchInformes();
+-  }, [showOnlyLastThree]);
++  }, []);
++
++  const informesVisibles = todosInformes.filter((informe) => informe.id !== excluirId);
++  const informes = showOnlyLastThree ? informesVisibles.slice(0, 3) : informesVisibles;
+ 
+   return (
+     <div className="pt-10">
+````
+
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/43-4-icono-descarga</code> · 1 ficheros</summary>
+
+- 3762860 fix(informes): el botón «Descarga el informe» lleva el icono de PDF
+
+````diff
+diff --git a/src/components/landings/InformeDescargaCtaSection.tsx b/src/components/landings/InformeDescargaCtaSection.tsx
+index f8f8b8d..7b34ce5 100644
+--- a/src/components/landings/InformeDescargaCtaSection.tsx
++++ b/src/components/landings/InformeDescargaCtaSection.tsx
+@@ -1,6 +1,8 @@
+ 'use client'
+ 
+ import { useState } from 'react';
++import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
++import { faFilePdf } from '@fortawesome/pro-regular-svg-icons';
+ import DescargaInformeModal from './DescargaInformeModal';
+ 
+ type Props = {
+@@ -31,6 +33,7 @@ const InformeDescargaCtaSection = ({ textoDescarga, tituloInforme, imagenInforme
+                             onClick={() => setIsModalOpen(true)}
+                             className="h-12 rounded-xl bg-[#010d3d] px-8 text-white text-[16px] font-bold hover:bg-[#04176f] transition-colors"
+                         >
++                            <FontAwesomeIcon icon={ faFilePdf } className="mr-2"/>
+                             Descarga el informe
+                         </button>
+                     </div>
+````
+
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/46-3-modal-descarga</code> · 1 ficheros</summary>
+
+- 32b1752 fix(informes): textos del documento de optimización en la ventana de descarga y la portada ya no lleva la marca fija
+
+````diff
+diff --git a/src/components/landings/DescargaInformeModal.tsx b/src/components/landings/DescargaInformeModal.tsx
+index ec96725..fc58df9 100644
+--- a/src/components/landings/DescargaInformeModal.tsx
++++ b/src/components/landings/DescargaInformeModal.tsx
+@@ -216,15 +216,17 @@ const DescargaInformeModal = ({
+                                     {tituloInforme || 'Informe completo'}
+                                 </p>
+                             </div>
+-                            <div className="text-right text-xs font-bold text-[#1f2f67]">NormaPro</div>
+                         </div>
+                     </div>
+ 
+                     <div className="flex-1 bg-white p-5 sm:p-6 md:p-8">
+                         <div className="mb-5 h-16 w-full rounded-2xl bg-gradient-to-r from-[#47d7c5] to-[#1f9ed8] md:hidden" />
+                         <h3 className="mb-2 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
+-                            Descarga el informe {tituloInforme || 'completo'}
++                            Recibe el informe gratuito
+                         </h3>
++                        <p className="mb-2 text-sm font-bold uppercase text-[#1f2f67]">
++                            Informe seleccionado: {tituloInforme || 'completo'}
++                        </p>
+                         <p className="mb-5 sm:mb-6 text-base sm:text-lg text-[#5e6786]">
+                             Rellena este formulario y recibe en tu email este informe de manera gratuita.
+                         </p>
+@@ -386,7 +388,7 @@ const DescargaInformeModal = ({
+                                     disabled={isSubmitting}
+                                     className="w-full sm:w-auto rounded-xl bg-[#010d3d] px-10 py-3 text-base sm:text-lg font-bold text-white transition-colors hover:bg-[#04176f]"
+                                 >
+-                                    {isSubmitting ? 'Enviando...' : 'Enviar'}
++                                    {isSubmitting ? 'Enviando...' : 'Recibir el informe'}
+                                 </button>
+                             </div>
+                         </form>
+````
+
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/i0-7-kit-fontawesome</code> · 2 ficheros</summary>
+
+- 16effba fix(iconos): se quita el script del kit de Font Awesome, que devuelve 403 y no lo usa ningún icono
+
+````diff
+diff --git a/src/app/sites/instituto/layout.tsx b/src/app/sites/instituto/layout.tsx
+index 1b4f605..075b241 100644
+--- a/src/app/sites/instituto/layout.tsx
++++ b/src/app/sites/instituto/layout.tsx
+@@ -7,7 +7,6 @@ import "../../globals.css";
+ import NavbarInstituto from "@/components/menu/NavbarInstituto";
+ import FooterInstituto from "@/components/FooterInstituto";
+ 
+-import Script from "next/script";
+ import { headers } from "next/headers";
+ import JsonLd from "@/components/seo/JsonLd";
+ import CookieBanner from "@/components/cookies/CookieBanner";
+@@ -54,11 +53,6 @@ export default function InstitutoLayout({ children }: { children: React.ReactNod
+         <FooterInstituto />
+         <CookieBanner policyHref={absoluteUrl("/politica-de-cookies-ue", "normapro")} />
+         <GoogleAnalytics />
+-        <Script
+-          src="https://kit.fontawesome.com/0fe2009133.js"
+-          crossOrigin="anonymous"
+-          strategy="afterInteractive"
+-        />
+       </body>
+     </html>
+   );
+diff --git a/src/app/sites/normapro/layout.tsx b/src/app/sites/normapro/layout.tsx
+index cc21656..7aeceab 100644
+--- a/src/app/sites/normapro/layout.tsx
++++ b/src/app/sites/normapro/layout.tsx
+@@ -5,7 +5,6 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
+ import { Mulish } from "next/font/google";
+ import "../../globals.css";
+ import Footer from "@/components/Footer";
+-import Script from "next/script";
+ import ChatManager from "@/components/ChatManager";
+ import { SiteProvider, type SiteRef } from "@/context/SiteContext";
+ import { headers } from "next/headers";
+@@ -64,11 +63,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
+ 
+         <CookieBanner policyHref={"/politica-de-cookies-ue"} />
+         <GoogleAnalytics />
+-        <Script
+-          src="https://kit.fontawesome.com/0fe2009133.js"
+-          crossOrigin="anonymous"
+-          strategy="afterInteractive"
+-        />
+       </body>
+     </html>
+   );
+````
+
+</details>
+
+<details><summary><b>store.normapro.app</b> · <code>fix/i0-11-hosts-instituto</code> · 1 ficheros</summary>
+
+- 6bd5ea6 fix(sitios): se quita de los dominios del Instituto «www.inicie.normapro.es», que no resuelve
+
+````diff
+diff --git a/src/libs/seo.ts b/src/libs/seo.ts
+index 8d1c76f..c5617d0 100644
+--- a/src/libs/seo.ts
++++ b/src/libs/seo.ts
+@@ -20,7 +20,6 @@ export const INSTITUTO_HOSTS = [
+ 	"institutodeinnovacion.es",
+ 	"www.institutodeinnovacion.es",
+ 	"inicie.normapro.es",
+-	"www.inicie.normapro.es",
+ ];
+ export const NORMAPRO_HOSTS = ["normapro.local", "normapro.es", "www.normapro.es", "store.normapro.es", "www.store.normapro.es"];
+ 
 ````
 
 </details>
@@ -5439,6 +5749,149 @@ index 5458da0..3bb799e 100644
       *              type: string
       *      responses:
       *          200:
+````
+
+</details>
+
+<details><summary><b>api-store.normapro.app</b> · <code>fix/login-tiempo-constante</code> · 3 ficheros</summary>
+
+- 3a20947 docs: especificación del tiempo constante en el login del editor
+- d4b20d8 fix(api): el login del editor compara la contraseña con un hash de relleno cuando el email no existe, para que el tiempo de respuesta no revele qué emails están registrados
+- 0f5fda6 test(editor-auth): el login compara la contraseña con un hash de relleno cuando el email no existe
+
+````diff
+diff --git a/app/facades/editorAuthFacade.ts b/app/facades/editorAuthFacade.ts
+index 72dcd5e..ee51790 100644
+--- a/app/facades/editorAuthFacade.ts
++++ b/app/facades/editorAuthFacade.ts
+@@ -2,6 +2,10 @@ import bcrypt from 'bcryptjs';
+ import { EditorAuthModel } from '../models/editorAuthModel';
+ import { EditorUserPublic } from '../types/editorAuth';
+ 
++// Hash bcrypt de coste 10 de una cadena aleatoria descartada. Cuando el email no existe se compara la
++// contraseña con él para que el login tarde lo mismo y el tiempo de respuesta no revele qué emails existen.
++const DUMMY_PASSWORD_HASH = '$2a$10$oROvtCGemykxc3mDEeF2TeIV/qGT6S05Phgr4Pi6gR3xoNcBr1zS.';
++
+ export class EditorAuthFacade {
+     /**
+      * Comprueba las credenciales de un usuario del editor.
+@@ -14,6 +18,7 @@ export class EditorAuthFacade {
+         const user = await editorAuthModel.getUserByEmail(email);
+ 
+         if (!user) {
++            await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
+             return null;
+         }
+ 
+diff --git a/docs/errores/specs/login_editor_tiempo_constante_spec.md b/docs/errores/specs/login_editor_tiempo_constante_spec.md
+new file mode 100644
+index 0000000..8ff588c
+--- /dev/null
++++ b/docs/errores/specs/login_editor_tiempo_constante_spec.md
+@@ -0,0 +1,50 @@
++# Especificación Técnica: Tiempo constante en el login del editor
++
++**Proyecto:** `api-store.normapro.app` (ApiNormaproSkellExpress)  
++**Módulo:** Login del editor (`POST /v1/editor-auth/login`)  
++**Ruta del documento:** `docs/errores/specs/login_editor_tiempo_constante_spec.md`  
++**Reglas de cumplimiento obligatorio:**  
++- `docs/architecture_rules.md` (Arquitectura Controller-Facade-Model)  
++- `docs/best_practices.md` (Código limpio, cero `any` nuevo)  
++- `docs/anti_vibecoding_rules.md` (Test-first, verificación estricta)  
++
++---
++
++## 1. Contexto
++
++`EditorAuthFacade.validateCredentials` devolvía `null` en cuanto el email no existía, sin llegar a `bcrypt.compare`. Un email registrado tarda lo que tarda bcrypt (decenas de milisegundos con coste 10); uno inexistente responde casi al instante. Midiendo el tiempo de respuesta del `401` se podía saber qué emails son de editores, aunque el cuerpo sea el mismo.
++
++## 2. Reglas
++
++1. Si el email no existe, la Facade compara la contraseña recibida con un hash bcrypt fijo de relleno (`DUMMY_PASSWORD_HASH`, coste 10, de una cadena aleatoria descartada) y devuelve `null`.
++2. Devuelve `null` aunque esa comparación diera `true`: sin usuario nunca hay login.
++3. La respuesta no cambia: `401 { message: 'credenciales invalidas' }` tanto para email inexistente como para contraseña incorrecta.
++4. El hash de relleno no es un secreto ni una credencial: no abre ninguna cuenta, por eso vive en el código y no en `config.json`.
++5. Si los hashes de los editores se generan con otro coste, el del relleno debe igualarse a ese coste.
++
++## 3. Capas tocadas
++
++- **Tipos:** sin cambios.
++- **Modelo:** sin cambios.
++- **Facade:** `app/facades/editorAuthFacade.ts` (`DUMMY_PASSWORD_HASH` y la comparación cuando no hay usuario).
++- **Controlador:** sin cambios (ni el bloque `@openapi`).
++- **Rutas:** sin cambios.
++
++## 4. Tests
++
++`tests/unit/editorAuthFacade.test.ts`:
++- email inexistente → `bcrypt.compare` se llama una vez con la contraseña y un hash bcrypt de coste 10, y devuelve `null`;
++- email inexistente con `bcrypt.compare` forzado a `true` → sigue devolviendo `null`;
++- email existente y contraseña incorrecta → una sola comparación, con el hash del usuario, y devuelve `null`.
++
++Los tests de `tests/integration/editorAuthRoute.test.ts` no cambian.
++
++## 5. Verificación
++
++- `npx tsc --noEmit` sin errores.
++- `npm test`: 42 tests en verde (39 anteriores + 3 nuevos), sin aserciones relajadas.
++- Swagger: sin cambios en los bloques `@openapi`; al cargar la app siguen los mismos 8 avisos YAML que ya existían.
++
++## 6. Orden de despliegue
++
++1. API. El editor no cambia.
+diff --git a/tests/unit/editorAuthFacade.test.ts b/tests/unit/editorAuthFacade.test.ts
+new file mode 100644
+index 0000000..8c9402e
+--- /dev/null
++++ b/tests/unit/editorAuthFacade.test.ts
+@@ -0,0 +1,47 @@
++import bcrypt from 'bcryptjs';
++import { EditorAuthFacade } from '../../app/facades/editorAuthFacade';
++import { EditorAuthModel } from '../../app/models/editorAuthModel';
++
++describe('EditorAuthFacade.validateCredentials (Unit Tests)', () => {
++    beforeEach(() => {
++        jest.restoreAllMocks();
++    });
++
++    test('si el email no existe compara igualmente la contraseña con un hash bcrypt de coste 10 y devuelve null', async () => {
++        jest.spyOn(EditorAuthModel.prototype, 'getUserByEmail').mockResolvedValue(null);
++        const compareSpy = jest.spyOn(bcrypt, 'compare');
++
++        const result = await new EditorAuthFacade().validateCredentials('nadie@example.com', 'secreto');
++
++        expect(result).toBeNull();
++        expect(compareSpy).toHaveBeenCalledTimes(1);
++        expect(compareSpy).toHaveBeenCalledWith('secreto', expect.stringMatching(/^\$2[aby]\$10\$[./A-Za-z0-9]{53}$/));
++    });
++
++    test('si el email no existe la contraseña nunca coincide, aunque sea la que dio origen al hash de relleno', async () => {
++        jest.spyOn(EditorAuthModel.prototype, 'getUserByEmail').mockResolvedValue(null);
++        const compareSpy = jest.spyOn(bcrypt, 'compare').mockImplementation(async () => true);
++
++        const result = await new EditorAuthFacade().validateCredentials('nadie@example.com', 'secreto');
++
++        expect(result).toBeNull();
++        expect(compareSpy).toHaveBeenCalledTimes(1);
++    });
++
++    test('si el email existe y la contraseña no coincide compara una sola vez con el hash del usuario y devuelve null', async () => {
++        const passwordHash = bcrypt.hashSync('secreto', 4);
++        jest.spyOn(EditorAuthModel.prototype, 'getUserByEmail').mockResolvedValue({
++            id: 3,
++            nombre: 'Editor',
++            email: 'editor@example.com',
++            password_hash: passwordHash,
++        });
++        const compareSpy = jest.spyOn(bcrypt, 'compare');
++
++        const result = await new EditorAuthFacade().validateCredentials('editor@example.com', 'otra');
++
++        expect(result).toBeNull();
++        expect(compareSpy).toHaveBeenCalledTimes(1);
++        expect(compareSpy).toHaveBeenCalledWith('otra', passwordHash);
++    });
++});
 ````
 
 </details>
