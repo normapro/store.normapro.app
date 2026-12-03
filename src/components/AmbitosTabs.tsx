@@ -42,7 +42,7 @@ const AmbitosTabs = ({ sectorSlug, ambitoSlug }: Props) => {
 				const data = await response.json();
 				setAmbitos(data);
 				const foundAmbito = data.find((a: Ambito) => a.slug === ambitoSlug);
-				const slugToSelect = foundAmbito ? foundAmbito.slug : data[0]?.slug ?? "all";
+				const slugToSelect = foundAmbito ? foundAmbito.slug : "all";
 
 				setSelectedSlug(slugToSelect);
 				fetchSoluciones(slugToSelect, sectorSlug);
@@ -182,6 +182,15 @@ const AmbitosTabs = ({ sectorSlug, ambitoSlug }: Props) => {
 				{/* Barra de ámbitos en una fila, sin desplazamiento: lo que no cabe va a «Más ámbitos» */}
 				<div ref={menuMasRef} className="relative">
 					<div className="flex w-full overflow-x-auto lg:overflow-visible" style={{ scrollbarWidth: "none" }}>
+						<div className="flex flex-col items-center shrink-0">
+							<button
+								onClick={() => changeParams("all")}
+								className={`px-4 py-3 font-bold text-[14px] rounded-t-lg whitespace-nowrap transition ${selectedSlug === "all" ? "bg-[#f2f2f5] text-[#010D3D]" : "bg-white text-[#010D3D] hover:bg-[#f2f2f5]"}`}
+							>
+								Todos
+							</button>
+							<div className={`h-[3px] w-full ${selectedSlug === "all" ? "bg-[#010D3D]" : "bg-[#f2f2f5]"}`}></div>
+						</div>
 						{visibles.map(pestana)}
 						{resto.length > 0 && (
 							<div className="flex flex-col items-center shrink-0">
