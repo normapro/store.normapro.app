@@ -68,16 +68,18 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
 | `fix/i0-9-pagina-404` | plan | I0.9 | `/xyz` en las dos webs: debe dar 404 con «Página no encontrada» |
 | `fix/po-14-portada-imagenes` | plan | PO.14, 53.3 | portada: carga con next/image; en móvil, capturas cortadas por la derecha (ajustar el 115 %) |
 | `fix/clientes-sin-url` | plan | 1.1 | logos de clientes sin web: sin enlace |
-| `fix/i2-19-portada-instituto` | plan | I2.19 | home de Instituto; puede verse un parpadeo mientras carga el bloque principal |
+| `fix/i2-19-portada-instituto` (e409a71) | plan | I2.19 | home de Instituto; las rejillas esperan a que cargue el bloque principal (filtro `excluirId === undefined \|\| …`; el `catch` del hero también avisa). Sigue chocando con `fix/id-12-todo-instituto` y `fix/id-3-enlaces-instituto` en `HomeInstituto.tsx` e `InformesGridSection.tsx` (ya chocaba antes) |
 | `fix/43-4-icono-descarga` | plan | 43.4 | — |
-| `fix/46-3-modal-descarga` | plan | 46.3, DOC.34 | ventana de descarga |
+| `fix/46-3-modal-descarga` (3be89af) | plan | 46.3, DOC.34 | ventana de descarga; el `<p>` solo sale si hay título |
 | `fix/i0-7-kit-fontawesome` | plan | I0.7 | iconos `fa-duotone` en Características |
 | `fix/i0-11-hosts-instituto` | plan | I0.11 | — |
-| `fix/d-26-video-cookies` | plan | 3.b, 19.a | portada y pack con vídeo, con cookies rechazadas: miniatura con «Aceptar y ver» y «Configurar cookies» (componente `ConsentEmbed`; el mapa de Google conserva su aviso) |
+| `fix/d-26-video-cookies` (b7827b8) | plan | 3.b, 19.a | portada y pack con vídeo, con cookies rechazadas: miniatura con «Aceptar y ver» y «Configurar cookies» (componente `ConsentEmbed`; el mapa de Google conserva su aviso). Revisión: la portada usa `next/image` (`remotePatterns` `i.ytimg.com` `/vi/**`), así el navegador no contacta con Google antes de aceptar; se quita la prop `embedUrl` y se lee el `src` del iframe |
 | `fix/4-a-filtros-packs` | plan | 4.a | portada en móvil: filtros de packs en una fila que se desliza |
-| `fix/13-a-pestana-soluciones` | plan | 13.a | `/soluciones`, `/soluciones/all` y `/soluciones/<ámbito>`: pestaña «Todos» al inicio, sin contador |
-| `fix/29-a-buscador-pestana` | plan | 29.a | buscador: una solución repetida sale una sola vez por pestaña (el contador «N resultados» puede seguir contando duplicados) |
+| `fix/13-a-pestana-soluciones` (fef5e4b) | plan | 13.a | `/soluciones`, `/soluciones/all` y `/soluciones/<ámbito>`: pestaña «Todos» al inicio, sin contador; «Todos» lleva `type=button` y `aria-pressed` (el resto de pestañas no tienen estado accesible: pendiente si se quiere coherencia) |
+| `fix/29-a-buscador-pestana` (3e9952b) | plan | 29.a | buscador: una solución repetida sale una sola vez por pestaña (deduplica por slug y nombre; el contador «N resultados» puede seguir contando duplicados) |
 | `fix/47-a-opiniones-movil` | plan | 47.a | `/nosotros` y portada en móvil: 3 opiniones y «Ver más» |
+| `fix/d-21-contacto-envia` (1a96bd2) | plan | D.21 | formulario de contacto: el error se borra al editar |
+| `fix/d-27-fecha-informe` (54a5448) | plan | D.27 | ficha de informe: fecha bajo el título, con el formato de los eventos («10 MAY 2026») |
 
 ### API (`api-store.normapro.app`)
 - Todas salen de `origin/main` (f9c51b4). Cada una lleva su test, que se escribió primero, y su spec en `docs/<módulo>/specs/`.
@@ -94,6 +96,8 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
 | `fix/slug-ambito-sin-sector` | `ambito=all` sin sector devuelve `slug_ambito` | 34/34 |
 | `fix/editor-jwt-scope` | el middleware exige `scope: 'editor_admin'` (el login ya lo firma así) | 36/36 |
 | `fix/e5-cors-api-docs` | en producción no se admiten orígenes de desarrollo y `/api-docs` no se monta | 45/45 |
+| `fix/leads-listado-editor` | sale de `origin/main`. Contactos web (leads), solo lectura: `GET /v1/editor/store/leads` (no `/v1/editor/leads`, por `architecture_rules` §6.1). Admite `page`, `maxItems` (50, máx. 200) y `origen_ruta` exacto. No devuelve `uuid` ni `acepta_politica`. Commits: adee90c test, 238f859 feat, d8c548a docs | 46/46 |
+| `fix/d-27-orden-y-fecha` | sale de `origin/main`. D.27 opción a): DDL en `sqls/orden_y_fecha_informes.sql` (`orden INT NULL` en `storeAplicaciones`, `storeAmbitos`, `storePacks`; `fecha DATE NULL` en `storeInformes`). Orden `orden IS NULL, orden ASC` con desempate por id; informes del más reciente al más antiguo (decisión a confirmar). Commits: ab3dc07 test, bbdad97 fix(api), 58cd035 docs y un docs final. **Choca solo con `fix/editor-updates-parciales`** en `editorStoreModel.ts` y `storeModel.ts`: al fusionar, añadir `'orden'` a la lista blanca de `updateAplicacion` y `updateAmbito`, y poner `getAmbitoById` con `SELECT id_ambito,description,slug,textoweb,prefijo,orden` (y su test igual). Probado: 82 tests verdes | 69/69 |
 | `fix/swagger-yaml` | corrige los 8 errores YAML que ya había en `main` (0 después; 123 rutas) | 32/32 |
 | `fix/login-tiempo-constante` | sale de `fix/api-errores-y-login` (encadenada); el login compara con un hash bcrypt de relleno cuando el email no existe, para que el tiempo no revele qué emails existen (E5) | 42/42 |
 
@@ -109,6 +113,8 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
 | `fix/editor-no-perder-datos` | erratas | d480fe9 |
 | `fix/editor-mensajes-y-listados` | fix/editor-no-perder-datos | 73a5588 |
 | `fix/editor-formularios` | fix/editor-mensajes-y-listados | 66142a9 |
+| `fix/leads-listado-pantalla` | origin/fix/editor-formularios | fc99125 (también 90c6a1a). Menú «Contactos» > «Contactos web», ruta `/contactos-web`. Sin conflictos con `id-9-prensa-editor` |
+| `fix/d-27-orden-editor` | — | 80522ab. Campo «Orden» en Aplicaciones, Ámbitos y Packs; «Fecha» en Informes |
 
 ## 3. Orden de fusión y avisos
 
@@ -155,6 +161,10 @@ El 03/12/2026, desde otro equipo, se hicieron arreglos solo de código en **rama
 - **Lupa del móvil:** le falta `aria-expanded`.
 - **D.26, decidida:** sí a 3.b, 4.a, 13.a, 19.a, 29.a, 47.a y 53.a; no a 3.a ni 18.a. Ramas en el apartado 2 (53.a no necesitó cambio: el menú del móvil ya tiene «Entrar» en `plan-optimizacion-home`, commit f27d597).
 - **ID.12, decidida:** a) todo dentro de Instituto. Rama `fix/id-12-todo-instituto` en curso. En el otro PC había una prueba local `instituto-todo`, sin subir: compararla con esta rama.
+
+- **D.27, opción a) hecha:** ramas `fix/d-27-orden-y-fecha` (API), `fix/d-27-orden-editor` (editor) y `fix/d-27-fecha-informe` (store). Orden de despliegue: SQL, API, editor, store. Quien edita rellena «Orden» (mejor 10, 20, 30…) y «Fecha». Decisión a confirmar: los informes salen del más reciente al más antiguo.
+- **Contactos web (leads):** `fix/leads-listado-editor` (API) y `fix/leads-listado-pantalla` (editor), solo lectura. Despliegue: API y luego editor.
+- **D.7, aviso de leads: APARCADA, no se fusiona** (rama `fix/d-7-aviso-leads`). Hoy se creó en Mandrill (cuenta de la empresa) la clave «Avisos leads web». Se probó en local el 03/12/2026: ping correcto y 2 correos de prueba aceptados, enviados a `cmanager@normapro.es`. Variables: `MANDRILL_API_KEY` (la clave; solo en el entorno del servidor o en un `.env` que no se sube), `LEADS_AVISO_EMAIL=cmanager@normapro.es` y `LEADS_REMITENTE_EMAIL=cmanager@normapro.es` (`normapro.es` es el único dominio verificado en Mandrill). Para producción, Antonio pone la clave en el entorno del servidor (pm2 con `--update-env`, o `.env`), nunca en `ecosystem.config.js` ni en `config.json`. Riesgo anotado: el acuse al visitante se podría usar para mandar correos a terceros. Falta que Antonio lo apruebe.
 
 ## 5. No hecho, a propósito
 
