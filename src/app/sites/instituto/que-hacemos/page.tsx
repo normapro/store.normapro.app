@@ -13,9 +13,9 @@ const soluciones = [
         title: "Programas de consultoría",
         description: "Nuestros programas exclusivos de consultoría (Mentoría), que proporcionan un asesoramiento personalizado y continuo.",
         links: [
-            { text: "Programa avanzado de Cumplimiento normativo Técnico", href: "https://www.normapro.es/consultorias/cumplimiento-normativo?ref=instituto" },
-            { text: "Programa avanzado de Compliance Penal", href: "https://www.normapro.es/consultorias/compliance-penal?ref=instituto" },
-            { text: "Consultoría para automatización de procesos de negocio", href: "https://www.normapro.es/consultorias/automatizacion-procesos?ref=instituto" },
+            { text: "Programa avanzado de Cumplimiento normativo Técnico", href: "/consultorias/cumplimiento-normativo" },
+            { text: "Programa avanzado de Compliance Penal", href: "/consultorias/compliance-penal" },
+            { text: "Consultoría para automatización de procesos de negocio", href: "/consultorias/automatizacion-procesos" },
         ]
     },
     {
@@ -123,8 +123,9 @@ export default function QueHacemosPage() {
                                         key={link.text}
                                         href={link.href}
                                         className="text-[#010D3D] font-bold text-base underline underline-offset-4 hover:opacity-70 transition"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        // Solo la plataforma NormaPro sale del sitio: se abre en otra pestaña.
+                                        target={link.href.startsWith("http") ? "_blank" : undefined}
+                                        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                                     >
                                         {link.text}
                                     </a>

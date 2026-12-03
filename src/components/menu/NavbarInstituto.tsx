@@ -69,8 +69,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                             <Link href="/instituto/tecnologia" className="text-white text-[16px] hover:text-[#00b2e3]">Tecnología</Link>
                             <Link href="/instituto/formacion" className="text-white text-[16px] hover:text-[#00b2e3]">Formación</Link>
                             <Link
-                                href="https://www.normapro.es/historias?ref=instituto"
-                                target="_blank" rel="noopener noreferrer"
+                                href="/historias"
                                 className="text-white text-[16px] hover:text-[#00b2e3]"
                             >
                                 Historias con clientes
@@ -86,8 +85,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                             </div>
 
                             <Link
-                                href="https://www.normapro.es/partners?ref=instituto"
-                                target="_blank" rel="noopener noreferrer"
+                                href="/partners"
                                 className="text-white text-[16px] hover:text-[#00b2e3]"
                             >
                                 Hazte Partner
@@ -125,7 +123,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                                 </AnimatePresence>
                                 <Link href="/instituto/tecnologia" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Tecnología</Link>
                                 <Link href="/instituto/formacion" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Formación</Link>
-                                <Link href="https://www.normapro.es/historias?ref=instituto" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Historias con clientes</Link>
+                                <Link href="/historias" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Historias con clientes</Link>
                                 <button onClick={() => setIsMobileSobreNosotrosOpen((prev) => !prev)} className="w-full py-2 flex items-center justify-between font-semibold">
                                     Sobre nosotros
                                     <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileSobreNosotrosOpen ? "rotate-180" : ""}`} />
@@ -137,7 +135,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                                         </motion.div>
                                     )}
                                 </AnimatePresence>
-                            <Link href="https://www.normapro.es/partners?ref=instituto" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Hazte Partner</Link>
+                            <Link href="/partners" onClick={() => setIsMobileMenuOpen(false)} className="py-2 font-semibold">Hazte Partner</Link>
                             <Link href="/contacto" onClick={() => setIsMobileMenuOpen(false)} className="mt-2 rounded-lg px-4 py-2 text-[#010D3D] bg-white font-bold text-center">
                                 Contacta
                             </Link>
