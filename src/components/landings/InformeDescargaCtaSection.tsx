@@ -42,6 +42,7 @@ const InformeDescargaCtaSection = ({ textoDescarga, tituloInforme, imagenInforme
                 onClose={() => setIsModalOpen(false)}
                 tituloInforme={tituloInforme}
                 imagenInforme={imagenInforme}
+                entregaPorCorreo
             />
         </>
     );

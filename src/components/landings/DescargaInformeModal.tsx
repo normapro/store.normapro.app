@@ -10,6 +10,8 @@ type Props = {
     initialEmail?: string;
     tituloInforme?: string;
     imagenInforme?: string | null;
+    /** Solo en la ficha del informe (`/informes/{slug}`): la API manda el enlace al informe por correo. */
+    entregaPorCorreo?: boolean;
 }
 
 type FormValues = {
@@ -48,12 +50,15 @@ const DescargaInformeModal = ({
     initialEmail = '',
     tituloInforme,
     imagenInforme,
+    entregaPorCorreo = false,
 }: Props) => {
     const [values, setValues] = useState<FormValues>(initialValues);
     const [errors, setErrors] = useState<FormErrors>({});
     const [website, setWebsite] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+    // Email al que se ha enviado la solicitud; mientras tenga valor, la ventana muestra la confirmación
+    const [enviadoA, setEnviadoA] = useState<string | null>(null);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -64,6 +69,7 @@ const DescargaInformeModal = ({
         });
         setErrors({});
         setSubmitMessage(null);
+        setEnviadoA(null);
     }, [isOpen, initialEmail]);
 
     // Al cerrar, el foco vuelve al botón que abrió la ventana
@@ -162,7 +168,7 @@ const DescargaInformeModal = ({
                 throw new Error('No hemos podido tramitar tu solicitud. Se ha producido un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.');
             }
 
-            onClose();
+            setEnviadoA(values.email.trim());
             setValues(initialValues);
         } catch (error) {
             const message =
@@ -221,6 +227,31 @@ const DescargaInformeModal = ({
 
                     <div className="flex-1 bg-white p-5 sm:p-6 md:p-8">
                         <div className="mb-5 h-16 w-full rounded-2xl bg-gradient-to-r from-[#47d7c5] to-[#1f9ed8] md:hidden" />
+                        {enviadoA ? (
+                        <div role="status" className="flex min-h-[320px] flex-col items-start justify-center gap-4 text-left">
+                            <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
+                                {entregaPorCorreo ? 'Te lo hemos enviado a tu correo' : 'Hemos recibido tus datos'}
+                            </h3>
+                            {entregaPorCorreo ? (
+                                <p className="text-base sm:text-lg text-[#5e6786]">
+                                    Lo hemos enviado a <strong className="font-bold text-[#1a274e]">{enviadoA}</strong>. Si no lo ves en unos minutos, mira en la carpeta de spam.
+                                </p>
+                            ) : (
+                                <p className="text-base sm:text-lg text-[#5e6786]">
+                                    Gracias. Nuestro equipo revisará tu solicitud y se pondrá en contacto contigo en <strong className="font-bold text-[#1a274e]">{enviadoA}</strong>.
+                                </p>
+                            )}
+                            <button
+                                type="button"
+                                onClick={onClose}
+                                autoFocus
+                                className="rounded-xl bg-[#010d3d] px-10 py-3 text-base sm:text-lg font-bold text-white transition-colors hover:bg-[#04176f]"
+                            >
+                                Cerrar
+                            </button>
+                        </div>
+                        ) : (
+                        <>
                         <h3 className="mb-2 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
                             Recibe el informe gratuito
                         </h3>
@@ -394,6 +425,8 @@ const DescargaInformeModal = ({
                                 </button>
                             </div>
                         </form>
+                        </>
+                        )}
                     </div>
                 </div>
             </div>
