@@ -5,7 +5,6 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Mulish } from "next/font/google";
 import "../../globals.css";
 import Footer from "@/components/Footer";
-import Script from "next/script";
 import ChatManager from "@/components/ChatManager";
 import { SiteProvider, type SiteRef } from "@/context/SiteContext";
 import { headers } from "next/headers";
@@ -64,11 +63,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
         <CookieBanner policyHref={"/politica-de-cookies-ue"} />
         <GoogleAnalytics />
-        <Script
-          src="https://kit.fontawesome.com/0fe2009133.js"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );

@@ -7,7 +7,6 @@ import "../../globals.css";
 import NavbarInstituto from "@/components/menu/NavbarInstituto";
 import FooterInstituto from "@/components/FooterInstituto";
 
-import Script from "next/script";
 import { headers } from "next/headers";
 import JsonLd from "@/components/seo/JsonLd";
 import CookieBanner from "@/components/cookies/CookieBanner";
@@ -54,11 +53,6 @@ export default function InstitutoLayout({ children }: { children: React.ReactNod
         <FooterInstituto />
         <CookieBanner policyHref={absoluteUrl("/politica-de-cookies-ue", "normapro")} />
         <GoogleAnalytics />
-        <Script
-          src="https://kit.fontawesome.com/0fe2009133.js"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
