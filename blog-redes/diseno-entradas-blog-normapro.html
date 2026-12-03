@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Modelos de entrada del blog · NormaPro (propuesta)</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1D4D; --navy2:#010D3D; --crumb:#24335f; --muted:#6e7692;
+    --band:#e9eaee; --aside:#F8F8FA; --pack:#e4f6fc; --line:#d6dae4; --cyan:#00aae0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Mulish,system-ui,sans-serif;color:var(--navy);background:#fff}
+  a{color:inherit}
+  /* Barra de propuesta (no forma parte de la web) */
+  .proto{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--cyan);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .proto b{margin-right:8px}
+  .proto button{font:inherit;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 14px;border-radius:999px;cursor:pointer}
+  .proto button[aria-pressed=true]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+  .proto small{color:var(--muted);flex-basis:100%}
+  /* Cabecera simulada de la web */
+  .topbar{background:linear-gradient(90deg,#e8f4ff,#f3ecff);text-align:center;font-size:12px;padding:6px}
+  .nav{display:flex;align-items:center;gap:28px;padding:14px 10%;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+  .logo{font-weight:900;font-size:20px;display:flex;gap:8px;align-items:center}
+  .logo i{display:inline-block;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#7fd3f5,#b9a6f7)}
+  .nav .sp{flex:1}
+  .btn-entrar{background:var(--navy2);color:#fff;border-radius:8px;padding:8px 16px}
+  .crumbs{width:80%;margin:0 auto;padding:10px 0;font-size:12px;color:var(--crumb)}
+  .crumbs a{font-weight:800;text-decoration:none}
+  .crumbs span{color:var(--muted);margin:0 4px}
+  /* Cuerpo, igual que NoticiaDetalle */
+  main{position:relative;padding:48px 0}
+  main .band{position:absolute;inset:0 0 auto 0;height:360px;background:var(--band)}
+  .grid{position:relative;width:80%;margin:0 auto;display:grid;grid-template-columns:7fr 5fr;gap:32px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr;width:auto;padding:0 20px}.crumbs,.nav{width:auto;padding-left:20px;padding-right:20px}}
+  h1{font-size:35px;line-height:1.05;font-weight:900;margin:0;width:85%}
+  .cats{margin-top:20px;display:flex;gap:20px;font-size:14px;font-weight:800}
+  .cats a{text-decoration:underline;text-underline-offset:2px}
+  .tag-tipo{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none!important}
+  .lead{font-size:19px;line-height:1.4;font-weight:600;margin:22px 0 0;width:85%}
+  figure{margin:32px 0 0;width:85%}
+  figure img{width:100%;max-height:620px;object-fit:cover;display:block}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
+  .fecha{margin-top:28px;font-size:15px}
+  .body{margin-top:16px;width:85%;font-size:15px;line-height:1.5}
+  .body p{margin:0 0 22px}
+  .body h2{font-size:22px;font-weight:900;margin:34px 0 12px}
+  .quote{border-left:4px solid var(--cyan);padding:6px 0 6px 18px;margin:28px 0;font-size:19px;font-weight:800;line-height:1.35}
+  .keybox{background:var(--pack);border-radius:12px;padding:18px 22px;margin:28px 0}
+  .keybox h3{margin:0 0 8px;font-size:16px;font-weight:900}
+  .keybox ul{margin:0;padding-left:18px}
+  .original{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--navy2);border-radius:10px;padding:12px 16px;font-weight:800;text-decoration:none;margin-top:6px}
+  .original small{font-weight:600;color:var(--muted)}
+  /* Vídeo con permiso de cookies (como el bloque que ya tiene la portada) */
+  .video{position:relative;width:85%;margin:32px 0 0;aspect-ratio:16/9;background:#dfe3ec url('fotos-blog-normapro/2026-09-16_desayunos-euronova-computacion-cuantica_1.jpg') center/cover;border-radius:4px;overflow:hidden}
+  .video.vertical{aspect-ratio:9/16;max-width:360px}
+  .video .gate{position:absolute;inset:0;background:rgba(255,255,255,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px}
+  .video .gate p{margin:0;font-size:14px;max-width:340px}
+  .video .gate .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .b1{background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+  .b2{background:#fff;color:var(--navy2);border:1px solid var(--navy2);border-radius:8px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+  .gallery{width:85%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  /* Aside */
+  aside .box{background:var(--aside);border-radius:12px;padding:20px;margin-top:40px}
+  aside h2{font-size:25px;font-weight:800;margin:0 0 16px}
+  .ficha{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:40px}
+  .ficha h3{margin:0 0 12px;font-size:16px;font-weight:900}
+  .ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+  .ficha dt{font-weight:800;color:var(--muted)}
+  .ficha dd{margin:0;font-weight:700}
+  .packcard{background:var(--pack);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:22px 26px;min-height:180px}
+  .packcard h3{font-size:16px;margin:0}
+  .packcard p{font-size:15px;margin:18px 0 0}
+  .packcard .more{display:block;text-align:right;color:var(--cyan);font-weight:900;text-decoration:underline;margin-top:14px}
+  .sol{display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:9px 12px;margin-top:8px;font-weight:800;font-size:15px}
+  .sol svg{width:20px;height:20px;flex:none}
+  .share{display:flex;gap:8px;margin-top:16px;font-size:13px;font-weight:800;align-items:center}
+  .share span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+  .other{width:80%;margin:120px auto 60px}
+  .other h2{font-size:20px;font-weight:900}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .card .c{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .card h3{font-size:15px;margin:6px 0 0}
+  .note{background:#fff7d6;border:1px dashed #d9b400;border-radius:8px;padding:10px 12px;font-size:12px;margin-top:14px;width:85%}
+  .model{display:none}.model.on{display:block}
+</style>
+</head>
+<body>
+
+<div class="proto" role="toolbar" aria-label="Elegir modelo">
+  <b>Propuesta de entrada del blog</b>
+  <button data-m="a" aria-pressed="true">A · Noticia con foto</button>
+  <button data-m="b" aria-pressed="false">B · Noticia con vídeo</button>
+  <button data-m="c" aria-pressed="false">C · Artículo de contenido</button>
+  <small>Base: la página de noticia actual de normapro.es (misma cabecera, banda gris, título, panel «Productos relacionados» y «Otras noticias»). Lo marcado en amarillo es nuevo y necesita cambios en el editor y en la web.</small>
+</div>
+
+<div class="topbar">Encuentra productos específicos para tu empresa en 60 segundos. Descubrir →</div>
+<nav class="nav"><span class="logo"><i></i>NormaPro</span><span>Soluciones ⌄</span><span>Aplicaciones ⌄</span><span>Consultoría ⌄</span><span>Formación</span><span>Historias con clientes</span><span class="sp"></span><span class="btn-entrar">Entrar</span></nav>
+
+<!-- ===================== MODELO A ===================== -->
+<section class="model on" id="m-a">
+  <div class="crumbs"><a href="#">Inicio</a><span>&gt;</span><a href="#">Actualidad</a><span>&gt;</span>NormaPro, en el Día del Compliance Officer de ASCOM</div>
+  <main><div class="band"></div>
+    <div class="grid">
+      <article>
+        <h1>NormaPro, en el Día del Compliance Officer de ASCOM</h1>
+        <div class="cats"><a class="tag-tipo" href="#">Noticia</a><a href="#">Tecnología</a></div>
+        <p class="lead">Juan Manuel Galdón, CEO de NormaPro, asistió en Madrid al Día del Compliance Officer de ASCOM. La gran pregunta de la jornada: cómo gestionar riesgos del siglo XXI con herramientas que estén a la altura.</p>
+        <figure>
+          <img src="fotos-blog-normapro/2026-11-17_dia-compliance-officer-ascom_1.jpg" alt="Diálogo de expertos en el Día del Compliance Officer de ASCOM">
+          <figcaption>Diálogo de expertos «El Compliance Officer frente al reto de la escalada tecnológica» (Madrid, 17 de noviembre de 2026).</figcaption>
+        </figure>
+        <p class="fecha">17 noviembre 2026</p>
+        <div class="body">
+          <p>El 17 de noviembre, Madrid acogió una nueva edición del Día del Compliance Officer, organizado por la Asociación Española de Compliance (ASCOM). NormaPro estuvo presente de la mano de su CEO, Juan Manuel Galdón.</p>
+          <p>Uno de los momentos centrales fue el diálogo «El Compliance Officer frente al reto de la escalada tecnológica», con Alonso Hurtado Bueno (ASCOM y ECIJA), Luis Plaza López (Microsoft) y Francisco Pérez Bes (AEPD).</p>
+          <p>La idea que más resonó: hoy ya no es posible gestionar los riesgos de una empresa solo con una hoja de cálculo…</p>
+          <a class="original" href="#">Ver la publicación original en LinkedIn <small>↗</small></a>
+          <div class="note">Nuevo: entradilla, pie de foto y botón al post original. Hoy el editor solo guarda párrafos de texto plano.</div>
+        </div>
+      </article>
+      <aside>
+        <div class="ficha">
+          <h3>Ficha del evento</h3>
+          <dl>
+            <dt>Evento</dt><dd>Día del Compliance Officer</dd>
+            <dt>Organiza</dt><dd>ASCOM</dd>
+            <dt>Fecha</dt><dd>17 nov 2026</dd>
+            <dt>Lugar</dt><dd>Madrid</dd>
+            <dt>NormaPro</dt><dd>Asistente · Juan Manuel Galdón</dd>
+          </dl>
+          <div class="share"><span>Compartir</span><span>LinkedIn</span><span>Copiar enlace</span></div>
+        </div>
+        <div class="note" style="width:auto">Nuevo: ficha del evento y compartir.</div>
+        <div class="box">
+          <h2>Productos relacionados</h2>
+          <div class="packcard"><h3>Programa integral de compliance penal</h3><p>Pack de ejemplo: el que elijas en el editor.</p><span class="more">Saber más</span></div>
+          <div style="margin-top:28px">
+            <div class="sol"><svg viewBox="0 0 24 24" fill="#010D3D"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>Análisis de Riesgos y Oportunidades</div>
+            <div class="sol"><svg viewBox="0 0 24 24" fill="#010D3D"><path d="M10 3H4a1 1 0 0 0-1 1v16h18V7a1 1 0 0 0-1-1h-8l-2-3z"/></svg>Gestión documental y trazabilidad</div>
+            <div class="sol"><svg viewBox="0 0 24 24" fill="#010D3D"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"/></svg>Gestión de no conformidades</div>
+            <div class="sol"><svg viewBox="0 0 24 24" fill="#010D3D"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z"/></svg>Satisfacción del Cliente</div>
+          </div>
+          <div class="note" style="width:auto">Cada solución con su propio icono (el de la base de datos), sin repetir.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</section>
+
+<!-- ===================== MODELO B ===================== -->
+<section class="model" id="m-b">
+  <div class="crumbs"><a href="#">Inicio</a><span>&gt;</span><a href="#">Actualidad</a><span>&gt;</span>Computación cuántica para empresas: vuelven Los Desayunos del Club Euronova</div>
+  <main><div class="band"></div>
+    <div class="grid">
+      <article>
+        <h1>Computación cuántica para empresas: vuelven Los Desayunos del Club Euronova</h1>
+        <div class="cats"><a class="tag-tipo" href="#">Noticia · Vídeo</a><a href="#">Tecnología</a></div>
+        <p class="lead">NormaPro, patrocinador del Club Euronova, volvió a sentarse a la mesa en Los Desayunos del Club, con una ponencia de Eurecat sobre lo que la computación cuántica puede suponer para las empresas.</p>
+        <div class="video" role="region" aria-label="Vídeo de YouTube">
+          <div class="gate">
+            <p><b>Este vídeo se carga desde YouTube</b>, que instala sus propias cookies.</p>
+            <div class="row"><button class="b1" type="button">Aceptar y ver</button><button class="b2" type="button">Configurar cookies</button></div>
+            <p style="font-size:12px">o <a href="#"><b>míralo en nuestra publicación de LinkedIn ↗</b></a></p>
+          </div>
+        </div>
+        <p class="fecha">Septiembre 2026 · Universidad Europea, Málaga</p>
+        <div class="body">
+          <p>Tras el verano, el Club Euronova retomó sus encuentros en Málaga con una ponencia de Gabriel Anzaldi, director de Ecosistemas de Eurecat…</p>
+          <h2>Fotos del encuentro</h2>
+        </div>
+        <div class="gallery">
+          <img src="fotos-blog-normapro/2026-09-11_club-euronova-eurecat_1.jpg" alt="">
+          <img src="fotos-blog-normapro/2026-06-12_desayunos-club-en-abierto_1.jpg" alt="">
+          <img src="fotos-blog-normapro/2026-05-14_desayunos-uax-mare-nostrum_1.jpg" alt="">
+        </div>
+        <div class="note">Nuevo: el vídeo va arriba, en lugar de la foto, con el mismo aviso de cookies que ya usa la portada («Aceptar y ver»). Si no se aceptan, solo se ve la imagen y el enlace a LinkedIn. Debajo, galería opcional.</div>
+      </article>
+      <aside>
+        <div class="ficha">
+          <h3>Ficha del evento</h3>
+          <dl>
+            <dt>Evento</dt><dd>Los Desayunos del Club</dd>
+            <dt>Organiza</dt><dd>Club Euronova</dd>
+            <dt>Ponente</dt><dd>Gabriel Anzaldi (Eurecat)</dd>
+            <dt>Lugar</dt><dd>Universidad Europea, Málaga</dd>
+            <dt>NormaPro</dt><dd>Patrocinador</dd>
+          </dl>
+        </div>
+        <div class="box">
+          <h2>Productos relacionados</h2>
+          <div class="packcard"><h3>Pack de seguridad de la información</h3><p>Pack de ejemplo.</p><span class="more">Saber más</span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</section>
+
+<!-- ===================== MODELO C ===================== -->
+<section class="model" id="m-c">
+  <div class="crumbs"><a href="#">Inicio</a><span>&gt;</span><a href="#">Actualidad</a><span>&gt;</span>Pérdidas de granza: qué cambia con el nuevo reglamento europeo</div>
+  <main><div class="band"></div>
+    <div class="grid">
+      <article>
+        <h1>Pérdidas de granza: qué cambia con el nuevo reglamento europeo</h1>
+        <div class="cats"><a class="tag-tipo" href="#">Contenido</a><a href="#">Industria</a><a href="#">Medioambiente</a></div>
+        <p class="lead">[Entradilla de ejemplo] Una explicación sencilla de lo que pide el Reglamento (UE) 2025/2365 a las empresas que fabrican, transportan o manipulan granza de plástico.</p>
+        <figure>
+          <img src="fotos-blog-normapro/2026-03-26_perdidas-de-granza_1.jpg" alt="">
+          <figcaption>[Pie de foto]</figcaption>
+        </figure>
+        <p class="fecha">Lectura de 4 minutos</p>
+        <div class="body">
+          <div class="keybox"><h3>Lo que debes saber</h3><ul><li>[Punto clave 1]</li><li>[Punto clave 2]</li><li>[Punto clave 3]</li></ul></div>
+          <h2>¿A quién afecta?</h2>
+          <p>[Texto de ejemplo: aquí irá el cuerpo del artículo, con subtítulos para leerlo de un vistazo.]</p>
+          <div class="quote">«[Frase destacada del artículo]»</div>
+          <h2>Cómo puede ayudarte NormaPro</h2>
+          <p>[Texto de ejemplo.] Vídeo completo: <a href="#"><b>Prevención de pérdidas de granza en YouTube ↗</b></a></p>
+          <div class="note">Nuevo: subtítulos, caja «Lo que debes saber», frase destacada y enlaces dentro del texto. Necesita que el editor guarde texto con formato (como ya hace el de Informes) y no solo párrafos sueltos.</div>
+        </div>
+      </article>
+      <aside>
+        <div class="box">
+          <h2>Productos relacionados</h2>
+          <div class="packcard"><h3>Modelo avanzado NormaPro de gestión del cumplimiento ambiental</h3><p>Pack de ejemplo.</p><span class="more">Saber más</span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</section>
+
+<section class="other">
+  <h2>Otras noticias relacionadas</h2>
+  <div class="cards">
+    <div class="card"><img src="fotos-blog-normapro/2026-06-22_ranking-andalucia-economica_1.jpg" alt=""><div class="c">Noticia</div><h3>NormaPro, en la presentación del Ranking de las 1.200 mayores empresas de Andalucía</h3></div>
+    <div class="card"><img src="fotos-blog-normapro/2026-06-15_fundacion-tres-jaen-aniversario_1.jpg" alt=""><div class="c">Noticia</div><h3>Un año de la Fundación Tres de Jaén</h3></div>
+    <div class="card"><img src="fotos-blog-normapro/2026-06-24_encuentro-aenor-gobernanza_1.jpg" alt=""><div class="c">Noticia</div><h3>Gobernanza y compliance: encuentro junto a AENOR</h3></div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.proto button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.proto button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    document.querySelectorAll('.model').forEach(m=>m.classList.toggle('on',m.id==='m-'+b.dataset.m));
+    window.scrollTo(0,0);
+  }));
+</script>
+</body>
+</html>
