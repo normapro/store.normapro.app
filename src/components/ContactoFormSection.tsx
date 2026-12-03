@@ -102,30 +102,30 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
           <div className="flex flex-col gap-1">
             <label htmlFor="instituto-name" className={labelClass}>Nombre</label>
             <input id="instituto-name" name="name" type="text" required placeholder="Nombre" value={formData.name}
-              onChange={(e) => { setFormData(p => ({ ...p, name: e.target.value })); setIsSent(false); }}
+              onChange={(e) => { setFormData(p => ({ ...p, name: e.target.value })); setIsSent(false); setErrorMessage(null); }}
               className={inputClass} />
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="instituto-email" className={labelClass}>Email</label>
             <input id="instituto-email" name="email" type="email" required placeholder="Email" value={formData.email}
-              onChange={(e) => { setFormData(p => ({ ...p, email: e.target.value })); setIsSent(false); }}
+              onChange={(e) => { setFormData(p => ({ ...p, email: e.target.value })); setIsSent(false); setErrorMessage(null); }}
               className={inputClass} />
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="instituto-subject" className={labelClass}>Asunto</label>
             <input id="instituto-subject" name="subject" type="text" required maxLength={MAX_ASUNTO} placeholder="Escribe el asunto de tu mensaje" value={formData.subject}
-              onChange={(e) => { setFormData(p => ({ ...p, subject: e.target.value })); setIsSent(false); }}
+              onChange={(e) => { setFormData(p => ({ ...p, subject: e.target.value })); setIsSent(false); setErrorMessage(null); }}
               className={inputClass} />
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="instituto-message" className={labelClass}>Mensaje</label>
             <textarea id="instituto-message" name="message" required rows={5} maxLength={MAX_MENSAJE} value={formData.message}
-              onChange={(e) => { setFormData(p => ({ ...p, message: e.target.value })); setIsSent(false); }}
+              onChange={(e) => { setFormData(p => ({ ...p, message: e.target.value })); setIsSent(false); setErrorMessage(null); }}
               className={`${inputClass} resize-none`} />
           </div>
           <label className="flex items-start gap-2 text-sm text-[#010D3D]">
             <input type="checkbox" required checked={aceptaPolitica}
-              onChange={(e) => { setAceptaPolitica(e.target.checked); setIsSent(false); }}
+              onChange={(e) => { setAceptaPolitica(e.target.checked); setIsSent(false); setErrorMessage(null); }}
               className="mt-1" />
             <span>He leído y acepto la <a href={politicaHref} target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>.</span>
           </label>
@@ -157,32 +157,32 @@ const ContactoFormSection = ({ variant = 'default' }: Props) => {
               <div>
                 <label htmlFor="contact-name" className={labelClass}>Nombre</label>
                 <input id="contact-name" name="name" type="text" required placeholder="Nombre" value={formData.name}
-                  onChange={(e) => { setFormData(p => ({ ...p, name: e.target.value })); setIsSent(false); }}
+                  onChange={(e) => { setFormData(p => ({ ...p, name: e.target.value })); setIsSent(false); setErrorMessage(null); }}
                   className={inputClass} />
               </div>
               <div>
                 <label htmlFor="contact-email" className={labelClass}>Email</label>
                 <input id="contact-email" name="email" type="email" required placeholder="Email" value={formData.email}
-                  onChange={(e) => { setFormData(p => ({ ...p, email: e.target.value })); setIsSent(false); }}
+                  onChange={(e) => { setFormData(p => ({ ...p, email: e.target.value })); setIsSent(false); setErrorMessage(null); }}
                   className={inputClass} />
               </div>
               <div>
                 <label htmlFor="contact-subject" className={labelClass}>Asunto</label>
                 <input id="contact-subject" name="subject" type="text" required maxLength={MAX_ASUNTO} placeholder="Escribe el asunto de tu mensaje" value={formData.subject}
-                  onChange={(e) => { setFormData(p => ({ ...p, subject: e.target.value })); setIsSent(false); }}
+                  onChange={(e) => { setFormData(p => ({ ...p, subject: e.target.value })); setIsSent(false); setErrorMessage(null); }}
                   className={inputClass} />
               </div>
             </div>
             <div>
               <label htmlFor="contact-message" className={labelClass}>Mensaje</label>
               <textarea id="contact-message" name="message" required maxLength={MAX_MENSAJE} value={formData.message}
-                onChange={(e) => { setFormData(p => ({ ...p, message: e.target.value })); setIsSent(false); }}
+                onChange={(e) => { setFormData(p => ({ ...p, message: e.target.value })); setIsSent(false); setErrorMessage(null); }}
                 className="h-[136px] w-full resize-none rounded-xl border border-[#C5CBD8] bg-white px-4 py-4 text-[15px] text-[#001B5D] outline-none focus:ring-2 focus:ring-[#00B2E3]" />
             </div>
           </div>
           <label className="mt-10 flex items-start justify-center gap-3 text-[15px] text-[#001B5D]">
             <input type="checkbox" required checked={aceptaPolitica}
-              onChange={(e) => { setAceptaPolitica(e.target.checked); setIsSent(false); }}
+              onChange={(e) => { setAceptaPolitica(e.target.checked); setIsSent(false); setErrorMessage(null); }}
               className="mt-1" />
             <span>He leído y acepto la <a href={politicaHref} target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>.</span>
           </label>
