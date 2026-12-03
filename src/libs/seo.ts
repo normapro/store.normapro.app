@@ -121,6 +121,18 @@ export function pageMetadata({
 	};
 }
 
+// Páginas de la tienda servidas dentro del Instituto: el contenido es de NormaPro, así que la canónica apunta allí.
+export const canonicalEnNormapro = (metadata: Metadata): Metadata => {
+	const canonical = metadata.alternates?.canonical;
+	if (typeof canonical !== "string") return metadata;
+	const url = absoluteUrl(canonical, "normapro");
+	return {
+		...metadata,
+		alternates: { ...metadata.alternates, canonical: url },
+		...(metadata.openGraph ? { openGraph: { ...metadata.openGraph, url } } : {}),
+	};
+};
+
 export type BreadcrumbStep = { name: string; path: string };
 
 // Convierte la lista de pasos al formato anidado que usa el componente Breadcrumb.

@@ -12,7 +12,8 @@ import { headers } from "next/headers";
 import JsonLd from "@/components/seo/JsonLd";
 import CookieBanner from "@/components/cookies/CookieBanner";
 import GoogleAnalytics from "@/components/cookies/GoogleAnalytics";
-import { absoluteUrl, INSTITUTO_SITE_NAME, INSTITUTO_SITE_URL, INSTITUTO_OG_IMAGE, isIndexableHost, organizationJsonLd } from "@/libs/seo";
+import { SiteProvider } from "@/context/SiteContext";
+import { INSTITUTO_SITE_NAME, INSTITUTO_SITE_URL, INSTITUTO_OG_IMAGE, isIndexableHost, organizationJsonLd } from "@/libs/seo";
  
 const mulish = Mulish({
   variable: "--font-mulish",
@@ -50,9 +51,12 @@ export default function InstitutoLayout({ children }: { children: React.ReactNod
       <body className="font-sans">
         <JsonLd data={organizationJsonLd("instituto")} />
         <NavbarInstituto />
-        {children}
+        {/* Las páginas de la tienda que se sirven aquí toman el aspecto del Instituto. */}
+        <SiteProvider siteRef="instituto">
+          {children}
+        </SiteProvider>
         <FooterInstituto />
-        <CookieBanner policyHref={absoluteUrl("/politica-de-cookies-ue", "normapro")} />
+        <CookieBanner policyHref="/politica-de-cookies-ue" />
         <GoogleAnalytics />
         <Script
           src="https://kit.fontawesome.com/0fe2009133.js"
