@@ -42,7 +42,7 @@ const AmbitosTabs = ({ sectorSlug, ambitoSlug }: Props) => {
 				const data = await response.json();
 				setAmbitos(data);
 				const foundAmbito = data.find((a: Ambito) => a.slug === ambitoSlug);
-				const slugToSelect = foundAmbito ? foundAmbito.slug : "all";
+				const slugToSelect = foundAmbito ? foundAmbito.slug : data[0]?.slug ?? "all";
 
 				setSelectedSlug(slugToSelect);
 				fetchSoluciones(slugToSelect, sectorSlug);
