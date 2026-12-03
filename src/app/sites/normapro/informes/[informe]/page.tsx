@@ -116,6 +116,21 @@ function normalizeResponsablesField(field: unknown): ResponsableInforme[] {
 	});
 }
 
+// La API devuelve la fecha del informe como "AAAA-MM-DD" (o null). Se muestra como las fechas de los eventos
+// (día, mes abreviado en mayúsculas y año) y se construye en hora local para que no cambie de día por la zona horaria.
+function formatFechaInforme(fecha?: string | null): { texto: string; iso: string } | null {
+	const partes = fecha?.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+	if (!partes) return null;
+
+	const date = new Date(Number(partes[1]), Number(partes[2]) - 1, Number(partes[3]));
+	if (Number.isNaN(date.getTime())) return null;
+
+	const day = date.getDate().toString().padStart(2, "0");
+	const month = date.toLocaleString("es-ES", { month: "short" }).toUpperCase().replace(".", "");
+
+	return { texto: `${day} ${month} ${date.getFullYear()}`, iso: `${partes[1]}-${partes[2]}-${partes[3]}` };
+}
+
 async function fileExistsInPublic(publicRelativePath: string): Promise<boolean> {
 	const relativePath = publicRelativePath.replace(/^\/+/, "");
 	const absolutePath = path.join(process.cwd(), "public", relativePath);
@@ -237,6 +252,7 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 	const indiceItems = data.indiceSafe;
 	const responsables = data.responsablesSafe;
 	const textoDescarga = data.textoDescarga?.trim() || "";
+	const fecha = formatFechaInforme(data.fecha);
 
 	const steps = [
 		{ name: "Inicio", path: "/" },
@@ -274,6 +290,11 @@ export default async function InformeDetallePage({ params }: InformeDetallePageP
 							<h1 className="text-[32px] md:text-[45px] font-extrabold leading-[1.08] text-[#010d3d]">
 								{titulo}
 							</h1>
+							{fecha ? (
+								<p className="mt-6 text-[15px] font-bold text-[#010d3d]">
+									<time dateTime={fecha.iso}>{fecha.texto}</time>
+								</p>
+							) : null}
 						</div>
 
 						<aside className="relative z-20 lg:translate-y-16">
