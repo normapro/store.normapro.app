@@ -28,6 +28,16 @@ git fetch <ruta>/traspaso/plataforma/normapro-lab-ramas.bundle "refs/heads/*:ref
 
 Con eso aparecen las 3 ramas en local. **No hagas `push` de ellas a `normapro-lab` hasta el PR.**
 
+**Si no tienes el paquete a mano:** el trabajo de la 3550 también está en el canvas «Plantillas de correo api-mailing NormaPro» (https://claude.ai/artifact/KHk2ES3zXRcWgyNuZJHUEF), en la carpeta `project/entregables-3550/`. Ahí están los 11 HTML finales con su README, la migración (`.js` y los `.sql` de subida y bajada), el documento de las 9 PBI y `generar.py`. Para rehacer la rama a mano:
+1. Crea `fix/3550-plantillas-correo` desde `main`.
+2. Copia los HTML a `apps/api-mailing/templates/`.
+3. Copia la migración a `databases/n5Database/src/n5-migrations/migrations/` y sus `.sql` a `migrations/sqls/`.
+4. Copia el documento a `docs/notificaciones/`.
+
+Las otras 2 ramas son cambios pequeños y se pueden rehacer leyendo sus mensajes de commit:
+- `fix/correos-textos-urgentes` cambia el remitente de los correos de normapro-scripts-jobs.
+- `fix/api-mailing-sin-ruta-test` quita la ruta `GET /v1/mail/test`.
+
 **El informe llega también desde las historias de éxito (D.23).** Está subido, sin PR:
 
 | Repo | Rama | Qué hace |
