@@ -7,6 +7,29 @@ Este documento dice dónde lo dejamos y qué hay que hacer mañana.
 
 **Regla de siempre: nada entra en `main` sin PR, y Antonio revisa cada PR.** Todo el trabajo está subido a GitHub en ramas `fix/*`. No se ha tocado `main` y no hay ningún PR abierto.
 
+### 0. Nueva forma de trabajar que pide Antonio (desde el 3/12)
+
+Antonio quiere que no vayamos «a salto de mata». Todo el trabajo se apunta en **Azure DevOps**:
+- Proyecto «Normapro N5». Juanma ya tiene acceso.
+- **Tarea asignada: 3550**, con sus criterios de aceptación: https://dev.azure.com/InstitutodeInnovacionCienciayEmpresa/Normapro%20N5/_workitems/edit/3550
+- **Cada commit lleva `#AB3550`** en el mensaje. Así se enlaza solo con la tarea.
+  - Los commits ya subidos en las ramas `fix/*` no lo llevan. No reescribir la historia. Poner `#AB3550` en el título y la descripción de cada PR, y en los commits nuevos.
+- **Antes de tocar código, leer los criterios de aceptación de la 3550.** Lo que no esté en la tarea se pregunta a Antonio, no se hace por libre.
+  - Claude no puede entrar en Azure DevOps porque pide iniciar sesión. Juanma tiene que copiarle el texto de la tarea.
+
+Sus dos procedimientos están en este PC, en `Documents\SECRET\NORMAPRO-DOCS\procedimientos-antonio\`. Antonio dice que aún los está repasando. No se suben a git porque son documentos internos. Lo esencial:
+- **Orden de las piezas en Azure:** Épica → Feature → Product Backlog Item (historia de usuario) → Tarea.
+- **Estados de una tarea:** To Do → In Progress → Done. Cada uno actualiza los estados de sus tareas en el sprint.
+- **Una historia pasa por:** Nuevo → Pendiente de aprobación → En proceso → Test → Finalizado.
+- **Una tarea sigue estos pasos:** necesidades → propuesta de solución y esfuerzo → implementación → test → producción.
+- **El código** se sube con commits diarios. El PR va a la rama **`test`** para probarlo antes de producción, así que hay que preguntar a Antonio si las PRs de las APIs van a `test` o a `main`.
+- **Cada entrega pasa tres validaciones:**
+  - de TI (Product Owner);
+  - de código (QA);
+  - de diseño.
+- **Una librería nueva** necesita el visto bueno del equipo, con un análisis de riesgos.
+- **Diseño:** los wireframes se hacen en Adobe XD, y el código tiene que calcarlos.
+
 ---
 
 ## 1. Lo primero mañana (por orden)
