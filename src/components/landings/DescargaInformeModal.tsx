@@ -10,7 +10,10 @@ type Props = {
     initialEmail?: string;
     tituloInforme?: string;
     imagenInforme?: string | null;
-    /** Solo en la ficha del informe (`/informes/{slug}`): la API manda el enlace al informe por correo. */
+    /**
+     * La API manda el enlace al informe por correo: en la ficha del informe (`/informes/{slug}`) y en las
+     * landings cuyo bloque «Descarga informe» tiene enlace. Sin esto, la ventana no promete el envío.
+     */
     entregaPorCorreo?: boolean;
 }
 
@@ -253,7 +256,7 @@ const DescargaInformeModal = ({
                         ) : (
                         <>
                         <h3 className="mb-2 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
-                            Recibe el informe gratuito
+                            {entregaPorCorreo ? 'Recibe el informe gratuito' : 'Solicita el informe gratuito'}
                         </h3>
                         {tituloInforme && (
                             <p className="mb-2 text-sm font-bold uppercase text-[#1f2f67]">
@@ -261,7 +264,9 @@ const DescargaInformeModal = ({
                             </p>
                         )}
                         <p className="mb-5 sm:mb-6 text-base sm:text-lg text-[#5e6786]">
-                            Rellena este formulario y recibe en tu email este informe de manera gratuita.
+                            {entregaPorCorreo
+                                ? 'Rellena este formulario y te lo enviamos a tu email de manera gratuita.'
+                                : 'Déjanos tus datos y nuestro equipo se pondrá en contacto contigo.'}
                         </p>
 
                         <form className="space-y-4" onSubmit={handleSubmit}>

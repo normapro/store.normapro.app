@@ -9,9 +9,24 @@ type Props = {
     title: string;
     claim: string;
     buttonText: string;
+    /** Enlace al informe (lo pone el equipo en el editor). Con enlace https, la API lo manda por correo. */
+    informeUrl?: string;
+    informeTitulo?: string;
 }
 
-const DescargaInformeSection = ({ title, claim, buttonText }: Props) => {
+/** Igual que en la API: solo un enlace https completo cuenta como informe que se puede enviar. */
+const esEnlaceHttps = (valor?: string): boolean => {
+    const limpio = valor?.trim() ?? '';
+    if (!limpio || /\s/.test(limpio)) return false;
+    try {
+        const url = new URL(limpio);
+        return url.protocol === 'https:' && url.hostname.includes('.');
+    } catch {
+        return false;
+    }
+};
+
+const DescargaInformeSection = ({ title, claim, buttonText, informeUrl, informeTitulo }: Props) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
@@ -36,7 +51,12 @@ const DescargaInformeSection = ({ title, claim, buttonText }: Props) => {
                 </div>
             </section>
 
-            <DescargaInformeModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+            <DescargaInformeModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                tituloInforme={informeTitulo?.trim() || undefined}
+                entregaPorCorreo={esEnlaceHttps(informeUrl)}
+            />
         </>
     );
 };
