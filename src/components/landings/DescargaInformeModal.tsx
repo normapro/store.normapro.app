@@ -54,7 +54,7 @@ const DescargaInformeModal = ({
     const [website, setWebsite] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState<string | null>(null);
-    // Correo al que se ha enviado el informe; si hay valor, se muestra el aviso en lugar del formulario
+    // Correo al que hemos escrito; si hay valor, se muestra el aviso en lugar del formulario
     const [correoEnviado, setCorreoEnviado] = useState<string | null>(null);
 
     useEffect(() => {
@@ -228,10 +228,10 @@ const DescargaInformeModal = ({
                             <div role="status" className="flex h-full flex-col justify-center">
                                 <h3 className="mb-3 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
                                     <span className="mr-2 font-black text-[#119F3B]">✓</span>
-                                    Te lo hemos enviado a tu correo
+                                    Revisa tu correo
                                 </h3>
                                 <p className="mb-2 text-base sm:text-lg text-[#5e6786]">
-                                    Hemos enviado {tituloInforme ? <>«{tituloInforme}»</> : 'el informe'} a <strong className="text-[#1a274e] break-all">{correoEnviado}</strong>.
+                                    Hemos recibido tu solicitud {tituloInforme ? <>de «{tituloInforme}» </> : ''}y te hemos escrito a <strong className="text-[#1a274e] break-all">{correoEnviado}</strong>.
                                 </p>
                                 <p className="mb-8 text-base sm:text-lg text-[#5e6786]">
                                     Si no lo ves en unos minutos, mira en la carpeta de correo no deseado.
