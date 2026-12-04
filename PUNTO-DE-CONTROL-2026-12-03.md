@@ -13,6 +13,44 @@ Este documento dice dónde lo dejamos y qué hay que hacer mañana.
 - **Para que no vuelva a pasar:** en Vercel, desconectar `normapro-lab` o poner `exit 0` en *Settings › Git › Ignored Build Step*. Antes, preguntar a Antonio si alguien usa ese proyecto.
 - **Las ramas de la web y de la API de la web** (`api-store`, `store`) siguen subidas, como estaban.
 
+### 00. Cierre del 4/12 (léelo primero)
+
+**Ramas de la plataforma (`normapro-lab`), en un paquete.** No se suben a ese repo porque dispararían el error de Vercel. Van en `plataforma/normapro-lab-ramas.bundle`, en esta rama `traspaso`, y llevan:
+- `fix/3550-plantillas-correo`
+- `fix/correos-textos-urgentes`
+- `fix/api-mailing-sin-ruta-test`
+
+Para recuperarlas en otro PC, dentro de un clon de `normapro-lab` con `main` al día:
+
+```
+git fetch <ruta>/traspaso/plataforma/normapro-lab-ramas.bundle "refs/heads/*:refs/heads/*"
+```
+
+Con eso aparecen las 3 ramas en local. **No hagas `push` de ellas a `normapro-lab` hasta el PR.**
+
+**El informe llega también desde las historias de éxito (D.23).** Está subido, sin PR:
+
+| Repo | Rama | Qué hace |
+|---|---|---|
+| api-store | `fix/d-23-informe-historias` (`fbd8477`, sobre `fix/d-23-informe-por-correo`) | Si «Descargar informe» se pide desde `/historias/{slug}`, el correo lleva el enlace que el equipo puso en el bloque. Solo admite https. 108 tests en verde. |
+| editor | `fix/d-23-enlace-informe` (`c64cc7a`, sobre `main`) | Añade dos campos opcionales al bloque «Descarga informe»: `informeUrl` e `informeTitulo`. El build pasa. |
+| store | `fix/d-23-aviso-historias` (`884329f`, sobre `fix/d-23-aviso-enviado`) | El bloque lee esos campos. Con enlace, la ventana dice «te lo enviamos a tu email». Sin enlace, ya no lo promete: «Déjanos tus datos y nuestro equipo se pondrá en contacto contigo». `tsc`: sin errores nuevos. |
+
+- **Falta lo principal: los PDF.** Los informes completos de Bosch, Calidad Pascual y EMACSA no existen en la web ni en los repos. Cuando estén, se pone su enlace en el editor, en el bloque «Descarga informe» de cada historia.
+- **Orden de despliegue:** primero la API, después el editor y por último la web.
+
+**Ramas de la otra sesión, solo en local en el PC de casa** (no se subieron):
+
+| Repo | Rama | Commit | Base |
+|---|---|---|---|
+| store | `fix/er-1-iconos-noticia` | `825ccf7` | `fix/41-5-noticia-detalle` |
+| api-store | `fix/d-24-limpiar-citas-ia` | `8eb112b` | |
+| api-store | `fix/cn-5-modelos-blog` | `3af7462` | |
+| editor | `fix/cn-5-modelos-blog` | `44685ea` | |
+
+- Subidas antes por esa sesión, y se quedan en GitHub: en store, `fix/46-4-modal-aviso-correo` y `fix/erratas-codigo-textos`.
+- El diseño de las entradas del blog está en un artifact de Claude, no en git.
+
 ### 0. Nueva forma de trabajar que pide Antonio (desde el 3/12)
 
 Antonio quiere que no vayamos «a salto de mata». Todo el trabajo se apunta en **Azure DevOps**:
