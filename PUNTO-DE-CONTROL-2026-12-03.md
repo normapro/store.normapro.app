@@ -5,7 +5,13 @@ Este documento dice dónde lo dejamos y qué hay que hacer mañana.
 - Los informes de correos están en `correos/`.
 - Lo del blog y las redes está en `blog-redes/`.
 
-**Regla de siempre: nada entra en `main` sin PR, y Antonio revisa cada PR.** Todo el trabajo está subido a GitHub en ramas `fix/*`. No se ha tocado `main` y no hay ningún PR abierto.
+**Regla de siempre: nada entra en `main` sin PR, y Antonio revisa cada PR.** No se ha tocado `main` y no hay ningún PR abierto.
+
+**Regla nueva (4/12): SIN PR NO SE SUBE NADA, y ahora no se hacen PR.** Se hace commit solo en local y no se hace `git push` hasta que Juanma pida el PR.
+- **Por qué:** cada rama subida a `normapro-lab` dispara en Vercel una vista previa con `ng build`, que siempre falla. El repo es un monorepo Nx sin `angular.json` en la raíz, y llega un correo de error.
+- **Lo que se hizo:** el 4/12 se borraron de GitHub `fix/3550-plantillas-correo`, `fix/correos-textos-urgentes` y `fix/api-mailing-sin-ruta-test`. **Siguen en local, en el PC de casa** (repo `normapro-lab`, ramas con el mismo nombre). En el PC del trabajo no están.
+- **Para que no vuelva a pasar:** en Vercel, desconectar `normapro-lab` o poner `exit 0` en *Settings › Git › Ignored Build Step*. Antes, preguntar a Antonio si alguien usa ese proyecto.
+- **Las ramas de la web y de la API de la web** (`api-store`, `store`) siguen subidas, como estaban.
 
 ### 0. Nueva forma de trabajar que pide Antonio (desde el 3/12)
 
@@ -39,7 +45,8 @@ Sus dos procedimientos están en este PC, en `Documents\SECRET\NORMAPRO-DOCS\pro
   - «Ticket nuevo» dice «Se ha abierto un ticket», porque le llega también a quien lo abre.
   - La plantilla 6 llevaba el logo de Macrosad. Ahora lleva el de NormaPro.
   - Asuntos corregidos: «Se ha asignado un ticket», y «Ticket cerrado» para la 5 y la 12, que solo se envían al cerrar.
-- **HTML hecho (4/12):** rama `fix/3550-plantillas-correo` de normapro-lab (commit `62bd466f3`, subida, sin PR).
+- **HTML hecho (4/12):** rama `fix/3550-plantillas-correo` de normapro-lab, **solo en local** (commits `62bd466f3` y `1772baf6b`).
+  - **Documento de lo que queda fuera de `api-mailing`, hecho (4/12):** `docs/notificaciones/3550-notificaciones-fuera-de-api-mailing.md`, en la misma rama. Son 9 propuestas de PBI (de la A a la I) con descripción y criterios de aceptación, listas para pasarlas a Azure. Cumple el tercer criterio de la 3550.
   - Las plantillas están en `apps/api-mailing/templates/`, con un `README.md` para Antonio.
   - Migración `n5-migrations/20261204100000-3550-plantillas-correo`. El `down` restaura lo que había en producción.
   - Probadas en el navegador con datos de ejemplo, en ordenador y en móvil.
