@@ -54,6 +54,8 @@ const DescargaInformeModal = ({
     const [website, setWebsite] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+    // Correo al que se ha enviado el informe; si hay valor, se muestra el aviso en lugar del formulario
+    const [correoEnviado, setCorreoEnviado] = useState<string | null>(null);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -64,6 +66,7 @@ const DescargaInformeModal = ({
         });
         setErrors({});
         setSubmitMessage(null);
+        setCorreoEnviado(null);
     }, [isOpen, initialEmail]);
 
     // Al cerrar, el foco vuelve al botón que abrió la ventana
@@ -162,7 +165,7 @@ const DescargaInformeModal = ({
                 throw new Error('No hemos podido tramitar tu solicitud. Se ha producido un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.');
             }
 
-            onClose();
+            setCorreoEnviado(values.email.trim());
             setValues(initialValues);
         } catch (error) {
             const message =
@@ -221,6 +224,30 @@ const DescargaInformeModal = ({
 
                     <div className="flex-1 bg-white p-5 sm:p-6 md:p-8">
                         <div className="mb-5 h-16 w-full rounded-2xl bg-gradient-to-r from-[#47d7c5] to-[#1f9ed8] md:hidden" />
+                        {correoEnviado ? (
+                            <div role="status" className="flex h-full flex-col justify-center">
+                                <h3 className="mb-3 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
+                                    <span className="mr-2 font-black text-[#119F3B]">✓</span>
+                                    Te lo hemos enviado a tu correo
+                                </h3>
+                                <p className="mb-2 text-base sm:text-lg text-[#5e6786]">
+                                    Hemos enviado {tituloInforme ? <>«{tituloInforme}»</> : 'el informe'} a <strong className="text-[#1a274e] break-all">{correoEnviado}</strong>.
+                                </p>
+                                <p className="mb-8 text-base sm:text-lg text-[#5e6786]">
+                                    Si no lo ves en unos minutos, mira en la carpeta de correo no deseado.
+                                </p>
+                                <div>
+                                    <button
+                                        type="button"
+                                        onClick={onClose}
+                                        className="w-full sm:w-auto rounded-xl bg-[#010d3d] px-10 py-3 text-base sm:text-lg font-bold text-white transition-colors hover:bg-[#04176f]"
+                                    >
+                                        Cerrar
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                        <>
                         <h3 className="mb-2 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
                             Recibe el informe gratuito
                         </h3>
@@ -394,6 +421,8 @@ const DescargaInformeModal = ({
                                 </button>
                             </div>
                         </form>
+                        </>
+                        )}
                     </div>
                 </div>
             </div>
