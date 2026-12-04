@@ -15,7 +15,7 @@ Este documento dice dónde lo dejamos y qué hay que hacer mañana.
 
 ### 00. Cierre del 4/12 (léelo primero)
 
-**Ramas de la plataforma (`normapro-lab`), en un paquete.** No se suben a ese repo porque dispararían el error de Vercel. Van en `plataforma/normapro-lab-ramas.bundle`, en esta rama `traspaso`, y llevan:
+**Ramas de la plataforma (`normapro-lab`), en un paquete.** No se suben a ese repo porque dispararían el error de Vercel. Van en el paquete `plataforma/normapro-lab-ramas.bundle`. **Ese archivo NO está subido a GitHub y solo existe en el PC de casa**, en la carpeta `traspaso`. Para usarlo en otro PC hay que copiarlo a mano, por ejemplo con un USB. Lleva:
 - `fix/3550-plantillas-correo`
 - `fix/correos-textos-urgentes`
 - `fix/api-mailing-sin-ruta-test`
