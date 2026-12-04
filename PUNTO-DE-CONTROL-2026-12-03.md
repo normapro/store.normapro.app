@@ -30,6 +30,23 @@ Sus dos procedimientos están en este PC, en `Documents\SECRET\NORMAPRO-DOCS\pro
 - **Una librería nueva** necesita el visto bueno del equipo, con un análisis de riesgos.
 - **Diseño:** los wireframes se hacen en Adobe XD, y el código tiene que calcarlos.
 
+### 0.1 Tarea 3550: dónde vamos (4/12)
+
+- **Qué pide:** revisar la imagen de las notificaciones. Solo `api-mailing` y solo sus plantillas.
+  - Las plantillas están en la tabla `MAIL_TemplatesTEM`. Son 11, con id 1-12 (no existe la 3).
+- **Diseño hecho:** lienzo «Plantillas de correo api-mailing NormaPro», https://claude.ai/artifact/KHk2ES3zXRcWgyNuZJHUEF. Juanma lo ha visto bien.
+  - Lleva texto de vista previa en todas.
+  - «Ticket nuevo» dice «Se ha abierto un ticket», porque le llega también a quien lo abre.
+  - La plantilla 6 llevaba el logo de Macrosad. Ahora lleva el de NormaPro.
+  - Asuntos corregidos: «Se ha asignado un ticket», y «Ticket cerrado» para la 5 y la 12, que solo se envían al cerrar.
+- **Siguiente paso:** pasar cada plantilla a HTML de correo que se vea bien en el móvil. Después, preparar para Antonio los `UPDATE` de la tabla.
+- **Para el documento de cosas fuera de la 3550** (necesitan código, no plantilla):
+  1. El asunto de los tickets es un texto fijo, sin variables. Por eso Gmail junta todos los avisos en una sola conversación. Habría que poner el número de ticket en el asunto (api-ticketsupport o api-mailing).
+  2. Los correos de tickets no tienen botón para abrir el ticket, porque no se les pasa ninguna URL.
+  3. La descripción del ticket se mete en el HTML sin escapar.
+  4. Lo que ya teníamos: los textos de `fix/correos-textos-urgentes` (api-auth, kpis, enterpriseconfig, scripts-jobs) y el resto de `correos/inventario-correos-plataforma.md`.
+  5. Seguridad, aparte y urgente: ruta `/test` de api-mailing (`fix/api-mailing-sin-ruta-test`), `/send` sin autenticación y la plantilla legible sin sesión. La clave de Mandrill es la misma en el repo viejo `normapro/api-mailing.normapro.app` (abandonado; conviene archivarlo) y en `mandrill.json` de la plataforma: hay que rotarla.
+
 ---
 
 ## 1. Lo primero mañana (por orden)
