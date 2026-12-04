@@ -194,7 +194,7 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
               <button onClick={() => { setIsSearchOpen((prev) => !prev); setIsMobileMenuOpen(false); }} className={`p-2 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isSearchOpen ? "bg-[#eceef5]" : "hover:bg-gray-100"}`} aria-label="Abrir buscador">
                 <FontAwesomeIcon icon={faMagnifyingGlass} className="text-[#010d3d]" />
               </button>
-              <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menu movil">
+              <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menú móvil">
                 <FontAwesomeIcon icon={isMobileMenuOpen ? faXmark : faBars} className="text-[#010d3d]" />
               </button>
             </div>
