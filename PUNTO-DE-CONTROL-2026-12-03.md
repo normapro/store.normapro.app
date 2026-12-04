@@ -15,28 +15,22 @@ Este documento dice dónde lo dejamos y qué hay que hacer mañana.
 
 ### 00. Cierre del 4/12 (léelo primero)
 
-**Ramas de la plataforma (`normapro-lab`), en un paquete.** No se suben a ese repo porque dispararían el error de Vercel. Van en el paquete `plataforma/normapro-lab-ramas.bundle`. **Ese archivo NO está subido a GitHub y solo existe en el PC de casa**, en la carpeta `traspaso`. Para usarlo en otro PC hay que copiarlo a mano, por ejemplo con un USB. Lleva:
-- `fix/3550-plantillas-correo`
-- `fix/correos-textos-urgentes`
-- `fix/api-mailing-sin-ruta-test`
+**Ramas de la plataforma (`normapro-lab`): YA ESTÁN EN GITHUB** (subidas el 4/12 con permiso de Juanma). Vercel las marcará con ✗ porque su proyecto ejecuta `ng build` y el repo no tiene `angular.json`. Es la configuración de Vercel, no el código. Las ramas son:
+- `fix/3550-plantillas-correo` (`1772baf6b`): 11 plantillas, migración y documento de las 9 PBI.
+- `fix/api-mailing-sin-ruta-test` (`8c3cb1829`): quita `GET /v1/mail/test`, que devolvía la clave de Mandrill. **Es urgente.**
+- `fix/correos-textos-urgentes` (`d49fcb521`): cambia el remitente de los correos de normapro-scripts-jobs.
 
-Para recuperarlas en otro PC, dentro de un clon de `normapro-lab` con `main` al día:
+En el PC del trabajo basta con `git fetch origin` dentro de `normapro-lab`. Después, `git switch fix/3550-plantillas-correo`. No hace falta el paquete ni el USB. Los PR se abren hacia `main` (o hacia `test`, si Antonio lo pide), y en Azure DevOps se enlazan a la tarea 3550.
 
-```
-git fetch <ruta>/traspaso/plataforma/normapro-lab-ramas.bundle "refs/heads/*:refs/heads/*"
-```
+Copia de seguridad del trabajo de la 3550: canvas «Plantillas de correo api-mailing NormaPro» (https://claude.ai/artifact/KHk2ES3zXRcWgyNuZJHUEF), carpeta `project/entregables-3550/`.
 
-Con eso aparecen las 3 ramas en local. **No hagas `push` de ellas a `normapro-lab` hasta el PR.**
-
-**Si no tienes el paquete a mano:** el trabajo de la 3550 también está en el canvas «Plantillas de correo api-mailing NormaPro» (https://claude.ai/artifact/KHk2ES3zXRcWgyNuZJHUEF), en la carpeta `project/entregables-3550/`. Ahí están los 11 HTML finales con su README, la migración (`.js` y los `.sql` de subida y bajada), el documento de las 9 PBI y `generar.py`. Para rehacer la rama a mano:
-1. Crea `fix/3550-plantillas-correo` desde `main`.
-2. Copia los HTML a `apps/api-mailing/templates/`.
-3. Copia la migración a `databases/n5Database/src/n5-migrations/migrations/` y sus `.sql` a `migrations/sqls/`.
-4. Copia el documento a `docs/notificaciones/`.
-
-Las otras 2 ramas son cambios pequeños y se pueden rehacer leyendo sus mensajes de commit:
-- `fix/correos-textos-urgentes` cambia el remitente de los correos de normapro-scripts-jobs.
-- `fix/api-mailing-sin-ruta-test` quita la ruta `GET /v1/mail/test`.
+**PR abiertos el 4/12 por la otra sesión:**
+- store #37: `fix/er-1-iconos-noticia` → `fix/41-5-noticia-detalle`.
+- store #38: `fix/46-4-modal-aviso-correo` → `fix/46-3-modal-descarga`. **Choca con `fix/d-23-aviso-enviado`, así que solo puede entrar uno.** Recomiendo cerrar el #38 y quedarse con la d-23.
+- store #39: `fix/erratas-codigo-textos` → `main`. Choca con `plan-optimizacion-home` en `Footer.tsx` y `Navbar.tsx`.
+- api-store #26: `fix/d-24-limpiar-citas-ia` → `main`.
+- api-store #27: `fix/cn-5-modelos-blog` → `main`. **Antes hay que ejecutar `sqls/actualidad_modelos.sql`.**
+- editor #4: `fix/cn-5-modelos-blog` → `main`. Va junto con api-store #27.
 
 **El informe llega también desde las historias de éxito (D.23).** Está subido, sin PR:
 
