@@ -122,7 +122,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                 : undefined
             }
           >
-            <img src={finalUrl} alt="hero visual" className="max-w-md w-full h-auto" />
+            <img src={finalUrl} alt="Ilustración principal" className="max-w-md w-full h-auto" />
           </div>
         ) : null}
       </div>

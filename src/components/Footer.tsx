@@ -173,7 +173,7 @@ acepta_politica: aceptaNewsletter,
 							</Link>
 							<Image
 								src="/footer/iconoInstituto.svg"
-								alt="Instituto de Innovación Ciencia y Empresa"
+								alt="Instituto de Innovación, Ciencia y Empresa"
 								width={160}
 								height={80}
 							/>
