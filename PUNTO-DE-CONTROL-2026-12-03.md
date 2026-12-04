@@ -39,7 +39,15 @@ Sus dos procedimientos están en este PC, en `Documents\SECRET\NORMAPRO-DOCS\pro
   - «Ticket nuevo» dice «Se ha abierto un ticket», porque le llega también a quien lo abre.
   - La plantilla 6 llevaba el logo de Macrosad. Ahora lleva el de NormaPro.
   - Asuntos corregidos: «Se ha asignado un ticket», y «Ticket cerrado» para la 5 y la 12, que solo se envían al cerrar.
-- **Siguiente paso:** pasar cada plantilla a HTML de correo que se vea bien en el móvil. Después, preparar para Antonio los `UPDATE` de la tabla.
+- **HTML hecho (4/12):** rama `fix/3550-plantillas-correo` de normapro-lab (commit `62bd466f3`, subida, sin PR).
+  - Las plantillas están en `apps/api-mailing/templates/`, con un `README.md` para Antonio.
+  - Migración `n5-migrations/20261204100000-3550-plantillas-correo`. El `down` restaura lo que había en producción.
+  - Probadas en el navegador con datos de ejemplo, en ordenador y en móvil.
+  - **El asunto de la 7 y la 8 no se cambia:** la base de datos busca esas plantillas por su asunto.
+  - Falta preguntar a Antonio si el PR va a `test` o a `main`, y quién ejecuta la migración.
+- **Más cosas fuera de la 3550, encontradas al hacerlo:**
+  - La plantilla 8 seguramente no se envía nunca: api-documentsmap llama a `/v1/mail/send/documentRequest`, que no existe.
+  - La plantilla 6 (cron) se envía a un Gmail fijo, por un `TODO`.
 - **Para el documento de cosas fuera de la 3550** (necesitan código, no plantilla):
   1. El asunto de los tickets es un texto fijo, sin variables. Por eso Gmail junta todos los avisos en una sola conversación. Habría que poner el número de ticket en el asunto (api-ticketsupport o api-mailing).
   2. Los correos de tickets no tienen botón para abrir el ticket, porque no se les pasa ninguna URL.
