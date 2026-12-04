@@ -6,7 +6,8 @@ import API_ENDPOINTS from '@/config/api';
 import { Actualidad } from '@/types/actualidad';
 import { ItemListPack } from '@/types/pack';
 import { ItemListSolucion } from '@/types/solucion';
-import { faBookOpen, faCircleDot, faFolderOpen, faGear, faMicrochip, faUserTie, faXmarkCircle } from '@fortawesome/free-solid-svg-icons';
+import { library, IconName, IconPrefix, IconProp } from '@fortawesome/fontawesome-svg-core';
+import { fas, faUserTie } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
@@ -44,17 +45,14 @@ const parseCategorias = (categoria: string | null): string[] => {
 		.filter((item) => item.length > 0);
 };
 
-const iconForSolution = (index: number) => {
-	const iconSet = [
-		faBookOpen,
-		faFolderOpen,
-		faCircleDot,
-		faXmarkCircle,
-		faGear,
-		faMicrochip,
-	];
+library.add(fas);
 
-	return iconSet[index % iconSet.length];
+// Cada solución lleva su propio icono («fas fa-...»), como en el listado de soluciones
+const iconoSolucion = (uriIcon?: string | null): IconProp => {
+	const partes = (uriIcon ?? '').trim().split(/\s+/);
+	return partes.length === 2
+		? (partes as [IconPrefix, IconName])
+		: (['fas', 'fa-circle-question'] as unknown as [IconPrefix, IconName]);
 };
 
 type Props = {
@@ -234,10 +232,10 @@ export default function NoticiaDetalle({ noticia }: Props) {
 							) : null}
 
 							<div className="space-y-2 mt-10">
-								{solucionesRelacionadas.map((sol, index) => (
+								{solucionesRelacionadas.map((sol) => (
 									<Link key={sol.id_solucion} href={sol.href ?? '#'} className="block">
 										<div className="py-2 px-3 bg-white shadow rounded-lg flex items-center hover:bg-[#f7fbff] transition-colors">
-											<FontAwesomeIcon icon={iconForSolution(index)} className="w-5 h-5 text-[#010D3D] mr-3" />
+											<FontAwesomeIcon icon={iconoSolucion(sol.uriIcon)} className="w-5 h-5 text-[#010D3D] mr-3" />
 											<p className="font-bold text-[#0B1D4D] text-[15px] leading-tight">{sol.description}</p>
 										</div>
 									</Link>
