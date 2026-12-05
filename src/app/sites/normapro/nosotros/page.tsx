@@ -26,7 +26,7 @@ export default function NosotrosPage() {
             <div className="w-full">
                 <img
                     src="/historiasclientes/reunion.jpg"
-                    alt="Equipo Normapro"
+                    alt="Equipo NormaPro"
                     className="w-full h-auto object-cover max-h-[600px]"
                 />
             </div>

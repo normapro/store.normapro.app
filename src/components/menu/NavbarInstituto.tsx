@@ -53,7 +53,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
                     <div className="flex justify-between h-24 items-center">
                         <div className="flex items-center">
                             <Link href="/">
-                                <Image src="/iconoInstituto.svg" alt="Instituto de Innovación Ciencia y Empresa" width={120} height={30} className="object-contain" />
+                                <Image src="/iconoInstituto.svg" alt="Instituto de Innovación, Ciencia y Empresa" width={120} height={30} className="object-contain" />
                             </Link>
                         </div>
                         <div className="hidden lg:flex space-x-6 items-center">
@@ -100,7 +100,7 @@ const NavbarInstituto = ({ isChatHidden, onShowChat }: NavbarInstitutoProps) => 
 
                         <div className="lg:hidden flex items-center gap-2">
 
-                            <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menu movil">
+                            <button onClick={() => setIsMobileMenuOpen((prev) => !prev)} className="p-2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100" aria-label="Abrir menú móvil">
                                 <FontAwesomeIcon icon={isMobileMenuOpen ? faXmark : faBars} className="text-[#FFFFFF]" />
                             </button>
                         </div>
