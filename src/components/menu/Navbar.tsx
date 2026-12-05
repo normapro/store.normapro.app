@@ -167,19 +167,19 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                 </button>
               </div>
               <div
-                className={`relative h-16 flex items-center px-4 transition-colors rounded-t-3xl ${isAplicacionesOpen ? "bg-[#f8f8fa]" : "hover:bg-[#f8f8fa]"}`}
-                onMouseEnter={() => { setAllDropdownsToFalse(); setIsAplicacionesOpen(true); }}
-              >
-                <button type="button" onClick={() => { const abrir = !isAplicacionesOpen; setAllDropdownsToFalse(); setIsAplicacionesOpen(abrir); }} aria-expanded={isAplicacionesOpen} className="text-[#010d3d] text-[14px]">
-                  Aplicaciones <FontAwesomeIcon icon={faChevronDown} className="text-[10px]" />
-                </button>
-              </div>
-              <div
                 className={`relative h-16 flex items-center px-4 transition-colors rounded-t-3xl ${isConsultoriaOpen ? "bg-[#f8f8fa]" : "hover:bg-[#f8f8fa]"}`}
                 onMouseEnter={() => { setAllDropdownsToFalse(); setIsConsultoriaOpen(true); }}
               >
                 <button type="button" onClick={() => { const abrir = !isConsultoriaOpen; setAllDropdownsToFalse(); setIsConsultoriaOpen(abrir); }} aria-expanded={isConsultoriaOpen} className="text-[#010d3d] text-[14px]">
                   Consultoría <FontAwesomeIcon icon={faChevronDown} className="text-[10px]" />
+                </button>
+              </div>
+              <div
+                className={`relative h-16 flex items-center px-4 transition-colors rounded-t-3xl ${isAplicacionesOpen ? "bg-[#f8f8fa]" : "hover:bg-[#f8f8fa]"}`}
+                onMouseEnter={() => { setAllDropdownsToFalse(); setIsAplicacionesOpen(true); }}
+              >
+                <button type="button" onClick={() => { const abrir = !isAplicacionesOpen; setAllDropdownsToFalse(); setIsAplicacionesOpen(abrir); }} aria-expanded={isAplicacionesOpen} className="text-[#010d3d] text-[14px]">
+                  Aplicaciones <FontAwesomeIcon icon={faChevronDown} className="text-[10px]" />
                 </button>
               </div>
               <Link href="/formacion" className="text-[14px] text-[#010d3d]">Formación</Link>
@@ -234,23 +234,6 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                   )}
                 </AnimatePresence>
 
-                {/* Aplicaciones */}
-                <button onClick={() => { setIsMobileAppsOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileConsultoriaOpen(false); }} aria-expanded={isMobileAppsOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
-                  Aplicaciones
-                  <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileAppsOpen ? "rotate-180" : ""}`} />
-                </button>
-                <AnimatePresence>
-                  {isMobileAppsOpen && (
-                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-                      <div className="pl-3 pb-2 flex flex-col gap-2 text-sm">
-                        {isMobileMenuLoading ? <span className="py-1 text-gray-500">Cargando...</span> : mobileApps.map((app) => (
-                          <Link key={app.id_app} href={`/aplicaciones/${app.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="py-1">{app.description}</Link>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
                 {/* Consultoría */}
                 <button onClick={() => { setIsMobileConsultoriaOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileAppsOpen(false); }} aria-expanded={isMobileConsultoriaOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
                   Consultoría
@@ -262,6 +245,23 @@ const Navbar = ({ isChatHidden, onShowChat }: NavbarProps) => {
                       <div className="pl-3 pb-2 flex flex-col gap-2 text-sm">
                         {isMobileMenuLoading ? <span className="py-1 text-gray-500">Cargando...</span> : mobileConsultorias.map((consultoria) => (
                           <Link key={consultoria.id_consultoria} href={`/consultorias/${consultoria.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="py-1">{consultoria.description}</Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Aplicaciones */}
+                <button onClick={() => { setIsMobileAppsOpen((prev) => !prev); setIsMobileSolutionsOpen(false); setIsMobileConsultoriaOpen(false); }} aria-expanded={isMobileAppsOpen} className="w-full py-4 flex items-center justify-between font-medium border-b border-gray-200">
+                  Aplicaciones
+                  <FontAwesomeIcon icon={faChevronDown} className={`transition-transform ${isMobileAppsOpen ? "rotate-180" : ""}`} />
+                </button>
+                <AnimatePresence>
+                  {isMobileAppsOpen && (
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
+                      <div className="pl-3 pb-2 flex flex-col gap-2 text-sm">
+                        {isMobileMenuLoading ? <span className="py-1 text-gray-500">Cargando...</span> : mobileApps.map((app) => (
+                          <Link key={app.id_app} href={`/aplicaciones/${app.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="py-1">{app.description}</Link>
                         ))}
                       </div>
                     </motion.div>
