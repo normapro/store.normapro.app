@@ -120,7 +120,7 @@ acepta_politica: aceptaNewsletter,
 							<Link href="https://www.linkedin.com/company/normapro" target="_blank" aria-label="LinkedIn">
 								<FontAwesomeIcon icon={faLinkedin} className="text-[30px]" />
 							</Link>
-							<Link href="https://www.youtube.com/@normapro" target="_blank" aria-label="YouTube">
+							<Link href="https://www.youtube.com/@NormaProYoutube" target="_blank" aria-label="YouTube">
 								<FontAwesomeIcon icon={faYoutube} className="text-[30px]" />
 							</Link>
 						</div>
