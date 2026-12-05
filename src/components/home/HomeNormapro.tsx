@@ -63,11 +63,11 @@ export default function HomeNormapro() {
       </FadeInOnScroll>
 
       <FadeInOnScroll>
-        <MainAplicacionesSection />
+        <MainConsultoriaSection />
       </FadeInOnScroll>
 
       <FadeInOnScroll>
-        <MainConsultoriaSection />
+        <MainAplicacionesSection />
       </FadeInOnScroll>
 
       <FadeInOnScroll>
@@ -93,7 +93,7 @@ export default function HomeNormapro() {
                 href="/actualidad"
                 className="text-l font-bold text-[#010d3d] underline underline-offset-4"
               >
-                Ver todas las noticias
+                Ver toda la actualidad
               </Link>
             </div>
             <div className="mt-8">

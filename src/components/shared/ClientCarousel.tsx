@@ -59,7 +59,7 @@ const ClientCarousel: React.FC<ClientCarouselProps> = ({ scope, claim, theme="li
 
   return (
     <section className={`w-full mx-auto py-12 text-center overflow-hidden ${isDark ? "bg-[#010D3D]" : "bg-white"}`}>
-      <h3 className={`${isDark ? "text-gray-300" : "text-gray-500"} mb-6 font-semibold text-lg`}>{claim}</h3>
+      {claim ? <h3 className={`${isDark ? "text-gray-300" : "text-gray-500"} mb-6 font-semibold text-lg`}>{claim}</h3> : <div className="mb-6" />}
 
       <div className="relative w-full overflow-hidden">
         <div className="flex w-[200%] animate-slide">

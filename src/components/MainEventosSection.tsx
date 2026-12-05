@@ -33,8 +33,9 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
         const date = new Date(dateString);
         const day = date.getDate().toString().padStart(2, '0');
         const month = date.toLocaleString('es-ES', { month: 'short' }).toUpperCase().replace('.', '');
+        const year = date.getFullYear();
         const time = date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-        return { day, month, time };
+        return { day, month, year, time };
     };
 
     if (isLoading) return null;
@@ -60,8 +61,8 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
                 </p>
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                    {eventos.map((evento) => {
-                        const { day, month, time } = formatEventDate(evento.fecha);
+                    {eventos.slice(0, 2).map((evento) => {
+                        const { day, month, year, time } = formatEventDate(evento.fecha);
 
                         return (
                             <div key={evento.id_evento} className="flex flex-col md:flex-row gap-6 items-start">
@@ -69,7 +70,7 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
                                 {/* Tarjeta de Fecha */}
                                 <div className={theme.card + " text-white w-full md:w-64 aspect-square rounded-2xl flex flex-col items-center justify-center shadow-lg shrink-0"}>
                                     <span className="text-7xl font-black leading-none">{day}</span>
-                                    <span className="text-3xl font-bold text-gray-400 mt-1 uppercase">{month}</span>
+                                    <span className="text-3xl font-bold text-gray-400 mt-1 uppercase">{month} {year}</span>
                                     <div className="w-20 h-[2px] bg-gray-500 my-4 opacity-50"></div>
                                     <span className="text-3xl font-bold text-gray-400">{time}</span>
                                 </div>
@@ -97,7 +98,7 @@ const MainEventosSection = ({ isInstituto = false }: { isInstituto?: boolean }) 
         </section>
 
         {eventoSeleccionado && (
-            <Formulario onClose={() => setEventoSeleccionado(null)} interes={{ tipo: "evento", texto: eventoSeleccionado.title }} />
+            <Formulario onClose={() => setEventoSeleccionado(null)} interes={{ tipo: "evento", texto: `${eventoSeleccionado.title} (${eventoSeleccionado.fecha.slice(0, 10)})` }} />
         )}
     </div>
     );

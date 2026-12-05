@@ -81,7 +81,7 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
                   {imagePath ? (
                     <Image
                       src={imagePath}
-                      alt={imagePath}
+                      alt={titulo}
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
@@ -99,25 +99,29 @@ export default function InformesGridSection({ showOnlyLastThree = false, isInsti
 
                 {informePath ? (
                   isInstituto ? (
+                    <h3 className="mt-3 min-h-[7.25rem]">
                     <Link
                       href={`https://www.normapro.es/informes/${informePath}?ref=instituto`}
                       target="_blank" rel="noopener noreferrer"
-                      className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem] hover:underline underline-offset-4"
+                      className="text-base font-bold text-[#010d3d] leading-tight hover:underline underline-offset-4"
                     >
                       {titulo}
                     </Link>
+                    </h3>
                   ) : (
+                    <h3 className="mt-3 min-h-[7.25rem]">
                     <Link
                       href={`/informes/${informePath}`}
-                      className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem] hover:underline underline-offset-4"
+                      className="text-base font-bold text-[#010d3d] leading-tight hover:underline underline-offset-4"
                     >
                       {titulo}
                     </Link>
+                    </h3>
                   )
                 ) : (
-                  <h2 className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem]">
+                  <h3 className="mt-3 text-base font-bold text-[#010d3d] leading-tight min-h-[7.25rem]">
                     {titulo}
-                  </h2>
+                  </h3>
                 )}
 
                 {informePath && !showOnlyLastThree ? (

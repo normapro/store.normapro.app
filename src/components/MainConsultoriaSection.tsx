@@ -19,6 +19,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
   const searchParams = useSearchParams();
 
   const consultoriaParam = searchParams.get("consultoria");
+  const consultoriaElegida = consultorias.find((c) => String(c.id_consultoria) === consultoriaParam);
 
   useEffect(() => {
     setOpenModal(Boolean(consultoriaParam));
@@ -53,7 +54,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
     general: isInstituto ? "bg-[#010D3D] text-[#FFFFFF]" : "bg-[#F2F2F5] text-[#010D3D]",
     cards: isInstituto ? "bg-[#343d64]" : "bg-[#FFFFFF]",
     title: isInstituto ? "Programas de consultoría" : "Consultoría estratégica",
-    description: isInstituto ? "Completos programas de consultoría dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance." : "Programas de Consultoría Estratégica basados en la Plataforma Digital NormaPro dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance."
+    description: isInstituto ? "Completos programas de consultoría dirigidos por un equipo de profesionales con más de 20 años de experiencia y especializados en Ingeniería y Compliance." : "Te acompañamos a diseñar, implantar y mejorar tus sistemas de gestión y procesos de negocio, combinando conocimiento experto y tecnología NormaPro."
   }
 
   return (
@@ -72,7 +73,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
           >
             <Image
               src={consultoria.uriIcon ? `/main/${consultoria.uriIcon}` : "/main/default-icon.png"} 
-              alt={consultoria.description}
+              alt=""
               width={280}
               height={199}
               className="mx-auto object-contain mb-4 mt-4 h-[200px]"
@@ -91,14 +92,14 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
                 onClick={() => handleOpenContact(consultoria.id_consultoria)}
                 className="bg-gradient-to-r from-[#00b2e3] to-[#cca1dd] text-white px-4 py-2 rounded-lg text-center"
               >
-                Contratar ahora
+                Solicitar reunión
               </button>
             </div>
           </div>
         ))}
       </div>
 
-      {openModal && <Formulario onClose={handleCloseContact} />}
+      {openModal && <Formulario onClose={handleCloseContact} interes={consultoriaElegida ? { tipo: "consultoria", texto: consultoriaElegida.description } : undefined} />}
     </section>
     </div>
   );

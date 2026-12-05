@@ -81,12 +81,22 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
     };
 
     if (!form.nombre.trim()) {
-      avisa("nombre", "Escribe tu nombre y tus apellidos.");
+      avisa("nombre", "Introduce tu nombre.");
       return;
     }
 
     if (!form.apellidos.trim()) {
-      avisa("apellidos", "Escribe tu nombre y tus apellidos.");
+      avisa("apellidos", "Introduce tus apellidos.");
+      return;
+    }
+
+    if (!form.empresa.trim()) {
+      avisa("empresa", "Introduce el nombre de tu empresa.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      avisa("email", "Introduce una dirección de correo electrónico válida.");
       return;
     }
 
@@ -124,15 +134,10 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
       });
 
       if (!response.ok) {
-        const errorBody = await response.json().catch(() => null);
-        const apiMessage =
-          typeof errorBody?.error === "string"
-            ? errorBody.error
-            : "No se pudo enviar el formulario";
-        throw new Error(apiMessage);
+        throw new Error("No hemos podido enviar tu solicitud. Se ha producido un problema al enviar el formulario. Por favor, inténtalo de nuevo.");
       }
 
-      setSubmitMessage(`¡Gracias, ${form.nombre.trim()}! Hemos recibido tu consulta. Te contactaremos en breve.`);
+      setSubmitMessage("Gracias por contactar con NormaPro. Hemos recibido tu solicitud. Nuestro equipo se pondrá en contacto contigo para conocer tus necesidades y concertar una reunión personalizada.");
       setIsSent(true);
       setForm({
         nombre: "",
@@ -151,7 +156,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
       const message =
         error instanceof Error
           ? error.message
-          : "No se pudo enviar. Inténtalo de nuevo en unos minutos.";
+          : "No hemos podido enviar tu solicitud. Se ha producido un problema al enviar el formulario. Por favor, inténtalo de nuevo.";
       setSubmitMessage(message);
     } finally {
       setIsSubmitting(false);
@@ -174,7 +179,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
         <div className="sticky top-0 z-10 flex items-start justify-between bg-[#f4f5f7] p-5 pb-4 sm:p-8 sm:pb-4">
           <div>
             <h2 id="formulario-titulo" className="mb-2 text-left text-xl font-extrabold text-gray-800 sm:text-2xl">
-              Reserva una sesión estratégica con nosotros
+              Descubre cómo NormaPro puede ayudar a tu empresa
             </h2>
             <p className="mb-1 text-left text-sm font-bold text-gray-800 sm:text-base">
               Llámanos ahora al{" "}
@@ -183,8 +188,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
               </a>
             </p>
             <p className="max-w-2xl text-left text-sm text-gray-600 sm:text-base">
-              O rellena este formulario y nos pondremos en contacto contigo para
-              hacerte una demostración gratuita y sin compromiso.
+              Cuéntanos cómo podemos ayudarte. Nuestro equipo contactará contigo para conocer tus necesidades y concertar una reunión personalizada, gratuita y sin compromiso.
             </p>
           </div>
           <button
@@ -215,6 +219,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
               </label>
               <input
                 id="formulario-nombre"
+                autoFocus
                 name="nombre"
                 type="text"
                 maxLength={80}
@@ -320,7 +325,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
             </div>
             <div className="md:col-span-2">
               <label htmlFor="formulario-email" className="block text-sm font-semibold mb-2">
-                Email *
+                Correo electrónico *
               </label>
               <input
                 id="formulario-email"
@@ -406,7 +411,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
                 disabled={isSubmitting}
                 className="bg-[#0b1b4d] text-white font-semibold px-10 py-3 rounded-xl hover:bg-[#132a6e] transition"
               >
-                {isSubmitting ? "Enviando..." : "Enviar consulta"}
+                {isSubmitting ? "Enviando..." : "Solicitar asesoramiento"}
               </button>
             )}
           </div>

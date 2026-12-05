@@ -80,13 +80,14 @@ acepta_politica: aceptaNewsletter,
 						<div className="w-full md:w-2/3">
 							<div className="flex flex-col md:flex-row">
 								<label htmlFor="newsletter-email" className="text-base block mb-1 w-full md:w-[400px] justify-center item-center py-2">
-									Mantente informado
+									<span className="block font-bold">Mantente al día</span>
+									<span className="block text-sm text-white/80">Recibe novedades normativas, recursos prácticos y noticias de NormaPro.</span>
 								</label>
 								<HoneypotField value={website} onChange={setWebsite} />
 								<input
 									id="newsletter-email"
 									type="email"
-									placeholder="Escribe tu email"
+									placeholder="Tu correo electrónico"
 									value={newsletterEmail}
 									onChange={(e) => setNewsletterEmail(e.target.value)}
 									disabled={isSubmittingNewsletter}
@@ -111,7 +112,7 @@ acepta_politica: aceptaNewsletter,
 								<span>Acepto recibir comunicaciones comerciales de NormaPro y la <Link href="/politica-de-privacidad" className="underline">política de privacidad</Link>.</span>
 							</label>
 							{newsletterMessage && (
-								<p className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
+								<p role="status" className="mt-2 text-sm text-white/90">{newsletterMessage}</p>
 							)}
 						</div>
 						<div className="flex items-center gap-8 text-base">
@@ -144,18 +145,21 @@ acepta_politica: aceptaNewsletter,
 						<div className="col-span-12 md:col-span-6 flex flex-col md:grid md:grid-cols-2 md:gap-50 gap-5 text-base font-extrabold text-center md:text-left order-2 md:order-none">
 							<div className="space-y-5">
 								<Link href="/soluciones" className="block">Soluciones</Link>
-								<Link href="/formacion" className="block">Formación</Link>
-								<Link href="/historias" className="block">Historias con clientes</Link>
+								<Link href="/formacion" className="block">Academia NormaPro</Link>
+								<Link href="/historias" className="block">Historias de clientes</Link>
 								<Link href="/actualidad" className="block">Actualidad</Link>
-								<Link href="/informes" className="block">Informes</Link>
+								<Link href="/informes" className="block">Informes y guías</Link>
 							</div>
 							<div className="space-y-5">
 								<Link href="/nosotros" className="block">Quiénes somos</Link>
-								<Link href="/partners" className="block">Programa de Partners</Link>
+								<Link href="/partners" className="block">Programa de partners</Link>
 								<Link href="/trabaja" className="block">Trabaja en NormaPro</Link>
-								<Link href="/politicas" className="block">Políticas</Link>
+								<Link href="/politicas" className="block">Políticas corporativas</Link>
 								<button type="button" onClick={() => setOpenModal(true)} className="block w-full text-center md:text-left cursor-pointer">
 									Contacto
+								</button>
+								<button type="button" onClick={() => setOpenModal(true)} className="block w-full text-center md:text-left cursor-pointer text-[#00b2e3] underline underline-offset-4 whitespace-nowrap">
+									Solicitar asesoramiento →
 								</button>
 							</div>
 						</div>
@@ -171,12 +175,15 @@ acepta_politica: aceptaNewsletter,
 									className="rounded-xl"
 								/>
 							</Link>
-							<Image
-								src="/footer/iconoInstituto.svg"
-								alt="Instituto de Innovación, Ciencia y Empresa"
-								width={160}
-								height={80}
-							/>
+							<div className="flex flex-col items-end gap-2 max-w-[220px] text-right">
+								<Image
+									src="/footer/iconoInstituto.svg"
+									alt="Instituto de Innovación, Ciencia y Empresa"
+									width={160}
+									height={80}
+								/>
+								<p className="text-xs text-white/80">NormaPro es la plataforma tecnológica desarrollada por el Instituto de Innovación, Ciencia y Empresa (INICIE).</p>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -188,6 +195,8 @@ acepta_politica: aceptaNewsletter,
 					{/* Certificaciones + miembros */}
 					<div className="flex flex-wrap justify-between items-center gap-6 md:mx-17">
 						{/* Certificaciones */}
+						<div className="flex flex-col items-center">
+						<span className="font-extralight text-[11px] text-gray-600 mb-2">Sistemas de gestión certificados</span>
 						<div className="place-items-center gap-6 flex md:flex-wrap md:items-center md:gap-15">
 							{[
 								{ img: "Grupo 4494@2x.png", alt: "AENOR Gestión de la calidad ISO 9001" },
@@ -204,6 +213,7 @@ acepta_politica: aceptaNewsletter,
 									className="w-16 h-auto md:w-[104px]"
 								/>
 							))}
+						</div>
 						</div>
 
 						{/* Separador vertical */}
@@ -234,13 +244,13 @@ acepta_politica: aceptaNewsletter,
 					{/* Texto legal */}
 					<div className="mt-6 pt-6 md:pt-0 flex flex-col md:flex-row text-center md:text-left justify-between items-center md:items-start gap-4 text-xs text-gray-500">
 						<p className="flex flex-row flex-wrap justify-center gap-x-6 gap-y-2 md:gap-10 order-1">
-							<Link href="/aviso-legal" className="underline whitespace-nowrap">Aviso Legal</Link>
+							<Link href="/aviso-legal" className="underline whitespace-nowrap">Aviso legal</Link>
 							<Link href="/politica-de-privacidad" className="underline whitespace-nowrap">Política de privacidad</Link>
 							<Link href="/politica-de-cookies-ue" className="underline whitespace-nowrap">Política de cookies</Link>
 							<CookieSettingsLink className="underline whitespace-nowrap" />
 						</p>
 						<p className="order-2 md:order-none">
-							NormaPro® es una marca registrada por Instituto de Innovación, Ciencia y Empresa
+							NormaPro® es una marca registrada del Instituto de Innovación, Ciencia y Empresa.
 						</p>
 					</div>
 				</div>
