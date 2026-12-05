@@ -14,15 +14,9 @@ type Props = {
 
 type FormValues = {
     nombre: string;
-    apellidos: string;
-    empresa: string;
-    cargo: string;
-    pais: string;
-    empleados: string;
-    telefono: string;
     email: string;
+    empresa: string;
     politica: boolean;
-    demo: boolean;
     marketing: boolean;
 }
 
@@ -30,15 +24,9 @@ type FormErrors = Partial<Record<keyof FormValues, string>>;
 
 const initialValues: FormValues = {
     nombre: '',
-    apellidos: '',
-    empresa: '',
-    cargo: '',
-    pais: '',
-    empleados: '',
-    telefono: '',
     email: '',
+    empresa: '',
     politica: false,
-    demo: false,
     marketing: false,
 };
 
@@ -54,6 +42,7 @@ const DescargaInformeModal = ({
     const [website, setWebsite] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+    const [isSent, setIsSent] = useState(false);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -64,6 +53,7 @@ const DescargaInformeModal = ({
         });
         setErrors({});
         setSubmitMessage(null);
+        setIsSent(false);
     }, [isOpen, initialEmail]);
 
     // Al cerrar, el foco vuelve al botón que abrió la ventana
@@ -87,27 +77,18 @@ const DescargaInformeModal = ({
         const nextErrors: FormErrors = {};
 
         if (!data.nombre.trim()) nextErrors.nombre = 'Introduce tu nombre.';
-        if (!data.apellidos.trim()) nextErrors.apellidos = 'Este campo es obligatorio';
-        if (!data.empresa.trim()) nextErrors.empresa = 'Este campo es obligatorio';
-        if (!data.cargo.trim()) nextErrors.cargo = 'Este campo es obligatorio';
-        if (!data.pais.trim()) nextErrors.pais = 'Este campo es obligatorio';
-        if (!data.empleados.trim()) nextErrors.empleados = 'Este campo es obligatorio';
-        if (!data.telefono.trim()) nextErrors.telefono = 'Este campo es obligatorio';
-        if (!data.email.trim()) nextErrors.email = 'Este campo es obligatorio';
-        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) nextErrors.email = 'Introduce una dirección de correo electrónico válida.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) nextErrors.email = 'Introduce una dirección de correo electrónico válida.';
         if (!data.politica) nextErrors.politica = 'Debes aceptar la política de privacidad';
 
         return nextErrors;
     };
 
     const handleFieldChange = (
-        event: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+        event: ChangeEvent<HTMLInputElement>
     ) => {
         const target = event.target;
         const { name } = target;
-        const value = target instanceof HTMLInputElement && target.type === 'checkbox'
-            ? target.checked
-            : target.value;
+        const value = target.type === 'checkbox' ? target.checked : target.value;
 
         setValues((prev) => ({
             ...prev,
@@ -124,12 +105,17 @@ const DescargaInformeModal = ({
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        if (isSubmitting) return;
         setSubmitMessage(null);
 
         const nextErrors = validate(values);
         setErrors(nextErrors);
 
-        if (Object.keys(nextErrors).length > 0) return;
+        const primero = Object.keys(nextErrors)[0];
+        if (primero) {
+            (event.currentTarget.elements.namedItem(primero) as HTMLElement | null)?.focus();
+            return;
+        }
 
         setIsSubmitting(true);
         try {
@@ -141,15 +127,9 @@ const DescargaInformeModal = ({
                 },
                 body: JSON.stringify({
                     nombre: values.nombre,
-                    apellidos: values.apellidos,
                     empresa: values.empresa,
-                    cargo: values.cargo,
-                    pais: values.pais,
-                    n_empleados: values.empleados,
-                    telefono: values.telefono,
                     email: values.email,
                     acepta_marketing: values.marketing,
-                    acepta_contacto: values.demo,
                     acepta_politica: values.politica,
                     interes: tituloInforme,
                     interes_tipo: 'informe',
@@ -162,7 +142,8 @@ const DescargaInformeModal = ({
                 throw new Error('No hemos podido tramitar tu solicitud. Se ha producido un problema al procesar tu solicitud. Por favor, inténtalo de nuevo.');
             }
 
-            onClose();
+            setSubmitMessage('Solicitud recibida. Hemos recibido tu solicitud.');
+            setIsSent(true);
             setValues(initialValues);
         } catch (error) {
             const message =
@@ -183,10 +164,10 @@ const DescargaInformeModal = ({
             onClick={onClose}
         >
             <div
-                className="relative my-auto w-full max-w-[980px] overflow-hidden rounded-2xl sm:rounded-[28px] bg-[#f3f3f7] shadow-2xl"
+                className="relative my-auto flex w-full max-w-[860px] max-h-[calc(100vh-3rem)] overflow-hidden rounded-2xl sm:rounded-[28px] bg-[#f3f3f7] shadow-2xl"
                 role="dialog"
                 aria-modal="true"
-                aria-label="Descarga del informe"
+                aria-labelledby="descarga-informe-titulo"
                 onClick={(event) => event.stopPropagation()}
             >
                 <button
@@ -198,21 +179,21 @@ const DescargaInformeModal = ({
                     ✕
                 </button>
 
-                <div className="flex min-h-0 md:min-h-[640px]">
+                <div className="flex min-h-0 w-full">
 
-                    <div className="hidden md:flex w-[280px] lg:w-[330px] shrink-0 items-center justify-center bg-[#dedfe5] p-8">
-                        <div className="flex h-[420px] w-[240px] lg:w-[260px] flex-col justify-between rounded-sm bg-white p-6 shadow-[0_8px_30px_rgba(12,22,59,0.15)]">
+                    <div className="hidden md:flex w-[260px] lg:w-[300px] shrink-0 items-center justify-center bg-[#dedfe5] p-6">
+                        <div className="flex w-[220px] lg:w-[240px] flex-col justify-between rounded-sm bg-white p-5 shadow-[0_8px_30px_rgba(12,22,59,0.15)]">
                             <div>
                                 {imagenInforme ? (
                                     <img
                                         src={imagenInforme}
                                         alt={tituloInforme || 'Informe'}
-                                        className="mb-6 h-56 w-full rounded-[14px] bg-[#f3f3f7] object-contain"
+                                        className="mb-4 h-48 w-full rounded-[14px] bg-[#f3f3f7] object-contain"
                                     />
                                 ) : (
-                                    <div className="mb-6 h-24 w-full rounded-[24px] bg-gradient-to-r from-[#47d7c5] to-[#1f9ed8]" />
+                                    <div className="mb-4 h-24 w-full rounded-[24px] bg-gradient-to-r from-[#47d7c5] to-[#1f9ed8]" />
                                 )}
-                                <p className="mb-6 text-center text-base font-semibold text-[#141f49] line-clamp-4">
+                                <p className="mb-4 text-center text-base font-semibold text-[#141f49] line-clamp-4">
                                     {tituloInforme || 'Informe completo'}
                                 </p>
                             </div>
@@ -220,154 +201,71 @@ const DescargaInformeModal = ({
                         </div>
                     </div>
 
-                    <div className="flex-1 bg-white p-5 sm:p-6 md:p-8">
+                    <div className="min-h-0 flex-1 overflow-y-auto bg-white p-5 sm:p-6">
                         <div className="mb-5 h-16 w-full rounded-2xl bg-gradient-to-r from-[#47d7c5] to-[#1f9ed8] md:hidden" />
-                        <h3 className="mb-2 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
-                            Descarga el informe {tituloInforme || 'completo'}
+                        <h3 id="descarga-informe-titulo" className="mb-2 text-2xl sm:text-3xl font-extrabold leading-tight text-[#1a274e] pr-8">
+                            Recibe el informe gratuito
                         </h3>
-                        <p className="mb-5 sm:mb-6 text-base sm:text-lg text-[#5e6786]">
-                            Rellena este formulario y recibe en tu email este informe de manera gratuita.
+                        <p className="mb-4 text-base text-[#5e6786]">
+                            Déjanos tus datos y te enviaremos el informe a tu correo electrónico.
                         </p>
 
-                        <form className="space-y-4" onSubmit={handleSubmit}>
+                        {tituloInforme && (
+                            <div className="mb-4 rounded-xl bg-[#f3f3f7] px-4 py-3 text-left">
+                                <p className="text-sm font-semibold text-[#5e6786]">Informe seleccionado</p>
+                                <p className="text-base font-bold text-[#1b2a53]">{tituloInforme}</p>
+                            </div>
+                        )}
+
+                        <form className="space-y-3" onSubmit={handleSubmit} noValidate>
                             <HoneypotField value={website} onChange={setWebsite} />
-                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Nombre
+                                    Nombre *
                                     <input
                                         name="nombre"
                                         aria-invalid={!!errors.nombre}
+                                        required
+                                        maxLength={80}
+                                        autoComplete="given-name"
                                         value={values.nombre}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-                                        placeholder="Introduce tu nombre"
+                                        placeholder="Tu nombre"
                                     />
                                     {errors.nombre && <span className="mt-1 block text-sm text-[#b42318]">{errors.nombre}</span>}
                                 </label>
 
                                 <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Apellidos
+                                    Correo electrónico *
                                     <input
-                                        name="apellidos"
-                                        aria-invalid={!!errors.apellidos}
-                                        value={values.apellidos}
+                                        name="email"
+                                        aria-invalid={!!errors.email}
+                                        required
+                                        type="email"
+                                        maxLength={254}
+                                        autoComplete="email"
+                                        value={values.email}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-                                        placeholder="Introduce tus apellidos"
+                                        placeholder="tu@empresa.com"
                                     />
-                                    {errors.apellidos && <span className="mt-1 block text-sm text-[#b42318]">{errors.apellidos}</span>}
+                                    {errors.email && <span className="mt-1 block text-sm text-[#b42318]">{errors.email}</span>}
                                 </label>
 
-                                <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Empresa
+                                <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53] sm:col-span-2">
+                                    Empresa (opcional)
                                     <input
                                         name="empresa"
-                                        aria-invalid={!!errors.empresa}
+                                        maxLength={150}
+                                        autoComplete="organization"
                                         value={values.empresa}
                                         onChange={handleFieldChange}
                                         className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
                                         placeholder="Nombre de tu empresa"
                                     />
-                                    {errors.empresa && <span className="mt-1 block text-sm text-[#b42318]">{errors.empresa}</span>}
-                                </label>
-
-                                <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Cargo en la empresa
-                                    <input
-                                        name="cargo"
-                                        aria-invalid={!!errors.cargo}
-                                        value={values.cargo}
-                                        onChange={handleFieldChange}
-                                        className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-                                        placeholder="Introduce tu cargo"
-                                    />
-                                    {errors.cargo && <span className="mt-1 block text-sm text-[#b42318]">{errors.cargo}</span>}
-                                </label>
-
-                                <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    País
-                                    <input
-                                        name="pais"
-                                        aria-invalid={!!errors.pais}
-                                        value={values.pais}
-                                        onChange={handleFieldChange}
-                                        className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-                                        placeholder="Introduce tu país"
-                                    />
-                                    {errors.pais && <span className="mt-1 block text-sm text-[#b42318]">{errors.pais}</span>}
-                                </label>
-
-                                <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Número de empleados
-                                    <select
-                                        name="empleados"
-                                        value={values.empleados}
-                                        onChange={handleFieldChange}
-                                        className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base text-[#5e6786]"
-                                    >
-                                        <option value="">Selecciona un rango</option>
-                                        <option value="1-10">1 - 10</option>
-                                        <option value="11-50">11 - 50</option>
-                                        <option value="51-200">51 - 200</option>
-                                        <option value="200+">Más de 200</option>
-                                    </select>
-                                    {errors.empleados && <span className="mt-1 block text-sm text-[#b42318]">{errors.empleados}</span>}
-                                </label>
-
-                                <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Teléfono
-                                    <input
-                                        name="telefono"
-                                        aria-invalid={!!errors.telefono}
-                                        value={values.telefono}
-                                        onChange={handleFieldChange}
-                                        className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-                                        placeholder="Introduce tu teléfono"
-                                    />
-                                    {errors.telefono && <span className="mt-1 block text-sm text-[#b42318]">{errors.telefono}</span>}
-                                </label>
-
-                                <label className="text-left text-sm sm:text-base font-semibold text-[#1b2a53]">
-                                    Email
-                                    <input
-                                        name="email"
-                                        aria-invalid={!!errors.email}
-                                        type="email"
-                                        value={values.email}
-                                        onChange={handleFieldChange}
-                                        className="mt-1 h-11 w-full rounded-xl border border-[#ccd1df] bg-white px-3 text-sm sm:text-base"
-                                        placeholder="Introduce tu email"
-                                    />
-                                    {errors.email && <span className="mt-1 block text-sm text-[#b42318]">{errors.email}</span>}
                                 </label>
                             </div>
-
-                            {submitMessage && (
-                                <p role="alert" className="text-left text-sm text-[#b42318]">{submitMessage}</p>
-                            )}
-
-                            <label className="flex items-start gap-2 text-left text-sm sm:text-base text-[#1b2a53]">
-                                <input
-                                    type="checkbox"
-                                    name="politica"
-                                    checked={values.politica}
-                                    onChange={handleFieldChange}
-                                    className="mt-1 h-4 w-4 shrink-0 rounded border-[#ccd1df]"
-                                />
-                                <span>Acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>, términos y condiciones, y el tratamiento de mis datos personales.</span>
-                            </label>
-                            {errors.politica && <p className="text-left text-sm text-[#b42318]">{errors.politica}</p>}
-
-                            <label className="flex items-start gap-2 text-left text-sm sm:text-base text-[#1b2a53]">
-                                <input
-                                    type="checkbox"
-                                    name="demo"
-                                    checked={values.demo}
-                                    onChange={handleFieldChange}
-                                    className="mt-1 h-4 w-4 shrink-0 rounded border-[#ccd1df]"
-                                />
-                                Me gustaría que un consultor se pusiera en contacto conmigo para acordar una reunión demostrativa.
-                            </label>
 
                             <label className="flex items-start gap-2 text-left text-sm sm:text-base text-[#1b2a53]">
                                 <input
@@ -377,17 +275,44 @@ const DescargaInformeModal = ({
                                     onChange={handleFieldChange}
                                     className="mt-1 h-4 w-4 shrink-0 rounded border-[#ccd1df]"
                                 />
-                                Quiero recibir comunicaciones comerciales de NormaPro.
+                                Deseo recibir información comercial sobre las soluciones y servicios de NormaPro.
                             </label>
 
-                            <div className="pt-2 text-center">
-                                <button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                    className="w-full sm:w-auto rounded-xl bg-[#010d3d] px-10 py-3 text-base sm:text-lg font-bold text-white transition-colors hover:bg-[#04176f]"
-                                >
-                                    {isSubmitting ? 'Enviando...' : 'Enviar'}
-                                </button>
+                            <label className="flex items-start gap-2 text-left text-sm sm:text-base text-[#1b2a53]">
+                                <input
+                                    type="checkbox"
+                                    name="politica"
+                                    aria-invalid={!!errors.politica}
+                                    checked={values.politica}
+                                    onChange={handleFieldChange}
+                                    className="mt-1 h-4 w-4 shrink-0 rounded border-[#ccd1df]"
+                                />
+                                <span>Acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a>, términos y condiciones, y el tratamiento de mis datos personales.</span>
+                            </label>
+                            {errors.politica && <p className="text-left text-sm text-[#b42318]">{errors.politica}</p>}
+
+                            {submitMessage && (
+                                <p role={isSent ? 'status' : 'alert'} className={`text-left text-sm font-semibold ${isSent ? 'text-[#119F3B]' : 'text-[#b42318]'}`}>{submitMessage}</p>
+                            )}
+
+                            <div className="pt-1 text-center">
+                                {isSent ? (
+                                    <button
+                                        type="button"
+                                        onClick={onClose}
+                                        className="w-full sm:w-auto rounded-xl bg-[#010d3d] px-10 py-3 text-base sm:text-lg font-bold text-white transition-colors hover:bg-[#04176f]"
+                                    >
+                                        Cerrar
+                                    </button>
+                                ) : (
+                                    <button
+                                        type="submit"
+                                        disabled={isSubmitting}
+                                        className="w-full sm:w-auto rounded-xl bg-[#010d3d] px-10 py-3 text-base sm:text-lg font-bold text-white transition-colors hover:bg-[#04176f]"
+                                    >
+                                        {isSubmitting ? 'Enviando...' : 'Recibir el informe'}
+                                    </button>
+                                )}
                             </div>
                         </form>
                     </div>
