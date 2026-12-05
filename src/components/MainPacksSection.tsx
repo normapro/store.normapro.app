@@ -8,9 +8,12 @@ import API_ENDPOINTS from "@/config/api";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLaptop, faPlusLarge, faUserTie } from "@fortawesome/pro-duotone-svg-icons";
 
+const PACKS_VISIBLES = 9;
+
 const MainPacksSection = () => {
     const [packs, setPacks] = useState<ItemListPack[]>([]);
     const [selectedCategoria, setSelectedCategoria] = useState<string>("Todos");
+    const [verTodos, setVerTodos] = useState(false);
 
     useEffect(() => {
         const fetchPacks = async () => {
@@ -29,6 +32,8 @@ const MainPacksSection = () => {
         selectedCategoria === "Todos"
             ? packs
             : packs.filter((p) => p.categoria === selectedCategoria);
+
+    const packsMostrados = verTodos ? packsFiltrados : packsFiltrados.slice(0, PACKS_VISIBLES);
 
     return (
         <section id="soluciones" className="max-w-7xl mx-auto px-6 py-12 scroll-mt-20">
@@ -52,12 +57,15 @@ const MainPacksSection = () => {
             </div>
 
             {/* Tabs de categorías */}
-            <div className="flex flex-wrap gap-2 mb-8 border-t border-gray-200 pt-6">
+            <div className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible gap-2 mb-8 border-t border-gray-200 pt-6">
                 {categorias.map((cat) => (
                     <button
                         key={cat}
-                        onClick={() => setSelectedCategoria(cat)}
-                        className={`px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
+                        onClick={() => {
+                            setSelectedCategoria(cat);
+                            setVerTodos(false);
+                        }}
+                        className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
                             ? "bg-[#010D3D] text-white"
                             : "text-[#010D3D] hover:bg-[#f3f3f7]"
                             }`}
@@ -69,7 +77,7 @@ const MainPacksSection = () => {
 
             {/* Grid de packs filtrados */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {packsFiltrados.map((pack) => (
+                {packsMostrados.map((pack) => (
                     <Link
                         key={pack.id_pack}
                         href={`/soluciones/${pack.slug_ambito}/packs/${pack.slug}`}
@@ -96,6 +104,14 @@ const MainPacksSection = () => {
                     </Link>
                 ))}
             </div>
+
+            {packsFiltrados.length > PACKS_VISIBLES && !verTodos && (
+                <div className="flex justify-center mt-8">
+                    <button type="button" onClick={() => setVerTodos(true)} className="text-[#010D3D] border border-[#010D3D] font-bold py-2 px-4 rounded-xl">
+                        Ver todos
+                    </button>
+                </div>
+            )}
 
             <div className="flex justify-center mt-8">
                 <Link href="/soluciones/all" className="text-l font-bold text-[#010d3d] underline underline-offset-4">
