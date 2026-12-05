@@ -95,7 +95,7 @@ const OpcionesSeleccionesSection: FC<Props> = ({
                     </div>
 
                     <div className="flex md:flex-col items-center justify-center gap-4 text-[#b9becb] text-5xl">
-                        <img src="/arrow-right-arrow-left.svg" alt="Arrow Both sides" className="hidden md:block" />
+                        <img src="/arrow-right-arrow-left.svg" alt="" className="hidden md:block" />
                     </div>
 
                     <div className="rounded-2xl p-6 md:p-8 h-full bg-[#fafafb] shadow-[0_-4px_24px_rgba(1,13,61,0.15),0_8px_24px_rgba(1,13,61,0.15)]">
