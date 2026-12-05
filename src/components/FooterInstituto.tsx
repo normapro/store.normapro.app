@@ -137,7 +137,7 @@ const Footer = () => {
                                     <Link href="https://www.linkedin.com/company/normapro" target="_blank">
                                         <FontAwesomeIcon icon={faLinkedin} className="text-[30px]" />
                                     </Link>
-                                    <Link href="https://www.youtube.com/@normapro" target="_blank">
+                                    <Link href="https://www.youtube.com/@NormaProYoutube" target="_blank">
                                         <FontAwesomeIcon icon={faYoutube} className="text-[30px]" />
                                     </Link>
                                 </div>
