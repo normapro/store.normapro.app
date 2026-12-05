@@ -48,7 +48,7 @@ const MainFormacionSection = ({ isInstituto = false}: { isInstituto?: boolean })
           {/* Cards en fila, alineadas abajo y centradas */}
           <div className="flex flex-col items-center gap-[6px] px-4 pb-4 md:px-0 md:pb-0 md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2 md:flex-row md:items-end">
             {formaciones.map((formacion) => (
-              <FormacionCard key={formacion.id_curse} formacion={formacion} />
+              <FormacionCard key={formacion.id_curse} formacion={formacion} isInstituto={isInstituto} />
             ))}
           </div>
         </div>

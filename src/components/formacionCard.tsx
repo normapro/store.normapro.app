@@ -7,9 +7,10 @@ import { ItemListFormacion } from "@/types/formacion";
 
 type Props = {
   formacion: ItemListFormacion;
+  isInstituto?: boolean;
 };
 
-const FormacionCard = ({ formacion }: Props) => {
+const FormacionCard = ({ formacion, isInstituto = false }: Props) => {
   return (
     <div className="relative w-full md:w-[303px] h-[180px]  overflow-hidden transition-transform duration-300">
       {/* Imagen de fondo */}
@@ -23,20 +24,25 @@ const FormacionCard = ({ formacion }: Props) => {
       {/* Capa oscura */}
       <div className="absolute inset-0 bg-black/20 z-10" />
 
-      {/* Logo del instituto */}
-      <div className="absolute top-4 left-4 z-20">
-        <Image
-          src="/iconoInstituto.svg"
-          alt="Logo Instituto"
-          width={80}
-          height={24}
-        />
-      </div>
+      {/* En NormaPro la portada de FormaPro va tal cual: sin el logo del Instituto ni el icono de play, que no reproduce nada */}
+      {isInstituto && (
+        <>
+          {/* Logo del instituto */}
+          <div className="absolute top-4 left-4 z-20">
+            <Image
+              src="/iconoInstituto.svg"
+              alt="Logo Instituto"
+              width={80}
+              height={24}
+            />
+          </div>
 
-      {/* Icono de play centrado */}
-      <div className="absolute inset-0 flex items-center justify-center z-20">
-        <FontAwesomeIcon icon={faCirclePlay} className="text-white text-4xl opacity-90" />
-      </div>
+          {/* Icono de play centrado */}
+          <div className="absolute inset-0 flex items-center justify-center z-20">
+            <FontAwesomeIcon icon={faCirclePlay} className="text-white text-4xl opacity-90" />
+          </div>
+        </>
+      )}
 
       {/* Texto inferior izquierdo */}
       <div className="absolute bottom-4 left-4 z-20">
