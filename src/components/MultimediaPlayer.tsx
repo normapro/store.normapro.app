@@ -1,12 +1,14 @@
 import ConsentEmbed from "@/components/cookies/ConsentEmbed";
+import { youtubeId } from "@/components/actualidad/actualidadUtils";
 
 interface Props {
     uri?: string | null | undefined; 
     typeId?: number | null | undefined;
   }
   
+  // Admite watch?v=, youtu.be/, embed/ y shorts/ (antes solo watch?v=).
   const getYoutubeEmbedUrl = (url: string) => {
-    const videoId = url.split("v=")[1]?.split("&")[0];
+    const videoId = youtubeId(url);
     return videoId ? `https://www.youtube.com/embed/${videoId}` : url;
   };
   

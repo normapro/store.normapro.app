@@ -55,8 +55,8 @@ const SolutionsHero = () => {
             <p className="text-center text-red-500">{error}</p>
             ) : clientes.length > 0 ? (
             <div className="grid grid-cols-5 justify-center gap-4">
-                {clientes.map((cliente) => (
-                <Link key={cliente.id_cliente} href={cliente.url} target="_blank" rel="noopener noreferrer">
+                {clientes.map((cliente) => {
+                const logo = (
                     <Image
                     src={"/logos/"+cliente.logo}
                     alt={cliente.description}
@@ -64,8 +64,16 @@ const SolutionsHero = () => {
                     height={40}
                     className="object-contain h-10"
                     />
+                );
+                // Sin web del cliente, el logo no enlaza (antes abría la propia página).
+                return cliente.url ? (
+                <Link key={cliente.id_cliente} href={cliente.url} target="_blank" rel="noopener noreferrer">
+                    {logo}
                 </Link>
-                ))}
+                ) : (
+                <span key={cliente.id_cliente}>{logo}</span>
+                );
+                })}
             </div>
             ) : (
             <p className="text-center text-gray-500">No hay clientes disponibles.</p>

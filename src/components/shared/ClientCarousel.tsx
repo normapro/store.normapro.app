@@ -66,7 +66,7 @@ const ClientCarousel: React.FC<ClientCarouselProps> = ({ scope, claim, theme="li
           {logos.map((cliente, idx) => (
             <a
               key={`${cliente.id_cliente}-${idx}`}
-              href={cliente.url}
+              href={cliente.url || undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="flex justify-center items-center px-[40px]"
