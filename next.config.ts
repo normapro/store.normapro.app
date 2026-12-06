@@ -1,5 +1,21 @@
 import type { NextConfig } from "next";
 
+// Direcciones de la web antigua de NormaPro que siguen en Google (plan SEO del 30/10/2026): 301 a su página nueva.
+const REDIRECCIONES_WEB_ANTIGUA: [string, string][] = [
+  ["/compliance-penal", "/consultorias/compliance-penal"],
+  ["/canal-de-denuncias", "/aplicaciones/canal-interno-comunicacion"],
+  ["/gestor-documental", "/aplicaciones/gestor-documental"],
+  ["/bpm", "/aplicaciones/bpm-suite"],
+  ["/portal-del-empleado", "/aplicaciones/portal-del-empleado"],
+  ["/ticketing", "/aplicaciones/ticketing"],
+  ["/formapro", "/aplicaciones/formapro"],
+  ["/compliance-tecnico", "/consultorias/cumplimiento-normativo"],
+  ["/programa-digitalizacion-de-procesos-internos", "/consultorias/automatizacion-procesos"],
+];
+
+// Las redirecciones se aplican antes del middleware: no valen para los hosts del Instituto (INSTITUTO_HOSTS de src/libs/seo.ts).
+const HOSTS_INSTITUTO = "(www\\.)?(institutodeinnovacion\\.es|inicie\\.normapro\\.es)|instituto\\.local";
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
@@ -11,6 +27,14 @@ const nextConfig: NextConfig = {
     ],
   },
   allowedDevOrigins: ["normapro.local", "instituto.local"],
+  async redirects() {
+    return REDIRECCIONES_WEB_ANTIGUA.map(([source, destination]) => ({
+      source: `${source}{/}?`,
+      destination,
+      permanent: true,
+      missing: [{ type: "host" as const, value: HOSTS_INSTITUTO }],
+    }));
+  },
 };
 
 export default nextConfig;
