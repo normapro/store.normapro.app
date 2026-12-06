@@ -11,7 +11,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import ActualidadGridSection from '@/components/ActualidadGridSection';
-import { formatContentParagraphs } from '@/components/actualidad/actualidadUtils';
+import { formatContentParagraphs, formatFecha, imageSrc, youtubeId } from '@/components/actualidad/actualidadUtils';
+import ConsentEmbed from '@/components/cookies/ConsentEmbed';
 
 type SolucionRelacionada = ItemListSolucion & {
 	href: string | null;
@@ -59,10 +60,14 @@ const iconForSolution = (index: number) => {
 
 type Props = {
 	noticia: Actualidad;
+	// Cuerpo del artículo ya limpio en el servidor (vacío si la noticia es de párrafos).
+	cuerpoHtml?: string;
 };
 
+const etiquetaTipo = { noticia: 'Noticia', video: 'Noticia · Vídeo', articulo: 'Contenido' } as const;
+
 // Detalle de una noticia. La noticia llega desde el servidor; pack y soluciones relacionadas se cargan en cliente.
-export default function NoticiaDetalle({ noticia }: Props) {
+export default function NoticiaDetalle({ noticia, cuerpoHtml = '' }: Props) {
 	const [packRelacionado, setPackRelacionado] = useState<ItemListPack | null>(null);
 	const [solucionesRelacionadas, setSolucionesRelacionadas] = useState<SolucionRelacionada[]>([]);
 
@@ -135,6 +140,10 @@ export default function NoticiaDetalle({ noticia }: Props) {
 
 	const paragraphs = useMemo(() => formatContentParagraphs(noticia?.content), [noticia?.content]);
 	const categorias = useMemo(() => parseCategorias(noticia?.categoria ?? null), [noticia?.categoria]);
+	const videoId = noticia.tipo === 'video' ? youtubeId(noticia.video_url) : null;
+	const galeria = Array.isArray(noticia.galeria) ? noticia.galeria.filter((foto) => foto?.src) : [];
+	const puntosClave = Array.isArray(noticia.puntos_clave) ? noticia.puntos_clave.filter(Boolean) : [];
+	const evento = noticia.evento && (noticia.evento.fecha || noticia.evento.lugar || noticia.evento.organizador) ? noticia.evento : null;
 	return (
 		<>
 			<section className="bg-white border-y border-[#d6dae4]">
@@ -164,6 +173,11 @@ export default function NoticiaDetalle({ noticia }: Props) {
 						</h1>
 
 						<div className="mt-5 flex flex-wrap items-center gap-5 text-sm font-bold text-[#0B1D4D]">
+							{noticia.tipo && noticia.tipo !== 'noticia' && (
+								<span className="text-[11px] font-black uppercase tracking-[.08em] bg-white border border-[#d6dae4] rounded-full px-[10px] py-[3px]">
+									{etiquetaTipo[noticia.tipo]}
+								</span>
+							)}
 							{categorias.filter((categoria) => categoria !== 'Destacado').map((categoria) => (
 								<Link key={categoria} href={`/actualidad?tema=${encodeURIComponent(categoria)}`} className="underline underline-offset-2">
 									{categoria}
@@ -171,26 +185,115 @@ export default function NoticiaDetalle({ noticia }: Props) {
 							))}
 						</div>
 
-						<div className="mt-8">
-							<img
-								src={noticia.imagen?.startsWith('/') ? noticia.imagen : `/${noticia.imagen}`}
-								alt={noticia.title}
-								className="w-full md:w-[85%]  max-h-[620px] object-cover"
+						{noticia.entradilla && (
+							<p className="mt-6 text-[19px] leading-[1.4] font-semibold text-[#0B1D4D] md:w-[85%]">{noticia.entradilla}</p>
+						)}
+
+						{videoId ? (
+							<div className="mt-8 w-full md:w-[85%] aspect-video">
+								<ConsentEmbed provider="YouTube" className="w-full h-full">
+									<iframe
+										className="w-full h-full"
+										src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+										title={noticia.title}
+										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+										allowFullScreen
+									/>
+								</ConsentEmbed>
+							</div>
+						) : (
+							<figure className="mt-8 w-full md:w-[85%]">
+								<img
+									src={imageSrc(noticia.imagen)}
+									alt={noticia.pie_foto || noticia.title}
+									className="w-full max-h-[620px] object-cover"
+								/>
+								{noticia.pie_foto && (
+									<figcaption className="mt-2 text-[13px] leading-[1.35] text-[#5d6584]">{noticia.pie_foto}</figcaption>
+								)}
+							</figure>
+						)}
+
+						<p className="mt-8 text-[15px] text-[#0B1D4D] ">{formatFecha(noticia.fecha)}</p>
+
+						{puntosClave.length > 0 && (
+							<div className="mt-6 bg-[#e4f6fc] rounded-xl px-[22px] py-[18px] text-[15px] text-[#0B1D4D] md:w-[85%]">
+								<h2 className="text-[16px] font-black mb-2">Lo que debes saber</h2>
+								<ul className="list-disc pl-[18px] space-y-1">
+									{puntosClave.map((punto) => <li key={punto}>{punto}</li>)}
+								</ul>
+							</div>
+						)}
+
+						{cuerpoHtml ? (
+							<div
+								className="mt-4 text-[15px] leading-[1.5] text-[#0B1D4D] md:w-[85%] [&_p]:mb-[22px] [&_h2]:text-[22px] [&_h2]:font-black [&_h2]:mt-[34px] [&_h2]:mb-3 [&_h3]:text-[18px] [&_h3]:font-extrabold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-[22px] [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-[22px] [&_a]:font-bold [&_a]:underline"
+								dangerouslySetInnerHTML={{ __html: cuerpoHtml }}
 							/>
-						</div>
+						) : (
+							<div className="mt-4 space-y-6 text-[15px] leading-[1.4] text-[#0B1D4D] md:w-[85%]">
+								{paragraphs.length > 0 ? (
+									paragraphs.map((paragraph, index) => <p key={`${noticia.id_noticia}-${index}`}>{paragraph}</p>)
+								) : (
+									<p>Sin contenido disponible para esta noticia.</p>
+								)}
+							</div>
+						)}
 
-						<p className="mt-8 text-[15px] text-[#0B1D4D] ">{noticia.fecha}</p>
+						{noticia.cita && (
+							<blockquote className="my-7 border-l-4 border-[#00aae0] pl-[18px] py-[6px] text-[19px] font-extrabold leading-[1.35] text-[#0B1D4D] md:w-[85%]">
+								«{noticia.cita}»
+								{noticia.cita_autor && <footer className="mt-2 text-[14px] font-semibold text-[#5d6584]">{noticia.cita_autor}</footer>}
+							</blockquote>
+						)}
 
-						<div className="mt-4 space-y-6 text-[15px] leading-[1.4] text-[#0B1D4D] md:w-[85%]">
-							{paragraphs.length > 0 ? (
-								paragraphs.map((paragraph, index) => <p key={`${noticia.id_noticia}-${index}`}>{paragraph}</p>)
-							) : (
-								<p>Sin contenido disponible para esta noticia.</p>
-							)}
-						</div>
+						{noticia.url_original && (
+							<a
+								href={noticia.url_original}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="mt-6 inline-flex items-center gap-[10px] border border-[#010D3D] rounded-[10px] px-4 py-3 font-extrabold text-[#0B1D4D]"
+							>
+								Ver la publicación original <span className="font-semibold text-[#5d6584]">↗</span>
+							</a>
+						)}
+
+						{galeria.length > 0 && (
+							<div className="mt-10 grid grid-cols-2 md:grid-cols-3 gap-2 md:w-[85%]">
+								{galeria.map((foto) => (
+									<img key={foto.src} src={imageSrc(foto.src)} alt={foto.alt ?? ''} className="w-full aspect-[4/3] object-cover" />
+								))}
+							</div>
+						)}
 					</article>
 
 					<aside className="lg:col-span-5">
+						{evento && (
+							<div className="bg-white border border-[#d6dae4] rounded-xl px-5 py-[18px] mt-10">
+								<h2 className="text-[16px] font-black text-[#0B1D4D] mb-3">Ficha del evento</h2>
+								<dl className="grid grid-cols-[auto_1fr] gap-x-[14px] gap-y-2 text-[14px]">
+									{evento.organizador && (
+										<>
+											<dt className="font-extrabold text-[#5d6584]">Organiza</dt>
+											<dd className="font-bold text-[#0B1D4D]">{evento.organizador}</dd>
+										</>
+									)}
+									{evento.fecha && (
+										<>
+											<dt className="font-extrabold text-[#5d6584]">Fecha</dt>
+											<dd className="font-bold text-[#0B1D4D]">{evento.fecha}</dd>
+										</>
+									)}
+									{evento.lugar && (
+										<>
+											<dt className="font-extrabold text-[#5d6584]">Lugar</dt>
+											<dd className="font-bold text-[#0B1D4D]">{evento.lugar}</dd>
+										</>
+									)}
+								</dl>
+							</div>
+						)}
+						{(packRelacionado || solucionesRelacionadas.length > 0) && (
 						<div className="bg-[#F8F8FA] rounded-xl p-5 mt-10">
 							<h2 className="text-[25px] font-extrabold text-[#0B1D4D] mb-4">Productos relacionados</h2>
 
@@ -251,6 +354,7 @@ export default function NoticiaDetalle({ noticia }: Props) {
 								))}
 							</div>
 						</div>
+						)}
 					</aside>
 
 

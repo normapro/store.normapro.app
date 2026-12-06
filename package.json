@@ -27,7 +27,8 @@
     "react-dom": "^19.2.4",
     "react-intersection-observer": "^9.16.0",
     "react-masonry-css": "^1.0.16",
-    "react-scroll-parallax": "^3.4.5"
+    "react-scroll-parallax": "^3.4.5",
+    "sanitize-html": "2.18.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -35,6 +36,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "2.16.2",
     "eslint": "^9.25.1",
     "tailwindcss": "^4",
     "typescript": "^5"
