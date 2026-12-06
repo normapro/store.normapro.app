@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cache } from "react";
+import sanitizeHtml from "sanitize-html";
 import API_ENDPOINTS from "@/config/api";
 import NoticiaDetalle from "@/components/actualidad/NoticiaDetalle";
 import { formatContentParagraphs } from "@/components/actualidad/actualidadUtils";
@@ -43,6 +44,16 @@ const toIsoDate = (fecha?: string | null) => {
 	return Number.isNaN(new Date(iso).getTime()) ? undefined : iso;
 };
 
+// El cuerpo del artículo llega del editor como HTML: solo pasan las etiquetas de texto con formato.
+const limpiarCuerpo = (html?: string | null) =>
+	html
+		? sanitizeHtml(html, {
+				allowedTags: ["p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "b", "em", "i", "u", "a", "br", "blockquote"],
+				allowedAttributes: { a: ["href", "target", "rel"] },
+				allowedSchemes: ["https", "http", "mailto"],
+			})
+		: "";
+
 const canonicalPath = (noticia: Actualidad, slug: string) => `/actualidad/${noticia.slug || slug}`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -50,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const noticia = await getNoticia(slug);
 	if (!noticia) return { robots: { index: false, follow: true } };
 
-	const primerParrafo = formatContentParagraphs(noticia.content)[0];
+	const primerParrafo = noticia.entradilla || formatContentParagraphs(noticia.content)[0];
 
 	return pageMetadata({
 		title: noticia.title,
@@ -93,6 +104,7 @@ export default async function NoticiaPage({ params }: Props) {
 						"@context": "https://schema.org",
 						"@type": "NewsArticle",
 						headline: noticia.title,
+						...(noticia.entradilla ? { description: noticia.entradilla } : {}),
 						mainEntityOfPage: absoluteUrl(path),
 						...(image ? { image: [absoluteUrl(image)] } : {}),
 						...(toIsoDate(noticia.fecha) ? { datePublished: toIsoDate(noticia.fecha) } : {}),
@@ -100,7 +112,7 @@ export default async function NoticiaPage({ params }: Props) {
 					},
 				]}
 			/>
-			<NoticiaDetalle noticia={noticia} />
+			<NoticiaDetalle noticia={{ ...noticia, cuerpo_html: null }} cuerpoHtml={limpiarCuerpo(noticia.cuerpo_html)} />
 		</>
 	);
 }
