@@ -3,7 +3,6 @@ import { SiteKey, absoluteUrl, siteForHost } from "@/libs/seo";
 import {
 	getActualidad,
 	getAmbitos,
-	getAmbitosConSoluciones,
 	getAplicaciones,
 	getConsultorias,
 	getHistorias,
@@ -86,27 +85,10 @@ async function getNormaproEntries(): Promise<SitemapEntry[]> {
 		});
 	});
 
-	// Sectores: portada del sector, sector × ámbito y soluciones de cada combinación.
-	const ambitosPorSector = await mapWithLimit(sectores, 6, (sector) => getAmbitosConSoluciones(sector.slug));
-	const combinaciones: { ambito: string; sector: string }[] = [];
-	sectores.forEach((sector, index) => {
-		if (!sector.slug) return;
-		entries.push({ path: `/soluciones/all/sector/${sector.slug}` });
-		ambitosPorSector[index]
-			.filter((ambito) => ambito.slug && Number(ambito.total_soluciones ?? 0) > 0)
-			.forEach((ambito) => combinaciones.push({ ambito: ambito.slug, sector: sector.slug }));
-	});
-
-	const solucionesPorCombinacion = await mapWithLimit(combinaciones, 6, (combinacion) =>
-		getListSoluciones(combinacion.ambito, combinacion.sector)
-	);
-	combinaciones.forEach((combinacion, index) => {
-		entries.push({ path: `/soluciones/${combinacion.ambito}/sector/${combinacion.sector}` });
-		solucionesPorCombinacion[index].forEach((solucion) => {
-			if (solucion.slug) {
-				entries.push({ path: `/soluciones/${combinacion.ambito}/sector/${combinacion.sector}/${solucion.slug}` });
-			}
-		});
+	// Sectores: solo la portada de cada sector. Las combinaciones sector × ámbito y solución × sector (unas 2.800)
+	// repiten el contenido de la ficha de solución y quedan fuera del sitemap (plan SEO del 30/10/2026); siguen navegables.
+	sectores.forEach((sector) => {
+		if (sector.slug) entries.push({ path: `/soluciones/all/sector/${sector.slug}` });
 	});
 
 	packs.forEach((pack) => {

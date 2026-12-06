@@ -40,6 +40,12 @@ async function getBreadcrumbSteps(solucion: Solucion, params: SolucionRouteParam
 	return steps;
 }
 
+// Las páginas por sector repiten la ficha: su canónica es la ficha sin sector cuando la API da su slug (slug_ficha).
+const metadataPath = (solucion: Solucion, params: SolucionRouteParams) =>
+	params.sector && solucion.slug_ficha
+		? `/soluciones/${solucion.slug_ambito || params.ambito}/${solucion.slug_ficha}`
+		: canonicalPath(solucion, params);
+
 export async function solucionMetadata(params: SolucionRouteParams): Promise<Metadata> {
 	const solucion = await getSolucion(params.slugSolucion, params.sector);
 	if (!solucion) return {};
@@ -48,7 +54,7 @@ export async function solucionMetadata(params: SolucionRouteParams): Promise<Met
 		titleWeb: solucion.titleweb,
 		title: solucion.title || solucion.description,
 		description: solucion.subtitle,
-		path: canonicalPath(solucion, params),
+		path: metadataPath(solucion, params),
 		image: multimediaImage(solucion.multimediaUri, solucion.multimediaTypeId),
 	});
 }

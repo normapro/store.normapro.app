@@ -30,12 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sectorTitle = sector.titleweb?.trim() || sector.description;
   const ambitoName = ambito?.description?.trim();
 
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: ambitoName ? `${ambitoName} | ${sectorTitle}` : sectorTitle,
     description: sector.descriptionweb,
     path: `/soluciones/${ambitoSlug}/sector/${sector.slug || sectorSlug}`,
     image: resolvePublicImage(sector.backgroundImage),
   });
+
+  // Solo se indexa la portada del sector (ámbito "all"). Las 132 combinaciones ámbito × sector repiten su texto:
+  // noindex con follow hasta que tengan texto propio (plan SEO del 30/10/2026).
+  return ambitoSlug === "all" ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 const ListaSolucionesSector = async ({ params }: Props) => {

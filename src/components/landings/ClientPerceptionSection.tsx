@@ -124,9 +124,9 @@ const ClientPerceptionSection: React.FC<ClientPerceptionSectionProps> = ({
 
       <div className="w-full relative bg-[#f1f1f7] py-12 z-10">
         {supertitle && (
-          <h1 className="max-w-2xl mx-auto text-center text-[#010d3d] mb-20 mt-25 font-black text-5xl md:text-5xl">
+          <h2 className="max-w-2xl mx-auto text-center text-[#010d3d] mb-20 mt-25 font-black text-5xl md:text-5xl">
             {supertitle}
-          </h1>
+          </h2>
         )}
 
         {subtitle && (
@@ -207,9 +207,9 @@ const ClientPerceptionSection: React.FC<ClientPerceptionSectionProps> = ({
                 </li>
               ))}
             </ul>
-            <h1 className="text-[#797f98] text-2xl font-black whitespace-pre-line mb-6">
+            <h2 className="text-[#797f98] text-2xl font-black whitespace-pre-line mb-6">
               {secondtitle}
-            </h1>
+            </h2>
             <p className="text-[#010d3d]">
               {pragma}
             </p>
@@ -267,9 +267,9 @@ const ClientPerceptionSection: React.FC<ClientPerceptionSectionProps> = ({
         </div>
         <div className="flex flex-col items-center mt-16"> {/* <- Añadido flex-col e items-center */}
           {secondsupertitle && (
-            <h1 className="max-w-2xl text-center text-[#010d3d] mb-10 font-black text-5xl md:text-5xl">
+            <h2 className="max-w-2xl text-center text-[#010d3d] mb-10 font-black text-5xl md:text-5xl">
               {secondsupertitle}
-            </h1>
+            </h2>
           )}
 
           <button

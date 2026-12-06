@@ -28,9 +28,9 @@ const PorcentajesSection: FC<Props> = ({
     <section className="max-w-4xl mx-auto w-full flex flex-col items-center justify-center py-16 px-6 md:px-12 text-[#010d3d]">
       
       {/* Title y subtitle */}
-      <h1 className="max-w-3xl text-3xl md:text-[40px] font-black text-center mb-6">
+      <h2 className="max-w-3xl text-3xl md:text-[40px] font-black text-center mb-6">
         {title}
-      </h1>
+      </h2>
       <h2 className="max-w-3xl text-2xl text-center font-extrabold text-[#797f98] mb-12">
         {subtitle}
       </h2>

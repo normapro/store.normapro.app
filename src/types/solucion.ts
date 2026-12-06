@@ -18,6 +18,8 @@ export interface Solucion {
   id_sector: number | null;
   slug_ambito: string;
   slug_sector: string | null;
+  // Slug de la ficha sin sector; la API lo devuelve desde soluciones_slug_ficha_spec.md (vacío con la API anterior).
+  slug_ficha?: string | null;
 
   title: string | null;
   subtitle: string | null;
