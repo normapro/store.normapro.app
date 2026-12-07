@@ -248,7 +248,7 @@ const ClientPerceptionSection: React.FC<ClientPerceptionSectionProps> = ({
                     </div>
                     <div className="w-20 h-20 rounded-full overflow-hidden shadow-sm mb-4 -mt-12">
                       <Image
-                        src={`/testimonios/${imageSlug}.png`}
+                        src={testimonio.foto ? rutaImagen(testimonio.foto, "testimonios") : `/testimonios/${imageSlug}.png`}
                         alt={testimonio.persona || 'Foto'}
                         width={64}
                         height={64}

@@ -6,6 +6,7 @@ import { TestimonioConCliente } from '@/types/testimonio';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faQuoteLeft, faQuoteRight } from '@fortawesome/pro-solid-svg-icons';
 import API_ENDPOINTS from '@/config/api';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
     claim: string[];
@@ -65,7 +66,7 @@ const HistoriaClienteSection: FC<Props> = ({
                 {/* Cliente */}
                 <div className="w-24 h-24 rounded-full overflow-hidden mb-6">
                     <Image
-                        src={`/testimonios/${imageSlug}.png`}
+                        src={testimonio.foto ? rutaImagen(testimonio.foto, "testimonios") : `/testimonios/${imageSlug}.png`}
                         alt={testimonio.persona || 'Foto'}
                         width={64}
                         height={64}
