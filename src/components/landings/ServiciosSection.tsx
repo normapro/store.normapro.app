@@ -4,6 +4,7 @@ import { FC, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBracketCurly } from '@fortawesome/pro-duotone-svg-icons';
 import Formulario from "@/components/Formulario";
+import { rutaImagen } from "@/libs/imagenes";
 
 type BasicService = {
   image: string;
@@ -61,7 +62,7 @@ const ServiciosSection: FC<Props> = ({
               >
                 <div className="bg-white rounded-xl mb-4">
                   <img
-                    src={`/apps/${service.image}`}
+                    src={rutaImagen(service.image, "apps")}
                     alt={service.title}
                     className="w-30 h-30 object-contain"
                   />
@@ -95,7 +96,7 @@ const ServiciosSection: FC<Props> = ({
               >
                 <div className="bg-white rounded-xl mb-4">
                   <img
-                    src={`/apps/${service.image}`}
+                    src={rutaImagen(service.image, "apps")}
                     alt="Imagen"
                     className="w-30 h-30 object-contain"
                   />

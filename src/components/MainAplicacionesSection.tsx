@@ -5,6 +5,7 @@ import Image from "next/image";
 import API_ENDPOINTS from "@/config/api";
 import { Aplicacion } from "@/types/aplicacion";
 import Link from "next/link";
+import { rutaImagen } from "@/libs/imagenes";
 
 const MainAplicacionesSection = () => {
   const [apps, setApps] = useState<Aplicacion[]>([]);
@@ -41,9 +42,7 @@ const MainAplicacionesSection = () => {
         ) : (
           <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#ffffff40] p-4 sm:grid-cols-2 sm:gap-6 sm:p-6 lg:grid-cols-3 lg:p-10">
             {apps.map((app) => {
-              const iconSrc = app.uriIcon?.startsWith("/")
-                ? app.uriIcon
-                : `/${app.uriIcon || "default-icon.png"}`;
+              const iconSrc = rutaImagen(app.uriIcon || "default-icon.png");
 
               return (
                 <Link href={`/aplicaciones/${app.slug}`} key={app.id_app} className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#010D3D]">

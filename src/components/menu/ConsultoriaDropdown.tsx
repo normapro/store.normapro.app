@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Consultoria } from "@/types/consultoria";
 import API_ENDPOINTS from "@/config/api";
+import { rutaImagen } from "@/libs/imagenes";
 
 const ConsultoriaDropdown = () => {
     const [consultorias, setConsultorias] = useState<Consultoria[]>([]);
@@ -33,7 +34,7 @@ const ConsultoriaDropdown = () => {
                             className="bg-[#FFFFFF] p-6 rounded-xl text-[#010D3D] relative grid grid-cols-3 gap-4 block"
                         >
                             <Image
-                                src={consultoria.uriIcon ? `/main/${consultoria.uriIcon}` : "/main/default-icon.png"}
+                                src={consultoria.uriIcon ? rutaImagen(consultoria.uriIcon, "main") : "/main/default-icon.png"}
                                 alt={consultoria.description}
                                 width={280}
                                 height={199}

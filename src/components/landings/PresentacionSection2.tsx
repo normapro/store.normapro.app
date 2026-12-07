@@ -1,6 +1,7 @@
 'use client'
 
 import { FC } from 'react';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
   title?: string;
@@ -38,7 +39,7 @@ const PresentacionSection2: FC<Props> = ({
           return (
             <img
               key={src}
-              src={`/apps/${src}`}
+              src={rutaImagen(src, "apps")}
               alt={`Imagen ${i + 1}`}
               className={`up absolute h-auto max-h-[550px] w-auto`}
               style={{

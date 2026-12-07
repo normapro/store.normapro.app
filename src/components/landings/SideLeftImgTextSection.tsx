@@ -2,6 +2,7 @@
 
 import { FC, useState } from 'react';
 import Formulario from '@/components/Formulario';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
 	image: string;
@@ -44,13 +45,13 @@ const SideLeftImgTextSection: FC<Props> = ({
 			<div className="relative w-[290px] md:w-[500px] overflow-visible -mt-3 md:-mt-6">
 				{imgBackground && (
 					<img
-						src={`/apps/${imgBackground}`}
+						src={rutaImagen(imgBackground, "apps")}
 						alt=""
 						className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-none h-auto object-contain"
 					/>
 				)}
 				<img
-					src={`/apps/${image}`}
+					src={rutaImagen(image, "apps")}
 					alt="Imagen cabecera"
 					className="relative z-10 h-[180px] md:h-[430px] object-contain"
 				/>

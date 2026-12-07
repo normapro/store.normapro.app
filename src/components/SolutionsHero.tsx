@@ -6,6 +6,7 @@ import Image from "next/image";
 import API_ENDPOINTS from "@/config/api";
 import { Cliente } from "@/types/cliente";
 import Formulario from "@/components/Formulario";
+import { rutaImagen } from "@/libs/imagenes";
 
 
 const SolutionsHero = () => {
@@ -58,7 +59,7 @@ const SolutionsHero = () => {
                 {clientes.map((cliente) => {
                 const logo = (
                     <Image
-                    src={"/logos/"+cliente.logo}
+                    src={rutaImagen(cliente.logo, "logos")}
                     alt={cliente.description}
                     width={100}
                     height={40}

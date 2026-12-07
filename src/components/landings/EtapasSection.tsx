@@ -2,6 +2,7 @@
 
 import { FC, useState } from 'react';
 import Formulario from "@/components/Formulario";
+import { rutaImagen } from "@/libs/imagenes";
 
 type Etapa = {
   imgBackground?: string;
@@ -112,14 +113,14 @@ const EtapasSection: FC<Props> = ({
                 <div className="relative w-[300px] flex justify-center items-center">
                   {etapa.imgBackground && (
                     <img
-                      src={`/apps/${etapa.imgBackground}`}
+                      src={rutaImagen(etapa.imgBackground, "apps")}
                       alt=""
                       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] max-w-none"
                     />
                   )}
 
                   <img
-                    src={`/apps/${etapa.image}`}
+                    src={rutaImagen(etapa.image, "apps")}
                     alt={etapa.title}
                     className="relative z-10 h-[240px] object-contain"
                   />

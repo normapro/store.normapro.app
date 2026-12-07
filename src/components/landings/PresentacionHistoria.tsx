@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { rutaImagen } from "@/libs/imagenes";
 
 type PresentacionHistoriaProps = {
     logo: string;
@@ -16,7 +17,7 @@ const PresentacionHistoria = ({ logo, clienteNombre, nombre, descripcion }: Pres
             <div className="w-full max-w-7xl flex justify-start">
                 <div className="bg-white p-4 shadow-sm">
                     <img 
-                        src={`/logos/${logo}`} 
+                        src={rutaImagen(logo, "logos")} 
                         alt={`Logo de ${clienteNombre}`} 
                         className="h-10 md:h-12 w-auto object-contain"
                     />

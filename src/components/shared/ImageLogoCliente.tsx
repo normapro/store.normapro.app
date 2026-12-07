@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { logoDimensions, LogoType } from "@/libs/logovars";
+import { rutaImagen, esImagenSubida } from "@/libs/imagenes";
 
 interface Props {
   logoName: string;
@@ -20,7 +21,7 @@ const ImageLogoCliente = ({ logoName, logoType, clienteName, theme = "light" }: 
     console.warn(`LogoType "${logoType}" no es válido. Usando dimensiones por defecto.`);
     return (
       <Image
-        src={`/logos/${logoName}`}
+        src={rutaImagen(logoName, "logos")}
         alt={`Logo de ${clienteName}`}
         width={100}
         height={100}
@@ -31,11 +32,12 @@ const ImageLogoCliente = ({ logoName, logoType, clienteName, theme = "light" }: 
 
   const { maxWidth, maxHeight } = dimensions;
 
-  const ruta = theme === "dark" && !sinVersionBlanca ? "/logos/white/" : "/logos/";
+  // Un logo subido desde el editor (dirección completa) no tiene versión en blanco: se usa el mismo.
+  const carpeta = theme === "dark" && !sinVersionBlanca && !esImagenSubida(logoName) ? "logos/white" : "logos";
 
   return (
     <Image
-      src={`${ruta}${logoName}`}
+      src={rutaImagen(logoName, carpeta)}
       alt={`Logo de ${clienteName}`}
       onError={() => setSinVersionBlanca(true)}
       width={maxWidth}

@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheckCircle, faQuoteLeft, faQuoteRight } from '@fortawesome/free-solid-svg-icons';
 import { faBookSection, faClipboardListCheck, faCommentQuestion, faFileChartColumn, faFish, faGlassesRound } from '@fortawesome/pro-duotone-svg-icons';
 import API_ENDPOINTS from '@/config/api';
+import { rutaImagen } from "@/libs/imagenes";
 
 const iconMap = {
   'fa-clipboard-list-check': faClipboardListCheck,
@@ -170,7 +171,7 @@ const ClientPerceptionSection: React.FC<ClientPerceptionSectionProps> = ({
         {image && (
           <div className="text-center mb-8 mt-20">
             <img
-              src={`/${image}`}
+              src={rutaImagen(image)}
               alt={`Imagen de presentación`}
               width="60%"
               className="mx-auto mb-30"
@@ -228,7 +229,7 @@ const ClientPerceptionSection: React.FC<ClientPerceptionSectionProps> = ({
                 return (
                   <>
                     <Image
-                      src={`/logos/${testimonio.cliente.logo}`}
+                      src={rutaImagen(testimonio.cliente.logo, "logos")}
                       alt={clientName}
                       width={100}
                       height={60}

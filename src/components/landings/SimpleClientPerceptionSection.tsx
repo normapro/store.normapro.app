@@ -6,6 +6,7 @@ import { TestimonioConCliente } from '@/types/testimonio';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faQuoteLeft, faQuoteRight } from '@fortawesome/free-solid-svg-icons';
 import API_ENDPOINTS from '@/config/api';
+import { rutaImagen } from "@/libs/imagenes";
 
 type ClientPerceptionSectionProps = {
     title?: string;
@@ -68,7 +69,7 @@ const SimpleClientPerceptionSection: React.FC<ClientPerceptionSectionProps> = ({
                                 return (
                                     <>
                                         <Image
-                                            src={`/logos/${testimonio.cliente.logo}`}
+                                            src={rutaImagen(testimonio.cliente.logo, "logos")}
                                             alt={clientName}
                                             width={110}
                                             height={66}

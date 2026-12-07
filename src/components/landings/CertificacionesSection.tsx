@@ -1,6 +1,7 @@
 'use client';
 
 import { FC } from 'react';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
   title: string;
@@ -28,7 +29,7 @@ const CertificacionesSection: FC<Props> = ({ title, subtitle, pragma, images, mi
         {images.map((src, i) => (
           <img
             key={i}
-            src={`/certificaciones/${src}`}
+            src={rutaImagen(src, "certificaciones")}
             alt={`Certificación ${i + 1}`}
             className="h-auto max-h-[120px] w-auto object-contain"
         
@@ -43,7 +44,7 @@ const CertificacionesSection: FC<Props> = ({ title, subtitle, pragma, images, mi
             {miembros.map((src, i) => (
               <img
                 key={i}
-                src={`/certificaciones/${src}`}
+                src={rutaImagen(src, "certificaciones")}
                 alt={`Asociación ${i + 1}`}
                 className="h-auto max-h-[120px] w-auto object-contain"
               />

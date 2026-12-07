@@ -1,6 +1,7 @@
 'use client'
 
 import { FC } from 'react'
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
   imgBackground: string;
@@ -30,12 +31,12 @@ const NecesidadesSection: FC<Props> = ({
       {/* Imagen */}
       <div className="relative overflow-visible mb-10">
 				<img
-				  src={`/apps/${imgBackground}`}
+				  src={rutaImagen(imgBackground, "apps")}
 					alt=""
 					className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] max-w-none h-auto object-contain"
 				/>
 				<img
-					src={`/apps/${image}`}
+					src={rutaImagen(image, "apps")}
 					alt="Imagen cabecera"
 					className="relative z-10 h-[120px] md:h-[180px] object-contain"
 				/>

@@ -10,6 +10,7 @@ import {
   faArrowsUpDownLeftRight,
   faLightbulbOn,
 } from '@fortawesome/pro-duotone-svg-icons';
+import { rutaImagen } from "@/libs/imagenes";
 
 const iconMap: Record<string, any> = {
   'fa-folder-gear': faFolderGear,
@@ -56,12 +57,12 @@ const ResumenSection: FC<Props> = ({
       {/* Imagen de cabecera */}
       <div className="relative mb-10">
         <img
-          src={`/apps/${imgBackground}`}
+          src={rutaImagen(imgBackground, "apps")}
           alt=""
           className="absolute inset-0 w-full h-full object-contain"
         />
         <img
-          src={`/apps/${imgCabecera}`}
+          src={rutaImagen(imgCabecera, "apps")}
           alt="Imagen cabecera"
           className="relative h-[120px] md:h-[160px] object-contain"
         />

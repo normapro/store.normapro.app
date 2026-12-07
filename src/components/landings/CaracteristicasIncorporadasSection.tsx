@@ -7,6 +7,7 @@ import {
   faBullhorn,
   faFileSignature,
 } from '@fortawesome/pro-duotone-svg-icons';
+import { rutaImagen } from "@/libs/imagenes";
 
 const iconMap: Record<string, IconDefinition> = {
   'fa-file-lines': faFileLines,
@@ -96,7 +97,7 @@ const CaracteristicasIncorporadasSection = ({ data, downtext }: Props) => {
         >
           <div className="w-full lg:w-1/2 flex justify-center">
             <img
-              src={`/apps/captures/${item.img}`}
+              src={rutaImagen(item.img, "apps/captures")}
               alt={item.mainTitle}
               className="w-full max-w-[500px] rounded-xl shadow-xl"
             />

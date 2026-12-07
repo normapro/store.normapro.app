@@ -7,6 +7,7 @@ import { ItemListPack } from "@/types/pack";
 import API_ENDPOINTS from "@/config/api";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLaptop, faPlusLarge, faUserTie } from "@fortawesome/pro-duotone-svg-icons";
+import { rutaImagen } from "@/libs/imagenes";
 
 const PACKS_VISIBLES = 9;
 
@@ -94,7 +95,7 @@ const MainPacksSection = () => {
                         {/* Imagen derecha */}
                         <div className="shrink-0">
                             <Image
-                                src={pack.uriIcon ? `/main/${pack.uriIcon}` : "/main/default-icon.png"}
+                                src={pack.uriIcon ? rutaImagen(pack.uriIcon, "main") : "/main/default-icon.png"}
                                 alt=""
                                 width={120}
                                 height={100}

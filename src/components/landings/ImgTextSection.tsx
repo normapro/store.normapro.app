@@ -1,6 +1,7 @@
 'use client'
 
 import { FC } from 'react';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
   imgCabecera: string;
@@ -25,13 +26,13 @@ const ImgTextSection: FC<Props> = ({
       <div className="relative mb-10 flex items-center justify-center">
         {imgBackground && (
           <img
-            src={`/apps/${imgBackground}`}
+            src={rutaImagen(imgBackground, "apps")}
             alt=""
             className="absolute inset-0 w-full h-full object-contain -z-10 scale-300" 
           />
         )}
         <img
-          src={`/apps/${imgCabecera}`}
+          src={rutaImagen(imgCabecera, "apps")}
           alt="Imagen cabecera"
           className="relative h-[180px] md:h-[300px] object-contain"
         />

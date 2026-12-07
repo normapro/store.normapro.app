@@ -10,6 +10,7 @@ import { library, IconPrefix, IconName, IconProp } from "@fortawesome/fontawesom
 import { fas, faChevronLeft, faChevronRight, faChevronDown, faUserTie } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { agruparSoluciones } from "@/libs/soluciones";
+import { rutaImagen } from "@/libs/imagenes";
 
 // Agregamos los iconos a la librería
 library.add(fas, faChevronLeft, faChevronRight);
@@ -121,7 +122,7 @@ const SolutionsRefered = ({ sectorSlug, ambitoSlug, excluirSoluciones = [], excl
 
 															{/* Icono de la solución encima */}
 															<img
-																src={"/" + pack.uriIcon}
+																src={rutaImagen(pack.uriIcon)}
 																alt={pack.description}
 																className="object-contain relative z-10"
 															/>

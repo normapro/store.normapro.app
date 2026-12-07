@@ -25,6 +25,7 @@ import {
   faSliders,
   faLaptopMobile
 } from '@fortawesome/pro-duotone-svg-icons';
+import { rutaImagen } from "@/libs/imagenes";
 
 const iconMap: Record<string, any> = {
   'fa-hourglass': faHourglass,
@@ -94,13 +95,13 @@ const ObstaculosYSolucionesSection: FC<Props> = ({ imgBackground, image, title, 
         <div className="relative w-[120px] md:w-[220px] overflow-visible ">
           {imgBackground && (
             <img
-              src={`/apps/${imgBackground}`}
+              src={rutaImagen(imgBackground, "apps")}
               alt=""
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] max-w-none h-auto object-contain"
             />
           )}
           <img
-            src={`/apps/${image}`}
+            src={rutaImagen(image, "apps")}
             alt="Imagen cabecera"
             className="relative z-10 h-[80px] md:h-[220px] object-contain"
           />

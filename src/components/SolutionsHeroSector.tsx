@@ -7,6 +7,7 @@ import API_ENDPOINTS from "@/config/api";
 import { Cliente } from "@/types/cliente";
 import { Sector } from "@/types/sector";
 import Formulario from "@/components/Formulario";
+import { rutaImagen } from "@/libs/imagenes";
 
 interface SolutionsHeroSectorProps {
   sectorSlug: string;
@@ -52,7 +53,7 @@ const SolutionsHeroSector = ({ sectorSlug }: SolutionsHeroSectorProps) => {
 //backgroundImage: `url('/${sector?.backgroundImagea ?? "/default-sector.png"}')`,
   return (
     <>
-      <section className="relative w-full h-[400px] flex items-center bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url('/${sector?.backgroundImage ?? "/default-sector.png"}')` }}>
+      <section className="relative w-full h-[400px] flex items-center bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url('${rutaImagen(sector?.backgroundImage ?? "default-sector.png")}')` }}>
 
         
         {/* Fondo oscuro con desenfoque */}
@@ -93,7 +94,7 @@ const SolutionsHeroSector = ({ sectorSlug }: SolutionsHeroSectorProps) => {
             {clientes.map((cliente) => {
               const logo = (
                 <Image
-                  src={`/logos/${cliente.logo}`}
+                  src={rutaImagen(cliente.logo, "logos")}
                   alt={cliente.description}
                   width={120}
                   height={40}
