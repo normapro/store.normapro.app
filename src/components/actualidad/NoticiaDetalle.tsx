@@ -13,6 +13,7 @@ import { useEffect, useMemo, useState } from 'react';
 import ActualidadGridSection from '@/components/ActualidadGridSection';
 import { formatContentParagraphs, formatFecha, imageSrc, youtubeId } from '@/components/actualidad/actualidadUtils';
 import ConsentEmbed from '@/components/cookies/ConsentEmbed';
+import { rutaImagen } from "@/libs/imagenes";
 
 type SolucionRelacionada = ItemListSolucion & {
 	href: string | null;
@@ -311,7 +312,7 @@ export default function NoticiaDetalle({ noticia, cuerpoHtml = '' }: Props) {
 												<div className="relative w-[135px] flex items-center justify-center max-h-[135px]">
 													<img src="/aura@2x.png" alt="Fondo" className="absolute w-full h-full object-cover" />
 													<img
-														src={`/${packRelacionado.uriIcon}`}
+														src={rutaImagen(packRelacionado.uriIcon)}
 														alt={packRelacionado.description}
 														className="object-contain relative z-10"
 													/>

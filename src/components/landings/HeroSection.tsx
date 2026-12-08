@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Formulario from "@/components/Formulario";
 import Lottie from "lottie-react";
 import { useSiteRef } from "@/context/SiteContext";
+import { rutaImagen } from "@/libs/imagenes";
 
 
 type HeroSectionProps = {
@@ -104,7 +105,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="flex-1 flex justify-center " >
         {imgType === "lottie" && animationData ? (
           <div className="max-w-md w-full h-auto" 
-            style={{ backgroundImage: `url(/apps/${backgroundImg})`, backgroundSize: backgroundSize, backgroundPositionX: backgroundPositionX, backgroundRepeat: backgroundRepeat }}
+            style={{ backgroundImage: `url(${rutaImagen(backgroundImg, "apps")})`, backgroundSize: backgroundSize, backgroundPositionX: backgroundPositionX, backgroundRepeat: backgroundRepeat }}
           >
             <Lottie animationData={animationData} loop={true}  />
           </div>
@@ -114,7 +115,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
             style={
               backgroundImg
                 ? {
-                    backgroundImage: `url(/${backgroundImg})`,
+                    backgroundImage: `url(${rutaImagen(backgroundImg)})`,
                     backgroundSize,
                     backgroundPositionX,
                     backgroundRepeat,

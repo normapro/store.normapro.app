@@ -4,6 +4,7 @@ import { FC, useState } from 'react';
 import Formulario from '@/components/Formulario';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheckCircle, faArrowRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { rutaImagen } from "@/libs/imagenes";
 
 type ListaItem =
     | string
@@ -55,7 +56,7 @@ const OpcionesSeleccionesSection: FC<Props> = ({
         <section className="w-full py-16 px-6 md:px-12 relative overflow-hidden">
             {imgBackground && (
                 <img
-                    src={`/apps/${imgBackground}`}
+                    src={rutaImagen(imgBackground, "apps")}
                     alt=""
                     aria-hidden="true"
                     className="hidden lg:block absolute right-0 top-0 translate-x-1/2 w-[280px] xl:w-[380px] object-contain pointer-events-none select-none"

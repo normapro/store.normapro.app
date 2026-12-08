@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUserTie } from "@fortawesome/free-solid-svg-icons";
 import { Solucion } from "../../types/solucion";
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
   solucion: Solucion;
@@ -29,7 +30,7 @@ const PackHighlightedButton = ({ solucion, onNavigate }: Props) => {
 
           {/* Icono de la solución encima */}
           <img
-            src={"/" + solucion.uriIcon}
+            src={rutaImagen(solucion.uriIcon)}
             alt={solucion.description}
             className="w-30 h-30 mt-3 object-contain relative z-10"
           />

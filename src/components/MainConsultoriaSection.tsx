@@ -9,6 +9,7 @@ import {Consultoria} from "@/types/consultoria";
 import API_ENDPOINTS from "@/config/api";
 import Formulario from "@/components/Formulario";
 import { Suspense } from "react";
+import { rutaImagen } from "@/libs/imagenes";
 
 
 const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: boolean }) => {
@@ -72,7 +73,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
             className={theme.cards + " p-6 rounded-xl flex flex-col"}
           >
             <Image
-              src={consultoria.uriIcon ? `/main/${consultoria.uriIcon}` : "/main/default-icon.png"} 
+              src={consultoria.uriIcon ? rutaImagen(consultoria.uriIcon, "main") : "/main/default-icon.png"} 
               alt=""
               width={280}
               height={199}

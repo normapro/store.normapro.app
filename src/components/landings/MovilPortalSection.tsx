@@ -1,6 +1,7 @@
 'use client';
 
 import { FC } from 'react';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
   title: string;
@@ -26,7 +27,7 @@ const MovilPortalSection: FC<Props> = ({ title, subtitle, images }) => {
                 <div className="relative" key={src}>
                 <img
                 key={src}
-                src={`/apps/portalmovil/${src}`}
+                src={rutaImagen(src, "apps/portalmovil")}
                 alt={`Captura móvil ${i + 1}`}
                 className={`fade-in-up h-auto max-h-[550px] w-auto transition-opacity`}
                 style={{

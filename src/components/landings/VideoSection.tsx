@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Formulario from "@/components/Formulario";
 import { useSiteRef } from "@/context/SiteContext";
 import ConsentEmbed from "@/components/cookies/ConsentEmbed";
+import { rutaImagen } from "@/libs/imagenes";
 
 type VideoSectionProps = {
   title: string;
@@ -57,7 +58,7 @@ const VideoSection: React.FC<VideoSectionProps> = ({
     <section className="relative w-full px-6 py-10 mb-5 overflow-hidden flex flex-col items-center">
       {imgBackground && (
         <img
-          src={`/apps/${imgBackground}`}
+          src={rutaImagen(imgBackground, "apps")}
           alt=""
           aria-hidden="true"
           className="hidden lg:block absolute right-[-120px] top-[-20px] w-[340px] xl:w-[460px] object-contain pointer-events-none select-none"

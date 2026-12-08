@@ -2,6 +2,7 @@
 
 import { FC, useState } from 'react';
 import Formulario from "@/components/Formulario";
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
     title: string;
@@ -49,7 +50,7 @@ const HistoriaTextSection: FC<Props> = ({
             {image && (
                 <div className="w-full">
                     <img
-                        src={`/historiasclientes/${image}`}
+                        src={rutaImagen(image, "historiasclientes")}
                         alt={image}
                         className="w-full h-auto object-cover max-h-[600px] shadow-xl"
                     />

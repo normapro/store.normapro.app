@@ -7,6 +7,7 @@ import API_ENDPOINTS from "@/config/api";
 import { Cliente } from "@/types/cliente";
 import { Sector } from "@/types/sector";
 import Formulario from "@/components/Formulario";
+import { rutaImagen } from "@/libs/imagenes";
 
 interface SolutionsHeroSectorProps {
   sectorSlug: string;
@@ -52,7 +53,7 @@ const SolutionsHeroSector = ({ sectorSlug }: SolutionsHeroSectorProps) => {
 //backgroundImage: `url('/${sector?.backgroundImagea ?? "/default-sector.png"}')`,
   return (
     <>
-      <section className="relative w-full h-[400px] flex items-center bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url('/${sector?.backgroundImage ?? "/default-sector.png"}')` }}>
+      <section className="relative w-full h-[400px] flex items-center bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url('${rutaImagen(sector?.backgroundImage ?? "default-sector.png")}')` }}>
 
         
         {/* Fondo oscuro con desenfoque */}
@@ -90,18 +91,25 @@ const SolutionsHeroSector = ({ sectorSlug }: SolutionsHeroSectorProps) => {
           
           <div className="grid grid-cols-3 md:grid-cols-7 gap-2">
           <h3 className="text-[#7F859D] font-bold mb-4 justify-left col-span-3 md:col-span-2">Ya confían en nosotros</h3>
-            {clientes.map((cliente) => (
-              <Link key={cliente.id_cliente} href={cliente.url} target="_blank" rel="noopener noreferrer">
+            {clientes.map((cliente) => {
+              const logo = (
                 <Image
-                  src={`/logos/${cliente.logo}`}
+                  src={rutaImagen(cliente.logo, "logos")}
                   alt={cliente.description}
                   width={120}
                   height={40}
                   className="object-contain h-10"
                 />
-              </Link>
-
-            ))}
+              );
+              // Sin web del cliente, el logo no enlaza (antes abría la propia página).
+              return cliente.url ? (
+                <Link key={cliente.id_cliente} href={cliente.url} target="_blank" rel="noopener noreferrer">
+                  {logo}
+                </Link>
+              ) : (
+                <span key={cliente.id_cliente}>{logo}</span>
+              );
+            })}
           </div>
           </>
         ) : (

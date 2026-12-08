@@ -11,6 +11,7 @@ import { fas, faChevronLeft, faChevronRight, faChevronDown, faUserTie } from "@f
 import Link from "next/link";
 import { agruparSoluciones } from "@/libs/soluciones";
 import { AnimatePresence, motion } from "framer-motion";
+import { rutaImagen } from "@/libs/imagenes";
 
 // Agregamos los iconos a la librería
 library.add(fas, faChevronLeft, faChevronRight);
@@ -251,7 +252,7 @@ const AmbitosTabs = ({ sectorSlug, ambitoSlug }: Props) => {
 
 															{/* Icono de la solución encima */}
 															<img
-																src={"/" + pack.uriIcon}
+																src={rutaImagen(pack.uriIcon)}
 																alt={pack.description}
 																className="object-contain relative z-10"
 															/>

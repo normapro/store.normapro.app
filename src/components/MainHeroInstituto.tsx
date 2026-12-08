@@ -7,6 +7,7 @@ import { faFilePdf } from '@fortawesome/pro-regular-svg-icons';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { rutaImagen } from "@/libs/imagenes";
 
 type InformeWithResolvedImage = Informe & {
     resolvedImagePath?: string | null;
@@ -99,7 +100,7 @@ const MainHeroInstituto = () => {
                                     <div className="flex rounded-2xl overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
                                         <div className="w-[110px] sm:w-[220px] flex-shrink-0 relative min-h-[160px]">
                                             <Image
-                                                src={actualidad.imagen?.startsWith('/') ? actualidad.imagen : `/${actualidad.imagen}`}
+                                                src={rutaImagen(actualidad.imagen)}
                                                 alt={actualidad.title}
                                                 fill
                                                 className="object-cover"

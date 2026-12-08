@@ -1,6 +1,7 @@
 'use client';
 
 import { FC } from 'react';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Elemento = {
   image: string;
@@ -49,7 +50,7 @@ const DesgraneSection: FC<Props> = ({ title, claim, pragma, listTitle, list }) =
             {/* Imagen del elemento */}
             <div className="flex-shrink-0 w-full md:w-1/3 flex justify-center">
               <img 
-                src={`/apps/${item.image}`} 
+                src={rutaImagen(item.image, "apps")} 
                 alt={item.title} 
                 className="max-h-[180px] object-contain"
               />

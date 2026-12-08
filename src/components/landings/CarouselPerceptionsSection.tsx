@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faQuoteLeft, faQuoteRight } from '@fortawesome/free-solid-svg-icons';
 import API_ENDPOINTS from '@/config/api';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
   title: string;
@@ -119,7 +120,7 @@ const CarouselPerceptionsSection: React.FC<Props> = ({
               {testimonio && (
                 <div className="flex flex-col items-center text-center">
                   <Image
-                    src={`/logos/${testimonio.cliente.logo}`}
+                    src={rutaImagen(testimonio.cliente.logo, "logos")}
                     alt={testimonio.cliente.description}
                     width={100}
                     height={60}
@@ -138,7 +139,7 @@ const CarouselPerceptionsSection: React.FC<Props> = ({
                   </div>
                   <div className="w-20 h-20 rounded-full overflow-hidden shadow-sm mb-4 -mt-12">
                     <Image
-                      src={`/testimonios/${imageSlug}.png`}
+                      src={testimonio.foto ? rutaImagen(testimonio.foto, "testimonios") : `/testimonios/${imageSlug}.png`}
                       alt={testimonio.persona || 'Foto'}
                       width={64}
                       height={64}

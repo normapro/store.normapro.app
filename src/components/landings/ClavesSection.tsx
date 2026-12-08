@@ -1,6 +1,7 @@
 'use client';
  
 import { FC } from 'react';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Clave = {
   image: string;
@@ -35,7 +36,7 @@ const ClavesSection: FC<Props> = ({
             {/* Imagen */}
             <div className="h-40 w-full flex items-end justify-center mb-6">
               <img 
-                src={`/apps/${clave.image}`}
+                src={rutaImagen(clave.image, "apps")}
                 alt={"clave"}
                 className="max-h-full object-contain"
               />

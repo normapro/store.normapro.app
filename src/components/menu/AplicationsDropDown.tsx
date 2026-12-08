@@ -5,6 +5,7 @@ import Image from "next/image";
 import API_ENDPOINTS from "@/config/api";
 import { Aplicacion } from "@/types/aplicacion";
 import Link from "next/link";
+import { rutaImagen } from "@/libs/imagenes";
 
 const AplicacionesDropdown = () => {
   const [apps, setApps] = useState<Aplicacion[]>([]);
@@ -42,9 +43,7 @@ const AplicacionesDropdown = () => {
         ) : (
           <div className="bg-[#ffffff40] rounded-xl p-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ">
             {apps.map((app) => {
-              const iconSrc = app.uriIcon?.startsWith("/")
-                ? app.uriIcon
-                : `/${app.uriIcon || "default-icon.png"}`;
+              const iconSrc = rutaImagen(app.uriIcon || "default-icon.png");
 
               return (
                 <Link href={`/aplicaciones/${app.slug}`} key={app.id_app}>

@@ -5,6 +5,7 @@ import ImageLogoCliente from "@/components/shared/ImageLogoCliente";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { rutaImagen } from "@/libs/imagenes";
 
 const MainHistoriasSection = () => {
     const [testimonio, setTestimonio] = useState<TestimonioConCliente | null>(null);
@@ -63,7 +64,7 @@ const MainHistoriasSection = () => {
                                     const imageSlug = clientName
                                         ? clientName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "")
                                         : "default";
-                                    const imageSrc = testimonio.miniImg ?? `/testimonios/${imageSlug}.png`;
+                                    const imageSrc = testimonio.foto ? rutaImagen(testimonio.foto, "testimonios") : testimonio.miniImg ?? `/testimonios/${imageSlug}.png`;
                                     return (
                                         <div className="w-20 h-20 relative rounded-full overflow-hidden flex-shrink-0">
                                             <Image

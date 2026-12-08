@@ -1,6 +1,7 @@
 'use client'
 
 import { FC } from 'react';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Elemento = {
     title?: string;
@@ -48,7 +49,7 @@ const ListColumnsSection: FC<Props> = ({
 
             {/* Imagen */}
             <img 
-                src={`/historiasclientes/${image}`}
+                src={rutaImagen(image, "historiasclientes")}
                 alt={image} 
                 className="w-full h-auto object-cover max-h-[600px] shadow-xl"
             />

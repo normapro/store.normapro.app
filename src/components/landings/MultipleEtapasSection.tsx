@@ -3,6 +3,7 @@
 import { FC, useMemo, useRef, useState } from 'react';
 import Formulario from "@/components/Formulario";
 import EtapasMiddleHighlight from "@/components/landings/EtapasMiddleHighlight";
+import { rutaImagen } from "@/libs/imagenes";
 
 type EtapaListItem =
   | string
@@ -129,13 +130,13 @@ const MultipleEtapasSection: FC<Props> = ({
                   <div className="relative w-[200px] h-[180px] flex items-center justify-center mb-12">
                     {option.imgBackground && (
                       <img
-                        src={`/apps/${option.imgBackground}`}
+                        src={rutaImagen(option.imgBackground, "apps")}
                         alt=""
                         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] max-w-none object-contain"
                       />
                     )}
                     <img
-                      src={`/apps/${option.image}`}
+                      src={rutaImagen(option.image, "apps")}
                       alt={option.title}
                       className="relative z-10 max-h-[220px] w-auto object-contain"
                     />
@@ -275,14 +276,14 @@ const MultipleEtapasSection: FC<Props> = ({
                   <div className="relative w-[380px] md:w-[480px] flex justify-center items-center">
                     {etapa.imgBackground && (
                       <img
-                        src={`/apps/${etapa.imgBackground}`}
+                        src={rutaImagen(etapa.imgBackground, "apps")}
                         alt=""
                         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] max-w-none"
                       />
                     )}
 
                     <img
-                      src={`/apps/${etapa.image}`}
+                      src={rutaImagen(etapa.image, "apps")}
                       alt={etapa.title}
                       className="relative z-10 h-[400px] md:h-[700px] object-contain"
                     />

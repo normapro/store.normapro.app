@@ -36,6 +36,7 @@ import {
     faClipboardListCheck,
     faFileChartColumn
 } from '@fortawesome/pro-duotone-svg-icons';
+import { rutaImagen } from "@/libs/imagenes";
 
 const iconMap = {
     'fa-file-lines': faFileLines,
@@ -139,7 +140,7 @@ const CaracteristicasStorytellingSection = ({ data }: Props) => {
                         >
                             {item.iconImg ? (
                                 <img
-                                    src={`/apps/${item.iconImg}`}
+                                    src={rutaImagen(item.iconImg, "apps")}
                                     alt={item.title}
                                     className="h-8 w-8 object-contain"
                                 />
@@ -157,7 +158,7 @@ const CaracteristicasStorytellingSection = ({ data }: Props) => {
 
                 <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
                     <img
-                        src={`/apps/captures/${data[currentStep].img}`}
+                        src={rutaImagen(data[currentStep].img, "apps/captures")}
                         alt={data[currentStep].mainTitle}
                         className="w-full rounded-xl shadow-xl"
                     />
@@ -204,7 +205,7 @@ const CaracteristicasStorytellingSection = ({ data }: Props) => {
                             >
                                 {item.iconImg ? (
                                     <img
-                                        src={`/apps/${item.iconImg}`}
+                                        src={rutaImagen(item.iconImg, "apps")}
                                         alt={item.title}
                                         className="h-10 w-10 object-contain"
                                     />
@@ -225,7 +226,7 @@ const CaracteristicasStorytellingSection = ({ data }: Props) => {
                         <div className="grid grid-cols-3 gap-6">
                             <div className="col-span-2 flex items-center justify-center">
                                 <img
-                                    src={`/apps/captures/${data[currentStep].img}`}
+                                    src={rutaImagen(data[currentStep].img, "apps/captures")}
                                     alt={data[currentStep].mainTitle}
                                     className="w-full max-w-[700px] rounded-xl shadow-xl"
                                 />

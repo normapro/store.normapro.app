@@ -15,6 +15,7 @@ import {
     faCircle9,
 } from '@fortawesome/pro-solid-svg-icons';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { rutaImagen } from "@/libs/imagenes";
 
 type Elemento = {
     title: string;
@@ -112,7 +113,7 @@ const ListHistoriaSection: FC<Props> = ({
             {/* Imagen */}
             {image && (
                 <img 
-                    src={`/historiasclientes/${image}`}
+                    src={rutaImagen(image, "historiasclientes")}
                     alt="Imagen"
                     className={`w-full h-auto object-cover max-h-[500px] shadow-xl ${compact ? 'mb-8' : 'mb-12'}`}
                 />

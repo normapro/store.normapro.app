@@ -2,6 +2,7 @@
 
 import { FC, useState } from 'react';
 import Formulario from "@/components/Formulario";
+import { rutaImagen } from "@/libs/imagenes";
 
 type Props = {
   image: string;
@@ -33,12 +34,12 @@ const RegaloSection: FC<Props> = ({
       {/* Imagen de cabecera */}
       <div className="relative w-64 h-64 flex items-center justify-center mb-8">
         <img
-          src={`/apps/${imageBackground}`}
+          src={rutaImagen(imageBackground, "apps")}
           alt=""
           className="absolute inset-0 w-full h-full object-contain"
         />
         <img
-          src={`/apps/${image}`}
+          src={rutaImagen(image, "apps")}
           alt="Imagen cabecera"
           className="relative w-32 h-32 object-contain"
         />

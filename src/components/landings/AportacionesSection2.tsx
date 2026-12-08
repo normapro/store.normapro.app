@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Formulario from "@/components/Formulario";
+import { rutaImagen } from "@/libs/imagenes";
 
 type Aportacion = {
   image: string;
@@ -47,12 +48,12 @@ const AportacionesSection2: React.FC<Props> = ({
             {/* Imagen */}
             <div className="relative w-64 h-64 flex items-center justify-center -mb-10">
               <img
-                src={`/apps/${tarjeta.imageBackground}`}
+                src={rutaImagen(tarjeta.imageBackground, "apps")}
                 alt=""
                 className="absolute inset-0 w-full h-full object-contain"
               />
               <img
-                src={`/apps/${tarjeta.image}`}
+                src={rutaImagen(tarjeta.image, "apps")}
                 alt={tarjeta.title}
                 className="relative w-64 h-64 object-contain z-2"
               />
