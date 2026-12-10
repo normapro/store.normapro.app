@@ -47,15 +47,15 @@ export default function HomeNormapro() {
         <div className="sticky top-1/2 transform -translate-y-1/2 flex items-center justify-center h-0 mb-100">
 
           <motion.div
-            className="z-10 text-white text-center px-4 p-6 rounded-xl"
+            className="z-10 w-full text-white text-center px-4 p-6 rounded-xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            <h2 className="max-w-3xl text-4xl text-[#010d3d] font-bold">
+            <h2 className="mx-auto max-w-3xl text-4xl text-[#010d3d] font-bold">
               Descubre en este <strong>vídeo</strong> cómo <strong>NormaPro</strong> puede ayudar a tu empresa
             </h2>
-            <div className="w-full max-w-6xl mx-auto mt-20 md:mt-14 aspect-video rounded-xl overflow-hidden shadow-xl mb-20">
+            <div className="w-full max-w-[min(72rem,calc((100vh-15rem)*16/9))] mx-auto mt-20 md:mt-14 aspect-video rounded-xl overflow-hidden shadow-xl mb-20">
               
               <ConsentEmbed provider="YouTube" className="w-full h-full">
               <iframe
