@@ -21,19 +21,9 @@ const MainHeroCarousel = () => {
 	const [openModal, setOpenModal] = useState(false);
 
 	return (
-		<section className="relative w-full md:h-[800px] lg:h-[880px] flex flex-col items-center text-center text-[#010D3D] overflow-hidden bg-[#FFFFFF] pt-12 pb-8 md:pt-8 md:pb-0">
+		<section className="relative w-full md:h-[800px] lg:h-[880px] flex flex-col items-center text-center text-[#010D3D] overflow-hidden pt-12 pb-8 md:pt-8 md:pb-0">
 
-			{/* Fondo decorativo izquierdo — Desktop */}
-			<div
-				className="hidden md:block absolute inset-0 z-0 bg-no-repeat bg-left bg-[length:25%] top-[-200px]"
-				style={{ backgroundImage: "url(/main/hielo1.png)" }}
-			/>
-			{/* Fondo decorativo derecho — Desktop */}
-			<div
-				className="hidden md:block absolute inset-0 z-0 bg-no-repeat bg-right bg-[length:25%] top-[200px]"
-				style={{ backgroundImage: "url(/main/hielo1.png)" }}
-			/>
-
+			{/* Fondo decorativo en escritorio: los hielos que se mueven con el scroll, en home/HomeNormapro.tsx */}
 			{/* Fondo decorativo izquierdo — Móvil */}
 			<div
 				className="block md:hidden absolute top-0 -left-20 w-full h-[200px] z-0 bg-no-repeat bg-left bg-[length:45%]"

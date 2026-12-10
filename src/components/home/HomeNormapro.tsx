@@ -8,15 +8,30 @@ import MainTestimoniosSection from "@/components/MainTestimoniosSection";
 import MainEventosSection from "@/components/MainEventosSection";
 import ClientCarousel from "@/components/shared/ClientCarousel";
 import FadeInOnScroll from "@/utils/FadeInOnScroll";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import ActualidadGridSection from "@/components/ActualidadGridSection";
 import Link from "next/link";
 import MainPacksSection from "@/components/MainPacksSection";
 import ConsentEmbed from "@/components/cookies/ConsentEmbed";
 
 export default function HomeNormapro() {
+  // Los hielos de fondo: fijos a la pantalla, se mueven solo al hacer scroll y asoman por las partes blancas.
+  const { scrollYProgress } = useScroll();
+  const bajaIzquierdo = useTransform(scrollYProgress, [0, 1], ["0vh", "55vh"]);
+  const subeDerecho = useTransform(scrollYProgress, [0, 1], ["0vh", "-55vh"]);
+  const giro = useTransform(scrollYProgress, [0, 1], [0, 45]);
+  const giroContrario = useTransform(giro, (grados) => -grados);
+
   return (
     <section>
+      <motion.div
+        className="pointer-events-none fixed -left-[8vw] -top-[12vh] -z-10 hidden aspect-[1032/904] w-[32vw] bg-contain bg-no-repeat md:block"
+        style={{ backgroundImage: "url(/main/hielo1.png)", y: bajaIzquierdo, rotate: giro }}
+      />
+      <motion.div
+        className="pointer-events-none fixed -bottom-[12vh] -right-[8vw] -z-10 hidden aspect-[1032/904] w-[32vw] bg-contain bg-no-repeat md:block"
+        style={{ backgroundImage: "url(/main/hielo1.png)", y: subeDerecho, rotate: giroContrario }}
+      />
       <MainHeroCarousel />
       <ClientCarousel scope="all" claim={""} />
 
