@@ -10,10 +10,46 @@ import API_ENDPOINTS from "@/config/api";
 import Formulario from "@/components/Formulario";
 import { Suspense } from "react";
 import { rutaImagen } from "@/libs/imagenes";
+import Lottie from "lottie-react";
+import { useInView } from "react-intersection-observer";
+
+type BloqueLanding = { tipo: string; data?: { imgType?: string; imgUrl?: string } };
+
+// Dirección de la animación con la que empieza la página de la consultoría (su HeroSection), o null si no tiene.
+const animacionDeLaPagina = async (slug: string): Promise<string | null> => {
+  const response = await fetch(`${API_ENDPOINTS.CONSULTORIA}/${encodeURIComponent(slug)}`);
+  if (!response.ok) return null;
+  const data: { contenidos?: BloqueLanding[] } = await response.json();
+  const hero = data.contenidos?.find((bloque) => bloque.tipo === "HeroSection" && bloque.data?.imgType === "lottie" && bloque.data?.imgUrl);
+  const imgUrl = hero?.data?.imgUrl;
+  if (!imgUrl) return null;
+  return imgUrl.startsWith("http") ? imgUrl : `/lotties/${imgUrl}.json`;
+};
+
+// Descarga la animación y la arranca cuando la tarjeta aparece en pantalla.
+const AnimacionAlVer = ({ url }: { url: string }) => {
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
+  const [animationData, setAnimationData] = useState<object | null>(null);
+
+  useEffect(() => {
+    if (!inView) return;
+    fetch(url)
+      .then((res) => res.json())
+      .then(setAnimationData)
+      .catch(console.error);
+  }, [inView, url]);
+
+  return (
+    <div ref={ref} className="mx-auto mb-4 mt-4 h-[200px] w-full max-w-[280px]">
+      {animationData && <Lottie animationData={animationData} loop={true} style={{ height: "100%" }} />}
+    </div>
+  );
+};
 
 
 const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: boolean }) => {
   const [consultorias, setConsultorias] = useState<Consultoria[]>([]);
+  const [animaciones, setAnimaciones] = useState<Record<string, string | null>>({});
   const [openModal, setOpenModal] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -29,8 +65,12 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
   useEffect(() => {
     const fetchConsultorias = async () => {
       const response = await fetch(`${API_ENDPOINTS.CONSULTORIA}`);
-      const data = await response.json();
+      const data: Consultoria[] = await response.json();
       setConsultorias(data);
+
+      // Cada tarjeta lleva la misma animación que abre la página de su consultoría.
+      const urls = await Promise.all(data.map((c) => animacionDeLaPagina(c.slug).catch(() => null)));
+      setAnimaciones(Object.fromEntries(data.map((c, i) => [c.slug, urls[i]])));
     };
 
     fetchConsultorias();
@@ -72,13 +112,19 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
             key={consultoria.id_consultoria}
             className={theme.cards + " p-6 rounded-xl flex flex-col"}
           >
+            {!(consultoria.slug in animaciones) ? (
+              <div className="mb-4 mt-4 h-[200px]" />
+            ) : animaciones[consultoria.slug] ? (
+              <AnimacionAlVer url={animaciones[consultoria.slug] as string} />
+            ) : (
             <Image
               src={consultoria.uriIcon ? rutaImagen(consultoria.uriIcon, "main") : "/main/default-icon.png"} 
               alt=""
               width={280}
               height={199}
               className="mx-auto object-contain mb-4 mt-4 h-[200px]"
-            />  
+            />
+            )}
             <h3 className="text-[24px] font-extrabold mb-2 ">{consultoria.description}</h3>
             <p className="text-sm flex-1">{consultoria.shortDescription}</p>
             <div className="flex flex-col gap-3 text-sm font-semibold sm:flex-row sm:items-center sm:justify-between mt-6">
