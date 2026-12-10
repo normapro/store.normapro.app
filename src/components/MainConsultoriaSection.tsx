@@ -13,21 +13,27 @@ import { rutaImagen } from "@/libs/imagenes";
 import Lottie from "lottie-react";
 import { useInView } from "react-intersection-observer";
 
-type BloqueLanding = { tipo: string; data?: { imgType?: string; imgUrl?: string } };
+// Animación de la cabecera (HeroSection) de una consultoría, con el fondo que lleva detrás en su página.
+type AnimacionHero = {
+  imgType?: string;
+  imgUrl: string;
+  backgroundImg?: string;
+};
 
-// Dirección de la animación con la que empieza la página de la consultoría (su HeroSection), o null si no tiene.
-const animacionDeLaPagina = async (slug: string): Promise<string | null> => {
+type BloqueLanding = { tipo: string; data?: AnimacionHero };
+
+// La animación con la que empieza la página de la consultoría, o null si no tiene.
+const animacionDeLaPagina = async (slug: string): Promise<AnimacionHero | null> => {
   const response = await fetch(`${API_ENDPOINTS.CONSULTORIA}/${encodeURIComponent(slug)}`);
   if (!response.ok) return null;
   const data: { contenidos?: BloqueLanding[] } = await response.json();
   const hero = data.contenidos?.find((bloque) => bloque.tipo === "HeroSection" && bloque.data?.imgType === "lottie" && bloque.data?.imgUrl);
-  const imgUrl = hero?.data?.imgUrl;
-  if (!imgUrl) return null;
-  return imgUrl.startsWith("http") ? imgUrl : `/lotties/${imgUrl}.json`;
+  return hero?.data ?? null;
 };
 
 // Descarga la animación y la arranca cuando la tarjeta aparece en pantalla.
-const AnimacionAlVer = ({ url }: { url: string }) => {
+const AnimacionAlVer = ({ animacion }: { animacion: AnimacionHero }) => {
+  const url = animacion.imgUrl.startsWith("http") ? animacion.imgUrl : `/lotties/${animacion.imgUrl}.json`;
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
   const [animationData, setAnimationData] = useState<object | null>(null);
 
@@ -40,7 +46,17 @@ const AnimacionAlVer = ({ url }: { url: string }) => {
   }, [inView, url]);
 
   return (
-    <div ref={ref} className="mx-auto mb-4 mt-4 h-[200px] w-full max-w-[280px]">
+    <div
+      ref={ref}
+      className="mx-auto mb-4 mt-4 h-[200px] w-full max-w-[280px]"
+      style={{
+        backgroundImage: animacion.backgroundImg ? `url(${rutaImagen(animacion.backgroundImg, "apps")})` : undefined,
+        // En la tarjeta el hueco es más bajo que en la página: la mancha entera, centrada.
+        backgroundSize: "contain",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
       {animationData && <Lottie animationData={animationData} loop={true} style={{ height: "100%" }} />}
     </div>
   );
@@ -49,7 +65,7 @@ const AnimacionAlVer = ({ url }: { url: string }) => {
 
 const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: boolean }) => {
   const [consultorias, setConsultorias] = useState<Consultoria[]>([]);
-  const [animaciones, setAnimaciones] = useState<Record<string, string | null>>({});
+  const [animaciones, setAnimaciones] = useState<Record<string, AnimacionHero | null>>({});
   const [openModal, setOpenModal] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -69,8 +85,8 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
       setConsultorias(data);
 
       // Cada tarjeta lleva la misma animación que abre la página de su consultoría.
-      const urls = await Promise.all(data.map((c) => animacionDeLaPagina(c.slug).catch(() => null)));
-      setAnimaciones(Object.fromEntries(data.map((c, i) => [c.slug, urls[i]])));
+      const heros = await Promise.all(data.map((c) => animacionDeLaPagina(c.slug).catch(() => null)));
+      setAnimaciones(Object.fromEntries(data.map((c, i) => [c.slug, heros[i]])));
     };
 
     fetchConsultorias();
@@ -115,7 +131,7 @@ const MainConsultoriaSectionContent = ({ isInstituto = false }: { isInstituto?: 
             {!(consultoria.slug in animaciones) ? (
               <div className="mb-4 mt-4 h-[200px]" />
             ) : animaciones[consultoria.slug] ? (
-              <AnimacionAlVer url={animaciones[consultoria.slug] as string} />
+              <AnimacionAlVer animacion={animaciones[consultoria.slug] as AnimacionHero} />
             ) : (
             <Image
               src={consultoria.uriIcon ? rutaImagen(consultoria.uriIcon, "main") : "/main/default-icon.png"} 
