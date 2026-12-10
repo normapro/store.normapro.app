@@ -73,22 +73,30 @@ const MainPacksSection = () => {
             {/* Tabs de categorías */}
             <div className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible gap-2 mb-8 border-t border-gray-200 pt-6">
                 {categorias.map((cat) => (
-                    <motion.button
+                    <button
                         key={cat}
                         onClick={() => {
                             setSelectedCategoria(cat);
                             setVerTodos(false);
                             setPista(false);
                         }}
-                        animate={pista && cat === siguienteCategoria ? { backgroundColor: ["rgba(243,243,247,0)", "rgba(226,226,234,1)", "rgba(243,243,247,0)", "rgba(226,226,234,1)", "rgba(243,243,247,0)"] } : undefined}
-                        transition={{ duration: 2.4, ease: "easeInOut" }}
-                        className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
+                        className={`relative shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
                             ? "bg-[#010D3D] text-white"
                             : "text-[#010D3D] hover:bg-[#f3f3f7]"
                             }`}
                     >
-                        {cat}
-                    </motion.button>
+                        {/* Pista: capa gris que aparece y desaparece dos veces detrás del texto, sin tocar el fondo de la pestaña */}
+                        {pista && cat === siguienteCategoria && (
+                            <motion.span
+                                aria-hidden
+                                className="absolute inset-0 rounded-full bg-[#e2e2ea]"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: [0, 1, 0, 1, 0] }}
+                                transition={{ duration: 2.4, ease: "easeInOut" }}
+                            />
+                        )}
+                        <span className="relative">{cat}</span>
+                    </button>
                 ))}
             </div>
 
@@ -114,12 +122,12 @@ const MainPacksSection = () => {
                         </div>
 
                         {/* Imagen derecha: todas en el mismo hueco; se mueve solo al pasar el ratón por la tarjeta */}
-                        <div className="relative h-[110px] w-[130px] shrink-0">
+                        <div className="relative h-[127px] w-[150px] shrink-0">
                             <Image
                                 src={pack.uriIcon ? rutaImagen(pack.uriIcon, "main") : "/main/default-icon.png"}
                                 alt=""
                                 fill
-                                sizes="130px"
+                                sizes="150px"
                                 className="object-contain transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:-rotate-2 group-hover:scale-110"
                             />
                         </div>
