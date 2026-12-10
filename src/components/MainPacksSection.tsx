@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 import Image from "next/image";
 import Link from "next/link";
 import { ItemListPack } from "@/types/pack";
@@ -16,9 +17,11 @@ const MainPacksSection = () => {
     const [packs, setPacks] = useState<ItemListPack[]>([]);
     const [selectedCategoria, setSelectedCategoria] = useState<string>("Todos");
     const [verTodos, setVerTodos] = useState(false);
-    // La primera vez que el ratón entra en la sección, la pestaña siguiente parpadea dos veces en gris, como pista de que se puede filtrar.
-    const [pista, setPista] = useState(false);
-    const pistaDada = useRef(false);
+    // Cada vez que las pestañas aparecen en pantalla, la siguiente a la elegida parpadea dos veces en gris, como pista de que se puede filtrar.
+    // Deja de hacerlo en cuanto se elige una pestaña.
+    const [pestanasRef, pestanasEnPantalla] = useInView({ threshold: 0.8 });
+    const [pestanaElegida, setPestanaElegida] = useState(false);
+    const pista = pestanasEnPantalla && !pestanaElegida;
 
     useEffect(() => {
         const fetchPacks = async () => {
@@ -45,11 +48,6 @@ const MainPacksSection = () => {
         <section
             id="soluciones"
             className="max-w-7xl mx-auto px-6 py-12 scroll-mt-20"
-            onMouseEnter={() => {
-                if (pistaDada.current || categorias.length < 2) return;
-                pistaDada.current = true;
-                setPista(true);
-            }}
         >
             <h2 className="text-center text-[32px] font-black text-[#010D3D] mb-4">Soluciones NormaPro para tu empresa</h2>
             <p className="text-center text-[#010D3D] max-w-3xl mx-auto mb-6">
@@ -71,14 +69,14 @@ const MainPacksSection = () => {
             </div>
 
             {/* Tabs de categorías */}
-            <div className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible gap-2 mb-8 border-t border-gray-200 pt-6">
+            <div ref={pestanasRef} className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible gap-2 mb-8 border-t border-gray-200 pt-6">
                 {categorias.map((cat) => (
                     <button
                         key={cat}
                         onClick={() => {
                             setSelectedCategoria(cat);
                             setVerTodos(false);
-                            setPista(false);
+                            setPestanaElegida(true);
                         }}
                         className={`relative shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
                             ? "bg-[#010D3D] text-white"
@@ -89,10 +87,10 @@ const MainPacksSection = () => {
                         {pista && cat === siguienteCategoria && (
                             <motion.span
                                 aria-hidden
-                                className="absolute inset-0 rounded-full bg-[#e2e2ea]"
+                                className="absolute inset-0 rounded-full bg-[#e6e6ee]"
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: [0, 1, 0, 1, 0] }}
-                                transition={{ duration: 2.4, ease: "easeInOut" }}
+                                transition={{ duration: 2.4, delay: 0.6, ease: "easeInOut" }}
                             />
                         )}
                         <span className="relative">{cat}</span>
@@ -122,12 +120,12 @@ const MainPacksSection = () => {
                         </div>
 
                         {/* Imagen derecha: todas en el mismo hueco; se mueve solo al pasar el ratón por la tarjeta */}
-                        <div className="relative h-[127px] w-[150px] shrink-0">
+                        <div className="relative h-[127px] w-[160px] shrink-0">
                             <Image
                                 src={pack.uriIcon ? rutaImagen(pack.uriIcon, "main") : "/main/default-icon.png"}
                                 alt=""
                                 fill
-                                sizes="150px"
+                                sizes="160px"
                                 className="object-contain transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:-rotate-2 group-hover:scale-110"
                             />
                         </div>

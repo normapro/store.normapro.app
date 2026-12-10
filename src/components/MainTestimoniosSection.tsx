@@ -5,6 +5,8 @@ import API_ENDPOINTS from "@/config/api";
 import { TestimonioConCliente } from "@/types/testimonio";
 import TestimonioCard from "./TestimonioCard";
 
+const ORDEN_TESTIMONIOS = [5, 8, 3, 7, 9, 6, 4, 2, 1];
+
 type MainTestimoniosSectionProps = {
   soloOpiniones?: boolean;
   titulo?: string; // Título del bloque; por defecto el de la home
@@ -34,7 +36,14 @@ const MainTestimoniosSection = ({ soloOpiniones = false, titulo = "Opiniones de 
   }, []);
 
   const hasTestimonios = Array.isArray(testimonios) && testimonios.length > 0;
-  const testimoniosMostrados = soloOpiniones ? testimonios.slice(0, 3) : testimonios;
+  // La API los manda en orden aleatorio; se colocan siempre igual (Procavi, Axion, Pascual, CASI, ASA, Somajasa, Bosch, EMACSA, Acciona).
+  // Los que no estén en la lista van detrás, por id.
+  const posicion = (id: number) => {
+    const i = ORDEN_TESTIMONIOS.indexOf(id);
+    return i === -1 ? ORDEN_TESTIMONIOS.length + id : i;
+  };
+  const ordenados = hasTestimonios ? [...testimonios].sort((a, b) => posicion(a.id_testimonio) - posicion(b.id_testimonio)) : [];
+  const testimoniosMostrados = soloOpiniones ? ordenados.slice(0, 3) : ordenados;
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
