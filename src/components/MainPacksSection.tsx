@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ItemListPack } from "@/types/pack";
@@ -15,6 +16,9 @@ const MainPacksSection = () => {
     const [packs, setPacks] = useState<ItemListPack[]>([]);
     const [selectedCategoria, setSelectedCategoria] = useState<string>("Todos");
     const [verTodos, setVerTodos] = useState(false);
+    // La primera vez que el ratón entra en la sección, la pestaña siguiente parpadea dos veces en gris, como pista de que se puede filtrar.
+    const [pista, setPista] = useState(false);
+    const pistaDada = useRef(false);
 
     useEffect(() => {
         const fetchPacks = async () => {
@@ -35,9 +39,18 @@ const MainPacksSection = () => {
             : packs.filter((p) => p.categoria === selectedCategoria);
 
     const packsMostrados = verTodos ? packsFiltrados : packsFiltrados.slice(0, PACKS_VISIBLES);
+    const siguienteCategoria = categorias[categorias.indexOf(selectedCategoria) + 1];
 
     return (
-        <section id="soluciones" className="max-w-7xl mx-auto px-6 py-12 scroll-mt-20">
+        <section
+            id="soluciones"
+            className="max-w-7xl mx-auto px-6 py-12 scroll-mt-20"
+            onMouseEnter={() => {
+                if (pistaDada.current || categorias.length < 2) return;
+                pistaDada.current = true;
+                setPista(true);
+            }}
+        >
             <h2 className="text-center text-[32px] font-black text-[#010D3D] mb-4">Soluciones NormaPro para tu empresa</h2>
             <p className="text-center text-[#010D3D] max-w-3xl mx-auto mb-6">
                 Descubre nuestras soluciones para controlar el cumplimiento normativo, automatizar procesos y mejorar la eficiencia de tu organización.
@@ -60,29 +73,37 @@ const MainPacksSection = () => {
             {/* Tabs de categorías */}
             <div className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible gap-2 mb-8 border-t border-gray-200 pt-6">
                 {categorias.map((cat) => (
-                    <button
+                    <motion.button
                         key={cat}
                         onClick={() => {
                             setSelectedCategoria(cat);
                             setVerTodos(false);
+                            setPista(false);
                         }}
+                        animate={pista && cat === siguienteCategoria ? { backgroundColor: ["rgba(243,243,247,0)", "rgba(226,226,234,1)", "rgba(243,243,247,0)", "rgba(226,226,234,1)", "rgba(243,243,247,0)"] } : undefined}
+                        transition={{ duration: 2.4, ease: "easeInOut" }}
                         className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ${selectedCategoria === cat
                             ? "bg-[#010D3D] text-white"
                             : "text-[#010D3D] hover:bg-[#f3f3f7]"
                             }`}
                     >
                         {cat}
-                    </button>
+                    </motion.button>
                 ))}
             </div>
 
             {/* Grid de packs filtrados */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {packsMostrados.map((pack) => (
+                {packsMostrados.map((pack, i) => (
+                    <motion.div
+                        key={`${selectedCategoria}-${pack.id_pack}`}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: i * 0.04, ease: "easeOut" }}
+                    >
                     <Link
-                        key={pack.id_pack}
                         href={`/soluciones/${pack.slug_ambito}/packs/${pack.slug}`}
-                        className="group bg-[#EAF8FE] p-6 rounded-xl text-[#010D3D] shadow-sm flex items-center justify-between gap-4 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aae0]"
+                        className="group h-full bg-[#EAF8FE] p-6 rounded-xl text-[#010D3D] shadow-sm flex items-center justify-between gap-4 transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aae0]"
                     >
                         {/* Texto izquierda */}
                         <div className="flex flex-col gap-3">
@@ -92,17 +113,18 @@ const MainPacksSection = () => {
                             </span>
                         </div>
 
-                        {/* Imagen derecha */}
-                        <div className="shrink-0">
+                        {/* Imagen derecha: todas en el mismo hueco; se mueve solo al pasar el ratón por la tarjeta */}
+                        <div className="relative h-[110px] w-[130px] shrink-0">
                             <Image
                                 src={pack.uriIcon ? rutaImagen(pack.uriIcon, "main") : "/main/default-icon.png"}
                                 alt=""
-                                width={120}
-                                height={100}
-                                className="object-contain"
+                                fill
+                                sizes="130px"
+                                className="object-contain transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:-rotate-2 group-hover:scale-110"
                             />
                         </div>
                     </Link>
+                    </motion.div>
                 ))}
             </div>
 

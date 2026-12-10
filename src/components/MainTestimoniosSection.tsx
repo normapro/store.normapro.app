@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import Masonry from "react-masonry-css";
 import API_ENDPOINTS from "@/config/api";
 import { TestimonioConCliente } from "@/types/testimonio";
 import TestimonioCard from "./TestimonioCard";
@@ -37,12 +36,6 @@ const MainTestimoniosSection = ({ soloOpiniones = false, titulo = "Opiniones de 
   const hasTestimonios = Array.isArray(testimonios) && testimonios.length > 0;
   const testimoniosMostrados = soloOpiniones ? testimonios.slice(0, 3) : testimonios;
 
-  const breakpointColumnsObj = {
-    default: 3,
-    1024: 2,
-    640: 1,
-  };
-
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
       <h2
@@ -58,15 +51,12 @@ const MainTestimoniosSection = ({ soloOpiniones = false, titulo = "Opiniones de 
       ) : error ? (
         <p className="text-center text-red-500">{error}</p>
       ) : hasTestimonios ? (
-        <Masonry
-          breakpointCols={breakpointColumnsObj}
-          className="flex w-auto -ml-6"
-          columnClassName="pl-6 space-y-6"
-        >
+        // Rejilla de tarjetas de la misma altura por fila (antes, columnas en cascada de alturas distintas).
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {testimoniosMostrados.map((testimonio) => (
             <TestimonioCard key={testimonio.id_testimonio} {...testimonio} />
           ))}
-        </Masonry>
+        </div>
       ) : (
         <p className="text-center text-gray-400">Aún no hay testimonios disponibles.</p>
       )}

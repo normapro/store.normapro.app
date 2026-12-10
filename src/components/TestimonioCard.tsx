@@ -10,10 +10,10 @@ const TestimonioCard = ({
   cliente,
 }: TestimonioConCliente) => {
   return (
-    <div className="bg-[#f2f2f5] rounded-xl text-center flex flex-col justify-start">
+    <div className="bg-[#f2f2f5] rounded-xl text-center flex h-full flex-col justify-start px-6 py-8">
 
       {/* Logo del cliente */}
-      <div className="flex justify-center mt-[50px] mb-[50px]">
+      <div className="flex justify-center mb-6">
        
          <ImageLogoCliente
             logoName={cliente.logo}
@@ -24,15 +24,15 @@ const TestimonioCard = ({
       </div>
 
       {/* Descripción del testimonio */}
-      <p className="text-[#010D3D] font-mulish italic font-bold text-[18px] leading-[24px] whitespace-pre-line px-[30px] mb-[40px]">
+      <p className="text-[#010D3D] font-mulish italic font-bold text-[16px] leading-[22px] whitespace-pre-line mb-6">
         {description}
       </p>
 
       {/* Datos de la persona */}
-      <div className="text-sm text-[#010D3D] font-mulish mb-[40px] px-[30px] text-[15px]">
+      <div className="mt-auto text-[#010D3D] font-mulish text-[13px]">
         <p className="font-semibold">{persona}</p>
         <p>{cargo}</p>
-        <p className="uppercase font-bold mb-[50px]">{cliente.description}</p>
+        <p className="uppercase font-bold">{cliente.description}</p>
       </div>
     </div>
   );
