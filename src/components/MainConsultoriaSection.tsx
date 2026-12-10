@@ -34,8 +34,18 @@ const animacionDeLaPagina = async (slug: string): Promise<AnimacionHero | null> 
 // Descarga la animación y la arranca cuando la tarjeta aparece en pantalla.
 const AnimacionAlVer = ({ animacion }: { animacion: AnimacionHero }) => {
   const url = animacion.imgUrl.startsWith("http") ? animacion.imgUrl : `/lotties/${animacion.imgUrl}.json`;
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
+  const [ref, inView, entry] = useInView({ triggerOnce: true, threshold: 0.3 });
   const [animationData, setAnimationData] = useState<object | null>(null);
+  const [escala, setEscala] = useState(1);
+
+  // Si el dibujo ocupa poco alto de su lienzo (el de automatización es apaisado), se amplía con su mancha, como mucho 1,5 veces.
+  const ajustarTamano = () => {
+    const svg = entry?.target.querySelector("svg");
+    const dibujo = svg?.querySelector("g");
+    if (!svg || !dibujo) return;
+    const alto = dibujo.getBBox().height / svg.viewBox.baseVal.height;
+    setEscala(Math.min(1.5, Math.max(1, 0.7 / alto)));
+  };
 
   useEffect(() => {
     if (!inView) return;
@@ -55,9 +65,10 @@ const AnimacionAlVer = ({ animacion }: { animacion: AnimacionHero }) => {
         backgroundSize: "contain",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
+        transform: `scale(${escala})`,
       }}
     >
-      {animationData && <Lottie animationData={animationData} loop={true} style={{ height: "100%" }} />}
+      {animationData && <Lottie animationData={animationData} loop={true} onDOMLoaded={ajustarTamano} style={{ height: "100%" }} />}
     </div>
   );
 };
