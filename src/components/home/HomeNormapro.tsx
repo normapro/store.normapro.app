@@ -17,7 +17,7 @@ import ConsentEmbed from "@/components/cookies/ConsentEmbed";
 export default function HomeNormapro() {
   // Los hielos de fondo: fijos a la pantalla, se mueven solo al hacer scroll y asoman por las partes blancas.
   const { scrollYProgress } = useScroll();
-  const bajaIzquierdo = useTransform(scrollYProgress, [0, 1], ["0vh", "55vh"]);
+  const bajaIzquierdo = useTransform(scrollYProgress, [0, 1], ["0vh", "35vh"]);
   const subeDerecho = useTransform(scrollYProgress, [0, 1], ["0vh", "-55vh"]);
   const giro = useTransform(scrollYProgress, [0, 1], [0, 45]);
   const giroContrario = useTransform(giro, (grados) => -grados);
@@ -25,7 +25,7 @@ export default function HomeNormapro() {
   return (
     <section>
       <motion.div
-        className="pointer-events-none fixed -left-[8vw] -top-[12vh] -z-10 hidden aspect-[1032/904] w-[32vw] bg-contain bg-no-repeat md:block"
+        className="pointer-events-none fixed -left-[16vw] top-[30vh] -z-10 hidden aspect-[1032/904] w-[32vw] bg-contain bg-no-repeat md:block"
         style={{ backgroundImage: "url(/main/hielo1.png)", y: bajaIzquierdo, rotate: giro }}
       />
       <motion.div
