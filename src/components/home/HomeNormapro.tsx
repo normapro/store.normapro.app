@@ -55,7 +55,7 @@ export default function HomeNormapro() {
             <h2 className="mx-auto max-w-3xl text-4xl text-[#010d3d] font-bold">
               Descubre en este <strong>vídeo</strong> cómo <strong>NormaPro</strong> puede ayudar a tu empresa
             </h2>
-            <div className="w-full max-w-[min(72rem,calc((100vh-15rem)*16/9))] mx-auto mt-20 md:mt-14 aspect-video rounded-xl overflow-hidden shadow-xl mb-20">
+            <div className="w-full max-w-[min(72rem,max(48rem,calc((100vh-27rem)*16/9)))] mx-auto mt-20 md:mt-14 aspect-video rounded-xl overflow-hidden shadow-xl mb-20">
               
               <ConsentEmbed provider="YouTube" className="w-full h-full">
               <iframe
