@@ -37,8 +37,8 @@ const MainHeroCarousel = () => {
 
 			{/* Texto y CTA */}
 			<div className="relative z-30 px-4 max-w-6xl">
-				<h1 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight">Controla el cumplimiento normativo. <br className="hidden md:inline" />Automatiza tus procesos. <br className="hidden md:inline" />Mejora los resultados de tu empresa.</h1>
-				<p className="text-base md:text-lg mt-2 max-w-3xl mx-auto">
+				<h1 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight">Controla el cumplimiento normativo. <br className="hidden md:inline" />Automatiza tus procesos.</h1>
+				<p className="text-base md:text-lg mt-6 max-w-3xl mx-auto">
 					NormaPro combina tecnología propia y consultoría especializada para ayudarte a reducir riesgos, simplificar la gestión y mejorar la eficiencia de tu organización.
 				</p>
 				<div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
