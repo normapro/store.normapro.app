@@ -244,12 +244,13 @@ const Footer = () => {
             {/* Certificaciones + miembros */}
             <div className="flex flex-wrap justify-between items-center gap-6 mx-17">
                 {/* Certificaciones */}
-                <div className="grid grid-cols-2 place-items-center gap-6 md:flex md:flex-wrap md:items-center md:gap-15">
+                <div className="grid grid-cols-2 place-items-center gap-6 md:flex md:flex-wrap md:items-center md:gap-10">
                     {[
                         "Grupo 4494@2x.png",
                         "Grupo 4506@2x.png",
                         "Grupo 4502@2x.png",
-                        "Grupo 4498@2x.png"
+                        "Grupo 4498@2x.png",
+                        "ens.png"
                     ].map((img, i) => (
                         <Image
                             key={i}

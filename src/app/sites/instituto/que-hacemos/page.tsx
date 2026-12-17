@@ -139,7 +139,7 @@ export default function QueHacemosPage() {
             <CertificacionesSection
                 title="Calidad y seguridad certificada"
                 pragma="Un modelo de consultoría original con el software más avanzado"
-                images={["9001.png", "27001.png", "45001.png", "iqnet.png", "ascom.png", "qaec.png"]}
+                images={["9001.png", "27001.png", "45001.png", "iqnet.png", "ens.png", "ascom.png", "qaec.png"]}
             />
 
             {/* Pilares */}
