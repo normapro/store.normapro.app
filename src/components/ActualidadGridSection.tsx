@@ -2,6 +2,7 @@
 
 import API_ENDPOINTS from '@/config/api';
 import { Actualidad } from '@/types/actualidad';
+import { formatFecha } from '@/components/actualidad/actualidadUtils';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -197,7 +198,7 @@ export default function ActualidadGridSection({
 										<img
 											src={buildImageSrc(noticia.imagen)}
 											alt={noticia.title}
-											className="w-full h-auto object-cover"
+											className="w-full aspect-video object-cover"
 											loading="lazy"
 										/>
 									</a>
@@ -206,7 +207,7 @@ export default function ActualidadGridSection({
 										<img
 											src={buildImageSrc(noticia.imagen)}
 											alt={noticia.title}
-											className="w-full h-auto object-cover"
+											className="w-full aspect-video object-cover"
 											loading="lazy"
 										/>
 									</Link>
@@ -214,7 +215,7 @@ export default function ActualidadGridSection({
 								{parseCategorias(noticia.categoria ?? null).filter((cat) => cat !== "destacado").length > 0 && (
 									<p className="mt-4 text-xs font-bold uppercase text-[#77809d]">{parseCategorias(noticia.categoria ?? null).filter((cat) => cat !== "destacado").join(" · ")}</p>
 								)}
-								<p className="mt-2 text-xs text-[#010D3D]">{noticia.fecha}</p>
+								<p className="mt-2 text-xs text-[#010D3D]">{formatFecha(noticia.fecha)}</p>
 								<h3 className="mt-3 text-base font-bold text-[#010D3D] leading-tight w-[85%]">
 									{isInstituto ? (
 										<a

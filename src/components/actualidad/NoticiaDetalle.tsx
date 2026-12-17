@@ -3,7 +3,7 @@
 'use client';
 
 import API_ENDPOINTS from '@/config/api';
-import { Actualidad } from '@/types/actualidad';
+import { Actualidad, ImagenGaleria } from '@/types/actualidad';
 import { ItemListPack } from '@/types/pack';
 import { ItemListSolucion } from '@/types/solucion';
 import { faBookOpen, faCircleDot, faFolderOpen, faGear, faMicrochip, faUserTie, faXmarkCircle } from '@fortawesome/free-solid-svg-icons';
@@ -71,6 +71,7 @@ const etiquetaTipo = { noticia: 'Noticia', video: 'Noticia · Vídeo', articulo:
 export default function NoticiaDetalle({ noticia, cuerpoHtml = '' }: Props) {
 	const [packRelacionado, setPackRelacionado] = useState<ItemListPack | null>(null);
 	const [solucionesRelacionadas, setSolucionesRelacionadas] = useState<SolucionRelacionada[]>([]);
+	const [fotoAbierta, setFotoAbierta] = useState<ImagenGaleria | null>(null);
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -143,6 +144,16 @@ export default function NoticiaDetalle({ noticia, cuerpoHtml = '' }: Props) {
 	const categorias = useMemo(() => parseCategorias(noticia?.categoria ?? null), [noticia?.categoria]);
 	const videoId = noticia.tipo === 'video' ? youtubeId(noticia.video_url) : null;
 	const galeria = Array.isArray(noticia.galeria) ? noticia.galeria.filter((foto) => foto?.src) : [];
+
+	// Esc cierra la foto ampliada de la galería.
+	useEffect(() => {
+		if (!fotoAbierta) return;
+		const cerrarConEsc = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') setFotoAbierta(null);
+		};
+		window.addEventListener('keydown', cerrarConEsc);
+		return () => window.removeEventListener('keydown', cerrarConEsc);
+	}, [fotoAbierta]);
 	const puntosClave = Array.isArray(noticia.puntos_clave) ? noticia.puntos_clave.filter(Boolean) : [];
 	const evento = noticia.evento && (noticia.evento.fecha || noticia.evento.lugar || noticia.evento.organizador) ? noticia.evento : null;
 	return (
@@ -207,7 +218,7 @@ export default function NoticiaDetalle({ noticia, cuerpoHtml = '' }: Props) {
 								<img
 									src={imageSrc(noticia.imagen)}
 									alt={noticia.pie_foto || noticia.title}
-									className="w-full max-h-[620px] object-cover"
+									className="w-full aspect-video object-cover"
 								/>
 								{noticia.pie_foto && (
 									<figcaption className="mt-2 text-[13px] leading-[1.35] text-[#5d6584]">{noticia.pie_foto}</figcaption>
@@ -260,10 +271,33 @@ export default function NoticiaDetalle({ noticia, cuerpoHtml = '' }: Props) {
 						)}
 
 						{galeria.length > 0 && (
-							<div className="mt-10 grid grid-cols-2 md:grid-cols-3 gap-2 md:w-[85%]">
-								{galeria.map((foto) => (
-									<img key={foto.src} src={imageSrc(foto.src)} alt={foto.alt ?? ''} className="w-full aspect-[4/3] object-cover" />
-								))}
+							<div className="mt-10 md:w-[85%]">
+								<h2 className="text-[22px] font-black text-[#0B1D4D] mb-3">Más fotos</h2>
+								<div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+									{galeria.map((foto) => (
+										<button
+											key={foto.src}
+											type="button"
+											onClick={() => setFotoAbierta(foto)}
+											aria-label={foto.alt ? `Ampliar foto: ${foto.alt}` : 'Ampliar foto'}
+											className="group block overflow-hidden rounded-[10px] cursor-zoom-in transition-shadow duration-150 hover:shadow-[0_4px_16px_rgba(1,13,61,.25)]"
+										>
+											<img src={imageSrc(foto.src)} alt={foto.alt ?? ''} className="w-full aspect-[4/3] object-cover transition-transform duration-150 group-hover:scale-105" />
+										</button>
+									))}
+								</div>
+							</div>
+						)}
+
+						{fotoAbierta && (
+							<div
+								role="dialog"
+								aria-modal="true"
+								aria-label="Foto ampliada"
+								onClick={() => setFotoAbierta(null)}
+								className="fixed inset-0 z-[100] grid place-items-center bg-[rgba(1,13,61,.85)] p-4 cursor-zoom-out"
+							>
+								<img src={imageSrc(fotoAbierta.src)} alt={fotoAbierta.alt ?? ''} className="h-[88vh] w-[92vw] max-w-[1200px] object-contain" />
 							</div>
 						)}
 					</article>
