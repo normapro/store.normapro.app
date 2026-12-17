@@ -25,7 +25,7 @@ const CertificacionesSection: FC<Props> = ({ title, subtitle, pragma, images, mi
       {miembros && miembros.length > 0 && (
         <p className="mb-6 text-sm font-semibold uppercase tracking-wide text-[#7F859D]">Certificación</p>
       )}
-      <div className="flex flex-wrap justify-center items-center gap-20">
+      <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-10">
         {images.map((src, i) => (
           <img
             key={i}

@@ -197,12 +197,13 @@ acepta_politica: aceptaNewsletter,
 						{/* Certificaciones */}
 						<div className="flex flex-col items-center">
 						<span className="font-extralight text-[11px] text-gray-600 mb-2">Sistemas de gestión certificados</span>
-						<div className="place-items-center gap-6 flex md:flex-wrap md:items-center md:gap-15">
+						<div className="flex flex-wrap justify-center items-center gap-6 md:gap-10">
 							{[
 								{ img: "Grupo 4494@2x.png", alt: "AENOR Gestión de la calidad ISO 9001" },
 								{ img: "Grupo 4502@2x.png", alt: "AENOR Seguridad de la información ISO/IEC 27001" },
 								{ img: "Grupo 4506@2x.png", alt: "AENOR Seguridad y salud en el trabajo ISO 45001" },
-								{ img: "Grupo 4498@2x.png", alt: "IQNet Certified Management System" }
+								{ img: "Grupo 4498@2x.png", alt: "IQNet Certified Management System" },
+								{ img: "ens.png", alt: "Esquema Nacional de Seguridad" }
 							].map((sello) => (
 								<Image
 									key={sello.img}
