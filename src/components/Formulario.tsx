@@ -15,6 +15,8 @@ type FormState = {
   empresa: string;
   telefono: string;
   email: string;
+  cargo: string;
+  n_empleados: string;
   consulta: string;
   acepta_marketing: boolean;
   acepta_contacto: boolean;
@@ -28,6 +30,8 @@ const initialForm: FormState = {
   empresa: "",
   telefono: "",
   email: "",
+  cargo: "",
+  n_empleados: "",
   consulta: "",
   acepta_marketing: false,
   acepta_contacto: false,
@@ -67,7 +71,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
     });
   };
 
-  const onTextChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const onTextChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     limpiaError(name);
@@ -86,7 +90,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
 
     // Cada aviso sale junto a su campo y el foco va al primero que falla
     const nextErrors: FormErrors = {};
-    if (!form.nombre.trim()) nextErrors.nombre = "Introduce tu nombre.";
+    if (!form.nombre.trim()) nextErrors.nombre = "Introduce tu nombre y apellidos.";
     if (!form.empresa.trim()) nextErrors.empresa = "Introduce el nombre de tu empresa.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) nextErrors.email = "Introduce una dirección de correo electrónico válida.";
     if (!form.acepta_politica) nextErrors.acepta_politica = "Debes aceptar la política de privacidad.";
@@ -124,12 +128,9 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
       setSubmitMessage("Gracias por contactar con NormaPro. Hemos recibido tu solicitud. Nuestro equipo se pondrá en contacto contigo para conocer tus necesidades y concertar una reunión personalizada.");
       setIsSent(true);
       setForm(initialForm);
-    } catch (error) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : "No hemos podido enviar tu solicitud. Se ha producido un problema al enviar el formulario. Por favor, inténtalo de nuevo.";
-      setSubmitMessage(message);
+    } catch {
+      // Sin conexión el navegador da un error en inglés («Failed to fetch»): siempre el aviso en español
+      setSubmitMessage("No hemos podido enviar tu solicitud. Se ha producido un problema al enviar el formulario. Por favor, inténtalo de nuevo.");
     } finally {
       setIsSubmitting(false);
     }
@@ -188,7 +189,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label htmlFor="formulario-nombre" className="block text-sm font-semibold mb-1">
-                Nombre *
+                Nombre y apellidos *
               </label>
               <input
                 id="formulario-nombre"
@@ -196,8 +197,8 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
                 name="nombre"
                 type="text"
                 maxLength={80}
-                autoComplete="given-name"
-                placeholder="Introduce tu nombre"
+                autoComplete="name"
+                placeholder="Introduce tu nombre y apellidos"
                 value={form.nombre}
                 onChange={onTextChange}
                 required
@@ -229,7 +230,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
             </div>
             <div>
               <label htmlFor="formulario-email" className="block text-sm font-semibold mb-1">
-                Correo electrónico *
+                Tu mejor email *
               </label>
               <input
                 id="formulario-email"
@@ -237,7 +238,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
                 type="email"
                 maxLength={254}
                 autoComplete="email"
-                placeholder="Introduce tu email"
+                placeholder="nombre@tuempresa.com"
                 value={form.email}
                 onChange={onTextChange}
                 required
@@ -262,6 +263,48 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
                 onChange={onTextChange}
                 className="w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white"
               />
+            </div>
+            <div>
+              <label htmlFor="formulario-cargo" className="block text-sm font-semibold mb-1">
+                Cargo
+              </label>
+              <select
+                id="formulario-cargo"
+                name="cargo"
+                autoComplete="organization-title"
+                value={form.cargo}
+                onChange={onTextChange}
+                className="w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white"
+              >
+                <option value="">Selecciona tu cargo</option>
+                <option value="Dirección general / Gerencia / CEO">Dirección general / Gerencia / CEO</option>
+                <option value="Dirección de área">Dirección de área (RR. HH., Operaciones, Finanzas, IT…)</option>
+                <option value="Responsable de departamento">Responsable o jefe de departamento</option>
+                <option value="Técnico / Especialista">Técnico / Especialista</option>
+                <option value="Administración">Administración</option>
+                <option value="Consultor externo">Consultor o asesor externo</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="formulario-n_empleados" className="block text-sm font-semibold mb-1">
+                Número de empleados
+              </label>
+              <select
+                id="formulario-n_empleados"
+                name="n_empleados"
+                value={form.n_empleados}
+                onChange={onTextChange}
+                className="w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white"
+              >
+                <option value="">Selecciona un rango</option>
+                <option value="1-9">1-9 empleados</option>
+                <option value="10-49">10-49 empleados</option>
+                <option value="50-249">50-249 empleados</option>
+                <option value="250-499">250-499 empleados</option>
+                <option value="500-999">500-999 empleados</option>
+                <option value="1000+">1.000 o más empleados</option>
+              </select>
             </div>
             <div className="md:col-span-2">
               <label htmlFor="formulario-consulta" className="block text-sm font-semibold mb-1">
