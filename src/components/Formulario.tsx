@@ -15,6 +15,7 @@ type FormState = {
   empresa: string;
   telefono: string;
   email: string;
+  consulta: string;
   acepta_marketing: boolean;
   acepta_contacto: boolean;
   acepta_politica: boolean;
@@ -27,6 +28,7 @@ const initialForm: FormState = {
   empresa: "",
   telefono: "",
   email: "",
+  consulta: "",
   acepta_marketing: false,
   acepta_contacto: false,
   acepta_politica: false,
@@ -65,7 +67,7 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
     });
   };
 
-  const onTextChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onTextChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     limpiaError(name);
@@ -259,6 +261,21 @@ const Formulario: React.FC<FormularioProps> = ({ onClose, zIndexClass, interes }
                 value={form.telefono}
                 onChange={onTextChange}
                 className="w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="formulario-consulta" className="block text-sm font-semibold mb-1">
+                ¿En qué podemos ayudarte?
+              </label>
+              <textarea
+                id="formulario-consulta"
+                name="consulta"
+                rows={3}
+                maxLength={500}
+                placeholder="Cuéntanos tu consulta o lo que necesitas"
+                value={form.consulta}
+                onChange={onTextChange}
+                className="w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white resize-none"
               />
             </div>
           </div>
